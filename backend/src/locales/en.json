@@ -1,0 +1,40 @@
+{
+  "help": {
+    "usage": "Usage: nyx <command> [options]\n\nCommands:"
+  },
+  "commands": {
+    "init": "Create a vault or adopt an existing folder",
+    "save": "Save a note (body from --body or standard input)",
+    "search": "Search the notes",
+    "reindex": "Bring the search index up to date"
+  },
+  "init": {
+    "done": "Vault ready: {{vault}}"
+  },
+  "save": {
+    "created": "Saved: {{path}}",
+    "appended": "Added to the existing note: {{path}}"
+  },
+  "search": {
+    "empty": "No matching note."
+  },
+  "reindex": {
+    "done": "{{indexed}} notes indexed, {{removed}} removed, {{total}} in total."
+  },
+  "templates": {
+    "me": "# About me\n\nWho I am, what I work on and how I like to work. Nyx reads this at the start of every session.",
+    "rules": "# Rules\n\nRules every agent must follow. Nyx reads this at the start of every session."
+  },
+  "errors": {
+    "noVault": "No vault found. Run: nyx init",
+    "unknownCommand": "Unknown command: {{name}}. See: nyx help",
+    "badArguments": "Invalid arguments: {{detail}}",
+    "badNumber": "--{{option}} must be a positive whole number.",
+    "badLanguage": "Unsupported language: {{language}}. Use en or tr.",
+    "badType": "Unknown note type: {{type}}.",
+    "missingOption": "--{{option}} is required.",
+    "emptyTitle": "The title must contain at least one letter or digit.",
+    "emptyBody": "The note is empty. Give --body or pipe text in.",
+    "emptyQuery": "Write what to search for."
+  }
+}

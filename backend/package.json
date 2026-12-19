@@ -5,10 +5,12 @@
   "devDependencies": {
     "@ianvs/prettier-plugin-sort-imports": "4.7.1",
     "@types/bun": "latest",
+    "@types/node": "^26.6.12",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.0.2009",
     "prettier": "3.10.2",
-    "typescript": "^7.1.2"
+    "typescript": "~7.0.2",
+    "vitest": "^5.1.2"
   },
   "bin": {
     "nyx": "src/cli.ts"
@@ -16,5 +18,11 @@
   "scripts": {
     "lint": "oxlint --type-aware --deny-warnings .",
     "format": "prettier --write ."
+  },
+  "imports": {
+    "#src/*": "./src/*.ts"
+  },
+  "dependencies": {
+    "i18next": "^27.2.15"
   }
 }

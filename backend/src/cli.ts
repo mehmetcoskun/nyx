@@ -1,2 +1,4 @@
 #!/usr/bin/env bun
-process.stdout.write('nyx\n');
+import { runCli } from '#src/cli/run-cli';
+
+process.exitCode = await runCli(process.argv.slice(2));

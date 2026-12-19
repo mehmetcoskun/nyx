@@ -1,0 +1,40 @@
+{
+  "help": {
+    "usage": "Kullanım: nyx <komut> [seçenekler]\n\nKomutlar:"
+  },
+  "commands": {
+    "init": "Kasa oluştur ya da var olan bir klasörü kasa yap",
+    "save": "Not kaydet (metin --body ile ya da standart girdiden)",
+    "search": "Notlarda ara",
+    "reindex": "Arama dizinini güncelle"
+  },
+  "init": {
+    "done": "Kasa hazır: {{vault}}"
+  },
+  "save": {
+    "created": "Kaydedildi: {{path}}",
+    "appended": "Var olan nota eklendi: {{path}}"
+  },
+  "search": {
+    "empty": "Eşleşen not yok."
+  },
+  "reindex": {
+    "done": "{{indexed}} not dizinlendi, {{removed}} kaldırıldı, toplam {{total}}."
+  },
+  "templates": {
+    "me": "# Hakkımda\n\nKim olduğum, ne üzerinde çalıştığım ve nasıl çalışmayı sevdiğim. Nyx bunu her oturumun başında okur.",
+    "rules": "# Kurallar\n\nHer ajanın uyması gereken kurallar. Nyx bunu her oturumun başında okur."
+  },
+  "errors": {
+    "noVault": "Kasa bulunamadı. Çalıştır: nyx init",
+    "unknownCommand": "Bilinmeyen komut: {{name}}. Bak: nyx help",
+    "badArguments": "Geçersiz argüman: {{detail}}",
+    "badNumber": "--{{option}} pozitif bir tam sayı olmalı.",
+    "badLanguage": "Desteklenmeyen dil: {{language}}. en ya da tr kullan.",
+    "badType": "Bilinmeyen not türü: {{type}}.",
+    "missingOption": "--{{option}} gerekli.",
+    "emptyTitle": "Başlıkta en az bir harf ya da rakam olmalı.",
+    "emptyBody": "Not boş. --body ver ya da metni girdi olarak gönder.",
+    "emptyQuery": "Ne arayacağını yaz."
+  }
+}
