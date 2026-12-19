@@ -1,9 +1,9 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseMarkdown } from '#src/notes/frontmatter';
 import { readNote } from '#src/notes/read-note';
 import { listTasks } from '#src/tasks/tasks';
 import { MARKDOWN_EXTENSION, ME_FILE, NOTE_FOLDERS, RULES_FILE } from '#src/vault/layout';
+import { ownText } from '#src/vault/own-text';
 import { clip, joinWithinBudget, MAX_CONTEXT_CHARS, withoutTitle } from './context-budget';
 import { findProject, isSameProject } from './find-project';
 import { USAGE_GUIDE } from './usage-guide';
@@ -11,11 +11,6 @@ import { USAGE_GUIDE } from './usage-guide';
 const MAX_TASKS = 10;
 const NOTE_LIMIT = 1500;
 const RULE_LIMIT = 600;
-
-function readBody(vault: string, file: string): string {
-  const path = join(vault, file);
-  return existsSync(path) ? withoutTitle(parseMarkdown(readFileSync(path, 'utf8')).body) : '';
-}
 
 function folderNotes(vault: string, type: 'rule' | 'session'): string[] {
   const folder = join(vault, NOTE_FOLDERS[type]);
@@ -30,7 +25,7 @@ function rulesSection(vault: string): string {
     const note = readNote(vault, path);
     return `### ${note.title}\n${clip(withoutTitle(note.body), RULE_LIMIT)}`;
   });
-  return [readBody(vault, RULES_FILE), ...rules].filter((part) => part.length > 0).join('\n\n');
+  return [ownText(vault, RULES_FILE, 'templates.rules'), ...rules].filter((part) => part.length > 0).join('\n\n');
 }
 
 function lastSession(vault: string, project: string | null): string {
@@ -51,14 +46,19 @@ function tasksSection(vault: string, project: string | null): string {
     .join('\n')}`;
 }
 
+// A heading with nothing under it only costs the agent attention.
+function section(heading: string, body: string): string {
+  return body.length > 0 ? `${heading}\n${body}` : '';
+}
+
 export function buildSessionContext(vault: string, cwd: string): string {
   const project = findProject(vault, cwd);
   const projectName = project?.title ?? null;
   return joinWithinBudget(
     [
       `# Nyx memory\nVault: ${vault}`,
-      `## Rules (always follow)\n${rulesSection(vault)}`,
-      `## About the user\n${clip(readBody(vault, ME_FILE), NOTE_LIMIT)}`,
+      section('## Rules (always follow)', rulesSection(vault)),
+      section('## About the user', clip(ownText(vault, ME_FILE, 'templates.me'), NOTE_LIMIT)),
       project ? `## Current project: ${project.title} (${project.path})\n${clip(withoutTitle(project.body), NOTE_LIMIT)}` : '',
       tasksSection(vault, projectName),
       lastSession(vault, projectName),

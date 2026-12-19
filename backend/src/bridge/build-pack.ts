@@ -1,15 +1,13 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { withoutTitle } from '#src/context/context-budget';
 import { isSameProject } from '#src/context/find-project';
-import { LANGUAGE_NAMES, t } from '#src/locales/translate';
-import { parseMarkdown } from '#src/notes/frontmatter';
+import { t } from '#src/locales/translate';
 import type { Note } from '#src/notes/note';
 import { listMarkdownFiles } from '#src/notes/note-files';
 import { readNote } from '#src/notes/read-note';
 import { listTasks } from '#src/tasks/tasks';
 import { formatNoteBlock } from '#src/transfer/note-blocks';
 import { ME_FILE, RULES_FILE, type NoteType } from '#src/vault/layout';
+import { ownText } from '#src/vault/own-text';
 
 export type BridgePack = { text: string; included: number; left: number; chars: number };
 
@@ -17,15 +15,6 @@ export type BridgePack = { text: string; included: number; left: number; chars: 
 const MAX_PACK_CHARS = 120_000;
 const SECTION_ORDER: NoteType[] = ['rule', 'project', 'decision', 'person', 'note', 'source', 'session'];
 const RECENT_SESSIONS = 5;
-
-// An untouched starter file says nothing about the person; the vault may have been made in another language.
-function fileBody(vault: string, file: string, templateKey: string): string {
-  const path = join(vault, file);
-  if (!existsSync(path)) return '';
-  const body = withoutTitle(parseMarkdown(readFileSync(path, 'utf8')).body).trim();
-  const isTemplate = Object.keys(LANGUAGE_NAMES).some((lng) => body === withoutTitle(t(templateKey, { lng })).trim());
-  return isTemplate ? '' : body;
-}
 
 function noteText(note: Note): string {
   const project = note.project ? ` (${note.project})` : '';
@@ -53,8 +42,8 @@ function header(): string {
 // Private notes and tasks never leave the computer; everything else is offered by importance until the budget is spent.
 export function buildPack(vault: string, project: string | null): BridgePack {
   const parts = [header()];
-  const me = fileBody(vault, ME_FILE, 'templates.me');
-  const rules = fileBody(vault, RULES_FILE, 'templates.rules');
+  const me = ownText(vault, ME_FILE, 'templates.me');
+  const rules = ownText(vault, RULES_FILE, 'templates.rules');
   if (me) parts.push(`## ${t('bridge.about')}\n\n${me}`);
   if (rules) parts.push(`## ${t('bridge.rules')}\n\n${rules}`);
   const tasks = listTasks(vault).filter((task) => task.isOpen && (project === null || task.project === null || isSameProject(task.project, project)));

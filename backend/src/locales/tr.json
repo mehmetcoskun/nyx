@@ -96,7 +96,7 @@
   "connect": {
     "preview": "{{file}} dosyasına yazılacak olan:",
     "unchanged": "{{file}} dosyasında değişecek bir şey yok.",
-    "connected": "{{client}} bağlandı: {{file}} (yeni oturum aç; eski dosyanın bir kopyası yanında).",
+    "connected": "{{client}} bağlandı: {{file}} (yeni oturum aç; dosya önceden varsa eski hali .nyx-backup adıyla yanında).",
     "removed": "Nyx {{file}} dosyasından çıkarıldı."
   },
   "doctor": {

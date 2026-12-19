@@ -96,7 +96,7 @@
   "connect": {
     "preview": "This would be written to {{file}}:",
     "unchanged": "Nothing to change in {{file}}.",
-    "connected": "{{client}} connected: {{file}} (start a new session; a copy of the old file is next to it).",
+    "connected": "{{client}} connected: {{file}} (start a new session; if the file existed, its old copy is next to it as .nyx-backup).",
     "removed": "Nyx removed from {{file}}."
   },
   "doctor": {
