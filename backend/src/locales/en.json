@@ -18,7 +18,8 @@
     "web": "Open the Nyx page in the browser: nyx web [--port N] [--no-open] [--idle minutes] [--rebuild]",
     "capture": "Capture a link, text or file for later: nyx capture <link|text|file> [--project name]",
     "dream": "Read your recent messages to agents and suggest rules and decisions to remember: nyx dream [--days 7]",
-    "look": "Read an image, PDF, audio or video (file or link) and print what it holds: nyx look <file|url> [--ask \"question\"]"
+    "look": "Read an image, PDF, audio or video (file or link) and print what it holds: nyx look <file|url> [--ask \"question\"]",
+    "bridge": "Make a memory summary file to upload to ChatGPT or Gemini: nyx bridge [--project name] [--out file] [--copy]"
   },
   "save": {
     "created": "Saved: {{path}}",
@@ -150,5 +151,27 @@
   "evidence": {
     "blocked": "Nyx: this turn broke a written rule. Fix it before finishing, or tell the person why it is needed.",
     "line": "- Rule \"{{rule}}\" — found: {{evidence}}"
+  },
+  "bridge": {
+    "intro": "This file is a summary of my personal memory (Nyx). For this whole conversation, know me through it, follow my rules and assume what follows.\n\nWhen you learn something worth remembering while we talk (a rule, decision, person or project fact), add a block exactly like this at the end of your answer. I will carry these blocks back to my memory:",
+    "types": "type is one of: rule, decision, person, project, note. Do not write a block for anything you are unsure of.",
+    "exampleTitle": "Default database",
+    "exampleBody": "New projects use PostgreSQL; SQLite only for single-user tools.",
+    "about": "About me",
+    "rules": "My general rules",
+    "tasks": "My open tasks",
+    "sections": {
+      "rule": "My rules",
+      "project": "My projects",
+      "decision": "My decisions",
+      "person": "People",
+      "note": "Notes",
+      "source": "Sources",
+      "session": "Recent work sessions",
+      "task": "Tasks"
+    },
+    "written": "Bridge file ready: {{path}} ({{included}} notes; {{left}} did not fit)",
+    "copied": "The content is on the clipboard too.",
+    "next": "Upload the file to ChatGPT or Gemini. To bring back the [NYX-NOTE] blocks in their answers: nyx import <file> --yes, or the Bridge page in the web UI."
   }
 }

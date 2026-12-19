@@ -7,7 +7,8 @@
     "status": "Status",
     "search": "Search notes",
     "usage": "Usage",
-    "capture": "Capture"
+    "capture": "Capture",
+    "bridge": "Bridge"
   },
   "clients": {
     "claude": "Claude",
@@ -255,5 +256,23 @@
     "when": "When",
     "where": "Where",
     "found": "Found"
+  },
+  "bridge": {
+    "packTitle": "Memory file for ChatGPT and Gemini",
+    "packSize": "{{notes}} notes · {{size}} characters",
+    "allProjects": "All projects",
+    "download": "Download file",
+    "copy": "Copy",
+    "copied": "Copied",
+    "packHint": "Upload the file to a ChatGPT or Gemini chat. Private notes stay out.",
+    "left": "{{number}} notes did not fit; pick a project for a more focused file.",
+    "answerTitle": "Bring the answer back",
+    "answerHint": "Notes land in the approval queue",
+    "answerPlaceholder": "Paste the ChatGPT or Gemini answer with [NYX-NOTE] blocks here",
+    "find": "Find notes",
+    "send": "Send {{number}} notes for approval",
+    "sent": "{{number}} notes in the approval queue.",
+    "toQueue": "Go to Kontrol",
+    "noBlocks": "No [NYX-NOTE] block found in the text."
   }
 }

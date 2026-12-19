@@ -12,7 +12,11 @@ export function Button({ variant = 'primary', className, type = 'button', ...pro
   return (
     <button
       type={type}
-      className={cn('cursor-pointer rounded-md px-2.5 py-1.5 text-xs font-medium disabled:cursor-default disabled:opacity-50', VARIANTS[variant], className)}
+      className={cn(
+        'cursor-pointer rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap disabled:cursor-default disabled:opacity-50',
+        VARIANTS[variant],
+        className,
+      )}
       {...props}
     />
   );

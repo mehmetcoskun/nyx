@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BridgeRouteImport } from './routes/bridge'
 import { Route as CaptureRouteImport } from './routes/capture'
 import { Route as NotesRouteImport } from './routes/notes'
 import { Route as SessionsRouteImport } from './routes/sessions'
@@ -20,6 +21,11 @@ import { Route as UsageRouteImport } from './routes/usage'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BridgeRoute = BridgeRouteImport.update({
+  id: '/bridge',
+  path: '/bridge',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CaptureRoute = CaptureRouteImport.update({
@@ -55,6 +61,7 @@ const UsageRoute = UsageRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bridge': typeof BridgeRoute
   '/capture': typeof CaptureRoute
   '/notes': typeof NotesRoute
   '/sessions': typeof SessionsRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bridge': typeof BridgeRoute
   '/capture': typeof CaptureRoute
   '/notes': typeof NotesRoute
   '/sessions': typeof SessionsRoute
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bridge': typeof BridgeRoute
   '/capture': typeof CaptureRoute
   '/notes': typeof NotesRoute
   '/sessions': typeof SessionsRoute
@@ -84,13 +93,28 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/capture' | '/notes' | '/sessions' | '/status' | '/tasks' | '/usage'
+    | '/'
+    | '/bridge'
+    | '/capture'
+    | '/notes'
+    | '/sessions'
+    | '/status'
+    | '/tasks'
+    | '/usage'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/capture' | '/notes' | '/sessions' | '/status' | '/tasks' | '/usage'
+    | '/'
+    | '/bridge'
+    | '/capture'
+    | '/notes'
+    | '/sessions'
+    | '/status'
+    | '/tasks'
+    | '/usage'
   id:
     | '__root__'
     | '/'
+    | '/bridge'
     | '/capture'
     | '/notes'
     | '/sessions'
@@ -101,6 +125,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BridgeRoute: typeof BridgeRoute
   CaptureRoute: typeof CaptureRoute
   NotesRoute: typeof NotesRoute
   SessionsRoute: typeof SessionsRoute
@@ -116,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bridge': {
+      id: '/bridge'
+      path: '/bridge'
+      fullPath: '/bridge'
+      preLoaderRoute: typeof BridgeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/capture': {
@@ -165,6 +197,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BridgeRoute: BridgeRoute,
   CaptureRoute: CaptureRoute,
   NotesRoute: NotesRoute,
   SessionsRoute: SessionsRoute,

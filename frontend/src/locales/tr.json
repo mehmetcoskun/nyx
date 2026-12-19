@@ -7,7 +7,8 @@
     "status": "Durum",
     "search": "Notlarda ara",
     "usage": "Kullanım",
-    "capture": "Yakala"
+    "capture": "Yakala",
+    "bridge": "Köprü"
   },
   "clients": {
     "claude": "Claude",
@@ -255,5 +256,23 @@
     "when": "Ne zaman",
     "where": "Nerede",
     "found": "Bulunan"
+  },
+  "bridge": {
+    "packTitle": "ChatGPT ve Gemini için hafıza dosyası",
+    "packSize": "{{notes}} not · {{size}} karakter",
+    "allProjects": "Bütün projeler",
+    "download": "Dosyayı indir",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "packHint": "Dosyayı ChatGPT ya da Gemini sohbetine yükle. Özel notlar girmez.",
+    "left": "{{number}} not sığmadı; bir proje seçersen daha odaklı bir dosya çıkar.",
+    "answerTitle": "Cevabı geri getir",
+    "answerHint": "Notlar onay kuyruğuna düşer",
+    "answerPlaceholder": "ChatGPT ya da Gemini'nin [NYX-NOTE] bloklu cevabını buraya yapıştır",
+    "find": "Notları bul",
+    "send": "{{number}} notu onaya gönder",
+    "sent": "{{number}} not onay kuyruğunda.",
+    "toQueue": "Kontrol'e git",
+    "noBlocks": "Metinde [NYX-NOTE] bloğu bulunamadı."
   }
 }

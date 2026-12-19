@@ -12,6 +12,7 @@ import { approveItem, dismissItem } from '#src/inbox/approval-queue';
 import { getLanguage, t } from '#src/locales/translate';
 import { addTask, completeTask, listTasks, reopenTask } from '#src/tasks/tasks';
 import { buildUsageReport } from '#src/usage/usage-report';
+import { bridgeImport, bridgePack, bridgePreview } from './api-bridge';
 import { captureEdit, captureList, captureNew, captureRetry, captureUpload } from './api-captures';
 import { editNote, getNote, listNotes } from './api-notes';
 import { optionalText, readBody, requireFlag, requireText } from './request-body';
@@ -101,6 +102,9 @@ const ROUTES: Record<string, Handler> = {
   [`${POST} /api/captures/upload`]: captureUpload,
   [`${POST} /api/captures/retry`]: captureRetry,
   [`${GET} /api/sessions`]: ({ vault }) => listSessions(vault),
+  [`${GET} /api/bridge`]: bridgePack,
+  [`${POST} /api/bridge/preview`]: bridgePreview,
+  [`${POST} /api/bridge/import`]: bridgeImport,
   [`${GET} /api/evidence`]: ({ vault }) => ({
     checks: listRuleChecks(vault).map(({ path, title, pattern, scope, project }) => ({ path, title, pattern: pattern.source, scope, project })),
     violations: listViolations(vault),

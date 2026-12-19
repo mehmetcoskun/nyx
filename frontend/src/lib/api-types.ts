@@ -79,6 +79,10 @@ export type UsageReport = {
   topSessions: { session: string; started: string; project: string | null; client: string; prompts: number; tokens: number }[];
 };
 
+export type BridgePack = { text: string; included: number; left: number; chars: number };
+
+export type NoteBlock = { type: string; title: string; tags: string[]; body: string };
+
 export type CaptureStatus = 'working' | 'ready' | 'waiting' | 'failed';
 
 export type Capture = {

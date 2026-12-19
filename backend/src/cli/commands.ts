@@ -1,3 +1,4 @@
+import { bridgeCommand } from '#src/commands/bridge-command';
 import { captureCommand } from '#src/commands/capture-command';
 import { connectCommand } from '#src/commands/connect-command';
 import { contextCommand } from '#src/commands/context-command';
@@ -22,6 +23,7 @@ export const COMMANDS: readonly Command[] = [
   captureCommand,
   dreamCommand,
   lookCommand,
+  bridgeCommand,
   searchCommand,
   taskCommand,
   contextCommand,

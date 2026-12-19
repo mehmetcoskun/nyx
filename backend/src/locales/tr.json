@@ -18,7 +18,8 @@
     "web": "Nyx sayfasını tarayıcıda aç: nyx web [--port N] [--no-open] [--idle dakika] [--rebuild]",
     "capture": "Bir bağlantıyı, metni ya da dosyayı sonrası için yakala: nyx capture <bağlantı|metin|dosya> [--project ad]",
     "dream": "Ajanlara son yazdıklarını okuyup akılda tutulacak kural ve kararlar öner: nyx dream [--days 7]",
-    "look": "Bir görseli, PDF'i, sesi ya da videoyu (dosya ya da bağlantı) okuyup içinde ne olduğunu yaz: nyx look <dosya|bağlantı> [--ask \"soru\"]"
+    "look": "Bir görseli, PDF'i, sesi ya da videoyu (dosya ya da bağlantı) okuyup içinde ne olduğunu yaz: nyx look <dosya|bağlantı> [--ask \"soru\"]",
+    "bridge": "ChatGPT ya da Gemini'ye yüklenecek hafıza özeti dosyası hazırla: nyx bridge [--project ad] [--out dosya] [--copy]"
   },
   "save": {
     "created": "Kaydedildi: {{path}}",
@@ -150,5 +151,27 @@
   "evidence": {
     "blocked": "Nyx: bu turda yazılı bir kural çiğnendi. Bitirmeden düzelt ya da neden gerektiğini kişiye söyle.",
     "line": "- \"{{rule}}\" kuralı — bulunan: {{evidence}}"
+  },
+  "bridge": {
+    "intro": "Bu dosya benim kişisel hafızamdan (Nyx) bir özet. Bu konuşma boyunca beni buna göre tanı, kurallarıma uy ve aşağıdakileri bildiğini varsay.\n\nKonuşurken hatırlanmaya değer yeni bir şey öğrenirsen (bir kural, karar, kişi ya da proje bilgisi), cevabının sonuna tam olarak şu biçimde bir blok ekle. Bu blokları kendi hafızama geri taşıyacağım:",
+    "types": "type şunlardan biri olsun: rule, decision, person, project, note. Emin olmadığın şeyi blok olarak yazma.",
+    "exampleTitle": "Varsayılan veritabanı",
+    "exampleBody": "Yeni projelerde PostgreSQL kullanılır; SQLite yalnız tek kullanıcılı araçlarda.",
+    "about": "Hakkımda",
+    "rules": "Genel kurallarım",
+    "tasks": "Açık görevlerim",
+    "sections": {
+      "rule": "Kurallarım",
+      "project": "Projelerim",
+      "decision": "Kararlarım",
+      "person": "Kişiler",
+      "note": "Notlar",
+      "source": "Kaynaklar",
+      "session": "Son çalışma oturumları",
+      "task": "Görevler"
+    },
+    "written": "Köprü dosyası hazır: {{path}} ({{included}} not; sığmayan {{left}} not dışarıda kaldı)",
+    "copied": "İçerik panoya da kopyalandı.",
+    "next": "Dosyayı ChatGPT ya da Gemini'ye yükle. Cevaplarındaki [NYX-NOTE] bloklarını geri getirmek için: nyx import <dosya> --yes ya da web arayüzünde Köprü sayfası."
   }
 }
