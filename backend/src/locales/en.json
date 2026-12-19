@@ -3,16 +3,18 @@
     "usage": "Usage: nyx <command> [options]\n\nCommands:"
   },
   "commands": {
-    "init": "Create a vault or adopt an existing folder",
     "save": "Save a note (body from --body or standard input)",
     "search": "Search the notes",
     "reindex": "Bring the search index up to date",
     "task": "Tasks: add, list, done",
     "context": "Show what an agent receives at session start or for a message",
-    "hook": "Entry point for Claude Code and Codex hooks (reads the event from standard input)"
-  },
-  "init": {
-    "done": "Vault ready: {{vault}}"
+    "hook": "Entry point for Claude Code and Codex hooks (reads the event from standard input)",
+    "setup": "Create or adopt a vault and install the nyx command",
+    "connect": "Connect Claude Code or Codex: nyx connect <claude|codex> [--dry-run] [--remove]",
+    "doctor": "Check the setup and say what to fix",
+    "update": "Update Nyx (nyx update --rollback returns to the previous version)",
+    "review": "List notes that may be stale, empty, duplicated or have broken links",
+    "import": "Move what another AI knows about you: nyx import prompt, then nyx import <file|-> [--yes]"
   },
   "save": {
     "created": "Saved: {{path}}",
@@ -29,7 +31,7 @@
     "rules": "# Rules\n\nRules every agent must follow. Nyx reads this at the start of every session."
   },
   "errors": {
-    "noVault": "No vault found. Run: nyx init",
+    "noVault": "No vault found. Run: nyx setup",
     "unknownCommand": "Unknown command: {{name}}. See: nyx help",
     "badArguments": "Invalid arguments: {{detail}}",
     "badNumber": "--{{option}} must be a positive whole number.",
@@ -41,11 +43,72 @@
     "emptyQuery": "Write what to search for.",
     "taskExists": "A task named {{id}} already exists.",
     "taskMissing": "No task named {{id}}.",
-    "unknownAction": "Unknown action: {{action}}."
+    "unknownAction": "Unknown action: {{action}}.",
+    "unknownClient": "Unknown client: {{name}}. Use claude or codex.",
+    "gitFailed": "git failed: {{detail}}",
+    "installFailed": "Installing packages failed: {{detail}}",
+    "localChanges": "The Nyx folder has local changes; commit or remove them before updating.",
+    "noRollback": "There is no earlier version to return to.",
+    "missingSource": "Give a file or - for standard input, or use: nyx import prompt",
+    "noBlocks": "No [NYX-NOTE] block found."
   },
   "task": {
     "added": "Task added: {{id}}",
     "completed": "Task done: {{id}}",
     "empty": "No open task."
+  },
+  "setup": {
+    "vaultReady": "Vault ready: {{vault}}",
+    "launcher": "nyx command installed: {{path}}",
+    "addToPath": "Add {{dir}} to your PATH so the nyx command is found.",
+    "next": "Next: connect an agent with nyx connect claude --dry-run (shows the change first)."
+  },
+  "connect": {
+    "preview": "This would be written to {{file}}:",
+    "unchanged": "Nothing to change in {{file}}.",
+    "connected": "{{client}} connected: {{file}} (start a new session; a copy of the old file is next to it).",
+    "removed": "Nyx removed from {{file}}."
+  },
+  "doctor": {
+    "noVault": "No vault. Run: nyx setup",
+    "vault": "Vault: {{vault}}",
+    "vaultReadOnly": "The vault is not writable: {{vault}}",
+    "index": "Search index works ({{total}} notes)",
+    "indexBroken": "Search index failed: {{detail}}",
+    "noHookErrors": "No hook errors in the last 7 days",
+    "hookErrors": "{{number}} hook errors in the last 7 days, see {{log}}",
+    "noLauncher": "nyx command not installed. Run: nyx setup",
+    "launcher": "nyx command: {{path}}",
+    "onPath": "nyx command is on PATH",
+    "notOnPath": "{{dir}} is not on PATH",
+    "clientConnected": "{{client}} is connected",
+    "clientNotConnected": "{{client}} is not connected (nyx connect {{client}})",
+    "tool": "{{tool}} found",
+    "noTool": "{{tool}} not found (only needed to see and hear media)",
+    "openRouter": "OpenRouter key found",
+    "noOpenRouter": "No OpenRouter key in backend/.env (only needed for media and images)"
+  },
+  "update": {
+    "current": "Already up to date ({{to}}).",
+    "updated": "Updated: {{from}} → {{to}}",
+    "rolledBack": "Rolled back: {{from}} → {{to}}. nyx update brings the latest version back."
+  },
+  "review": {
+    "clean": "Nothing to review.",
+    "found": "{{number}} things worth a look:",
+    "stale": "Not updated for {{days}} days",
+    "empty": "Almost empty",
+    "duplicates": "Possibly the same note twice",
+    "brokenLinks": "Links to notes that do not exist"
+  },
+  "import": {
+    "prompt": "I keep a personal memory in Markdown notes. Write down everything you know about me from our past conversations and your memory: who I am, my work and projects, people around me, my preferences, rules I gave you and decisions I made. Leave out anything you are not sure about.\n\nWrite each fact as a separate block exactly in this format, nothing else:\n\n{{example}}\n\ntype is one of: person, project, decision, rule, note. Use one block per person, project or decision.",
+    "exampleTitle": "About me",
+    "exampleTag": "profile",
+    "exampleBody": "Software developer, prefers short answers.",
+    "copied": "The prompt is on your clipboard. Paste it into the other AI, save its answer to a file and run: nyx import <file>",
+    "copyFailed": "Copy the prompt above, paste it into the other AI, save its answer to a file and run: nyx import <file>",
+    "preview": "{{number}} notes found. Nothing was saved; add --yes to save them.",
+    "saved": "{{number}} notes saved with the imported tag."
   }
 }

@@ -7,14 +7,13 @@ import { readStdin } from '#src/cli/read-stdin';
 import { handleHook } from '#src/hooks/handle-hook';
 import { parseHookInput } from '#src/hooks/hook-input';
 import { findVault } from '#src/vault/current-vault';
-import { statePath } from '#src/vault/layout';
+import { HOOK_ERROR_LOG, statePath } from '#src/vault/layout';
 
 const DEFAULT_CLIENT = 'claude';
-const ERROR_LOG = 'hook-errors.log';
 
 // A hook must never stop the agent: failures go to a log file and the agent carries on without memory.
 function logFailure(vault: string, error: unknown): void {
-  const log = statePath(vault, ERROR_LOG);
+  const log = statePath(vault, HOOK_ERROR_LOG);
   mkdirSync(dirname(log), { recursive: true });
   appendFileSync(log, `${new Date().toISOString()} ${error instanceof Error ? (error.stack ?? error.message) : String(error)}\n`);
 }

@@ -1,4 +1,5 @@
 export type Command = {
   name: string;
-  run: (args: string[]) => Promise<void> | void;
+  // A returned number becomes the exit code; nothing means success.
+  run: (args: string[]) => Promise<number | void> | number | void;
 };

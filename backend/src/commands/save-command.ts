@@ -6,9 +6,7 @@ import { readStdin } from '#src/cli/read-stdin';
 import { t } from '#src/locales/translate';
 import { saveNote } from '#src/notes/save-note';
 import { requireVault } from '#src/vault/current-vault';
-import { isNoteType } from '#src/vault/layout';
-
-const DEFAULT_TYPE = 'note';
+import { DEFAULT_NOTE_TYPE, isNoteType } from '#src/vault/layout';
 
 export const saveCommand: Command = {
   name: 'save',
@@ -20,7 +18,7 @@ export const saveCommand: Command = {
       project: { type: 'string' },
       body: { type: 'string' },
     });
-    const type = optionText(parsed, 'type') ?? DEFAULT_TYPE;
+    const type = optionText(parsed, 'type') ?? DEFAULT_NOTE_TYPE;
     const title = optionText(parsed, 'title');
     if (!isNoteType(type)) throw new NyxError('errors.badType', { type });
     if (!title) throw new NyxError('errors.missingOption', { option: 'title' });

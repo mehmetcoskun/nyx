@@ -1,10 +1,28 @@
+import { connectCommand } from '#src/commands/connect-command';
 import { contextCommand } from '#src/commands/context-command';
+import { doctorCommand } from '#src/commands/doctor-command';
 import { hookCommand } from '#src/commands/hook-command';
-import { initCommand } from '#src/commands/init-command';
+import { importCommand } from '#src/commands/import-command';
 import { reindexCommand } from '#src/commands/reindex-command';
+import { reviewCommand } from '#src/commands/review-command';
 import { saveCommand } from '#src/commands/save-command';
 import { searchCommand } from '#src/commands/search-command';
+import { setupCommand } from '#src/commands/setup-command';
 import { taskCommand } from '#src/commands/task-command';
+import { updateCommand } from '#src/commands/update-command';
 import type { Command } from './command';
 
-export const COMMANDS: readonly Command[] = [initCommand, saveCommand, searchCommand, taskCommand, contextCommand, reindexCommand, hookCommand];
+export const COMMANDS: readonly Command[] = [
+  setupCommand,
+  saveCommand,
+  searchCommand,
+  taskCommand,
+  contextCommand,
+  reviewCommand,
+  importCommand,
+  reindexCommand,
+  connectCommand,
+  doctorCommand,
+  updateCommand,
+  hookCommand,
+];

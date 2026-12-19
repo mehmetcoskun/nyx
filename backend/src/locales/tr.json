@@ -3,16 +3,18 @@
     "usage": "Kullanım: nyx <komut> [seçenekler]\n\nKomutlar:"
   },
   "commands": {
-    "init": "Kasa oluştur ya da var olan bir klasörü kasa yap",
     "save": "Not kaydet (metin --body ile ya da standart girdiden)",
     "search": "Notlarda ara",
     "reindex": "Arama dizinini güncelle",
     "task": "Görevler: ekle (add), listele (list), bitir (done)",
     "context": "Bir ajanın oturum başında ya da bir mesajda aldığını göster",
-    "hook": "Claude Code ve Codex kancalarının giriş noktası (olayı standart girdiden okur)"
-  },
-  "init": {
-    "done": "Kasa hazır: {{vault}}"
+    "hook": "Claude Code ve Codex kancalarının giriş noktası (olayı standart girdiden okur)",
+    "setup": "Kasa oluştur ya da benimse, nyx komutunu kur",
+    "connect": "Claude Code ya da Codex bağla: nyx connect <claude|codex> [--dry-run] [--remove]",
+    "doctor": "Kurulumu denetle, neyin düzeltileceğini söyle",
+    "update": "Nyx'i güncelle (nyx update --rollback önceki sürüme döner)",
+    "review": "Eskimiş, boş, iki kez yazılmış ya da kırık bağlantılı olabilecek notları listele",
+    "import": "Başka bir yapay zekanın senin hakkında bildiklerini taşı: nyx import prompt, sonra nyx import <dosya|-> [--yes]"
   },
   "save": {
     "created": "Kaydedildi: {{path}}",
@@ -29,7 +31,7 @@
     "rules": "# Kurallar\n\nHer ajanın uyması gereken kurallar. Nyx bunu her oturumun başında okur."
   },
   "errors": {
-    "noVault": "Kasa bulunamadı. Çalıştır: nyx init",
+    "noVault": "Kasa bulunamadı. Çalıştır: nyx setup",
     "unknownCommand": "Bilinmeyen komut: {{name}}. Bak: nyx help",
     "badArguments": "Geçersiz argüman: {{detail}}",
     "badNumber": "--{{option}} pozitif bir tam sayı olmalı.",
@@ -41,11 +43,72 @@
     "emptyQuery": "Ne arayacağını yaz.",
     "taskExists": "{{id}} adında bir görev zaten var.",
     "taskMissing": "{{id}} adında görev yok.",
-    "unknownAction": "Bilinmeyen işlem: {{action}}."
+    "unknownAction": "Bilinmeyen işlem: {{action}}.",
+    "unknownClient": "Bilinmeyen istemci: {{name}}. claude ya da codex kullan.",
+    "gitFailed": "git hata verdi: {{detail}}",
+    "installFailed": "Paketler kurulamadı: {{detail}}",
+    "localChanges": "Nyx klasöründe yerel değişiklik var; güncellemeden önce commit'le ya da kaldır.",
+    "noRollback": "Dönülecek önceki bir sürüm yok.",
+    "missingSource": "Bir dosya ya da standart girdi için - ver, ya da şunu kullan: nyx import prompt",
+    "noBlocks": "Hiç [NYX-NOTE] bloğu bulunamadı."
   },
   "task": {
     "added": "Görev eklendi: {{id}}",
     "completed": "Görev bitti: {{id}}",
     "empty": "Açık görev yok."
+  },
+  "setup": {
+    "vaultReady": "Kasa hazır: {{vault}}",
+    "launcher": "nyx komutu kuruldu: {{path}}",
+    "addToPath": "nyx komutunun bulunması için {{dir}} klasörünü PATH'e ekle.",
+    "next": "Sıradaki: bir ajanı bağla: nyx connect claude --dry-run (önce değişikliği gösterir)."
+  },
+  "connect": {
+    "preview": "{{file}} dosyasına yazılacak olan:",
+    "unchanged": "{{file}} dosyasında değişecek bir şey yok.",
+    "connected": "{{client}} bağlandı: {{file}} (yeni oturum aç; eski dosyanın bir kopyası yanında).",
+    "removed": "Nyx {{file}} dosyasından çıkarıldı."
+  },
+  "doctor": {
+    "noVault": "Kasa yok. Çalıştır: nyx setup",
+    "vault": "Kasa: {{vault}}",
+    "vaultReadOnly": "Kasaya yazılamıyor: {{vault}}",
+    "index": "Arama dizini çalışıyor ({{total}} not)",
+    "indexBroken": "Arama dizini bozuk: {{detail}}",
+    "noHookErrors": "Son 7 günde kanca hatası yok",
+    "hookErrors": "Son 7 günde {{number}} kanca hatası, bak: {{log}}",
+    "noLauncher": "nyx komutu kurulu değil. Çalıştır: nyx setup",
+    "launcher": "nyx komutu: {{path}}",
+    "onPath": "nyx komutu PATH'te",
+    "notOnPath": "{{dir}} PATH'te değil",
+    "clientConnected": "{{client}} bağlı",
+    "clientNotConnected": "{{client}} bağlı değil (nyx connect {{client}})",
+    "tool": "{{tool}} bulundu",
+    "noTool": "{{tool}} bulunamadı (yalnız video ve ses için gerekli)",
+    "openRouter": "OpenRouter anahtarı bulundu",
+    "noOpenRouter": "backend/.env içinde OpenRouter anahtarı yok (yalnız medya ve görsel için gerekli)"
+  },
+  "update": {
+    "current": "Zaten güncel ({{to}}).",
+    "updated": "Güncellendi: {{from}} → {{to}}",
+    "rolledBack": "Geri alındı: {{from}} → {{to}}. nyx update en son sürümü geri getirir."
+  },
+  "review": {
+    "clean": "Bakılacak bir şey yok.",
+    "found": "Bakmaya değer {{number}} şey:",
+    "stale": "{{days}} gündür güncellenmemiş",
+    "empty": "Neredeyse boş",
+    "duplicates": "Aynı not iki kez yazılmış olabilir",
+    "brokenLinks": "Olmayan notlara giden bağlantılar"
+  },
+  "import": {
+    "prompt": "Kişisel hafızamı Markdown notlarında tutuyorum. Geçmiş konuşmalarımızdan ve hafızandan benim hakkımda bildiğin her şeyi yaz: kim olduğum, işim ve projelerim, çevremdeki kişiler, tercihlerim, sana verdiğim kurallar ve aldığım kararlar. Emin olmadığın şeyi yazma.\n\nHer bilgiyi ayrı bir blok olarak tam olarak bu biçimde yaz, başka bir şey ekleme:\n\n{{example}}\n\ntype şunlardan biri olsun: person, project, decision, rule, note. Her kişi, proje ya da karar için ayrı blok kullan.",
+    "exampleTitle": "Hakkımda",
+    "exampleTag": "profil",
+    "exampleBody": "Yazılımcı, kısa cevap sever.",
+    "copied": "Prompt panoda. Öteki yapay zekaya yapıştır, cevabını bir dosyaya kaydet ve çalıştır: nyx import <dosya>",
+    "copyFailed": "Yukarıdaki promptu kopyala, öteki yapay zekaya yapıştır, cevabını bir dosyaya kaydet ve çalıştır: nyx import <dosya>",
+    "preview": "{{number}} not bulundu. Hiçbiri kaydedilmedi; kaydetmek için --yes ekle.",
+    "saved": "{{number}} not imported etiketiyle kaydedildi."
   }
 }

@@ -15,9 +15,13 @@ export function readJsonObject(path: string): JsonObject {
   return isJsonObject(parsed) ? parsed : {};
 }
 
+export function formatJson(value: JsonObject): string {
+  return JSON.stringify(value, null, JSON_INDENT);
+}
+
 export function writeJsonObject(path: string, value: JsonObject): void {
   mkdirSync(dirname(path), { recursive: true });
-  writeFileSync(path, `${JSON.stringify(value, null, JSON_INDENT)}\n`);
+  writeFileSync(path, `${formatJson(value)}\n`);
 }
 
 export function readString(source: JsonObject, key: string): string | null {

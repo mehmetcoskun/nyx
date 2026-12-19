@@ -20,6 +20,8 @@ export const RULES_FILE = 'rules.md';
 export const SETTINGS_FILE = 'nyx.json';
 export const STATE_DIR = '.nyx';
 export const INBOX_DIR = 'inbox';
+export const HOOK_ERROR_LOG = 'hook-errors.log';
+export const DEFAULT_NOTE_TYPE: NoteType = 'note';
 export const MARKDOWN_EXTENSION = '.md';
 
 // Folders that hold tools or other apps' data, never notes.

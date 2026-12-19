@@ -1,3 +1,4 @@
+import { loadEnv } from '#src/config/env';
 import { getLanguage, isLanguage, setLanguage, t } from '#src/locales/translate';
 import { findVault } from '#src/vault/current-vault';
 import { readVaultLanguage } from '#src/vault/vault-settings';
@@ -22,6 +23,7 @@ function writeHelp(): void {
 }
 
 export async function runCli(args: string[]): Promise<number> {
+  loadEnv();
   chooseLanguage();
   const [name, ...rest] = args;
   if (name === undefined || HELP_NAMES.has(name)) {
@@ -31,8 +33,7 @@ export async function runCli(args: string[]): Promise<number> {
   const command = COMMANDS.find((candidate) => candidate.name === name);
   try {
     if (!command) throw new NyxError('errors.unknownCommand', { name });
-    await command.run(rest);
-    return 0;
+    return (await command.run(rest)) ?? 0;
   } catch (error) {
     writeError(error instanceof NyxError ? t(error.key, error.values) : String(error));
     return 1;

@@ -6,7 +6,7 @@ const CONFIG_FILE = 'config.json';
 const VAULT_KEY = 'vault';
 
 // NYX_CONFIG_DIR lets tests and dry runs use a sandbox instead of the real home folder.
-function configDir(): string {
+export function configDir(): string {
   return process.env['NYX_CONFIG_DIR'] ?? join(homedir(), '.config', 'nyx');
 }
 
