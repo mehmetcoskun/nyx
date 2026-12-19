@@ -68,3 +68,21 @@ export type UsageReport = {
   projects: (TokenCounts & { name: string | null; sessions: number; total: number })[];
   topSessions: { session: string; started: string; project: string | null; client: string; prompts: number; tokens: number }[];
 };
+
+export type CaptureStatus = 'working' | 'ready' | 'waiting' | 'failed';
+
+export type Capture = {
+  id: string;
+  type: 'link' | 'text' | 'video' | 'audio' | 'image' | 'pdf' | 'file';
+  title: string;
+  body: string;
+  url: string | null;
+  file: string | null;
+  project: string | null;
+  tags: string;
+  status: CaptureStatus;
+  error: string | null;
+  captured: string;
+};
+
+export type CaptureList = { captures: Capture[]; projects: string[] };

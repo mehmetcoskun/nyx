@@ -15,7 +15,8 @@
     "update": "Update Nyx (nyx update --rollback returns to the previous version)",
     "review": "List notes that may be stale, empty, duplicated or have broken links",
     "import": "Move what another AI knows about you: nyx import prompt, then nyx import <file|-> [--yes]",
-    "web": "Open the Nyx page in the browser: nyx web [--port N] [--no-open] [--idle minutes] [--rebuild]"
+    "web": "Open the Nyx page in the browser: nyx web [--port N] [--no-open] [--idle minutes] [--rebuild]",
+    "capture": "Capture a link, text or file for later: nyx capture <link|text|file> [--project name]"
   },
   "save": {
     "created": "Saved: {{path}}",
@@ -56,7 +57,13 @@
     "badRequest": "The request could not be read.",
     "missingField": "Missing field: {{field}}.",
     "noteMissing": "No such note: {{path}}.",
-    "queueMissing": "This item is no longer waiting: {{id}}."
+    "queueMissing": "This item is no longer waiting: {{id}}.",
+    "emptyCapture": "Nothing to capture. Give a link, text or file.",
+    "pageFailed": "The page could not be opened: {{detail}}",
+    "pageTooLarge": "The page is too large to read.",
+    "noOpenRouter": "OPENROUTER_API_KEY is not set in backend/.env.",
+    "openRouterFailed": "OpenRouter returned an error: {{detail}}",
+    "fileTooLarge": "The file is too large."
   },
   "task": {
     "added": "Task added: {{id}}",
@@ -123,5 +130,11 @@
     "closed": "Nyx page closed.",
     "forbidden": "Open this page with the link nyx web printed.",
     "notFound": "No such address."
+  },
+  "capture": {
+    "ready": "Captured, waiting for your approval: {{title}}",
+    "waiting": "Captured: {{title}}. Its contents are read once the see-and-hear module is set up.",
+    "working": "Captured, still reading: {{title}}",
+    "failed": "Captured, but it could not be read: {{title}} ({{error}})"
   }
 }

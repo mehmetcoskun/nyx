@@ -3,14 +3,9 @@ import { basename, join, resolve } from 'node:path';
 import { parseMarkdown, readText } from '#src/notes/frontmatter';
 import type { Note } from '#src/notes/note';
 import { readNote } from '#src/notes/read-note';
+import { expandHome } from '#src/text/expand-home';
 import { slugify } from '#src/text/slugify';
 import { MARKDOWN_EXTENSION, NOTE_FOLDERS } from '#src/vault/layout';
-
-const HOME_PREFIX = '~/';
-
-function expandHome(path: string): string {
-  return path.startsWith(HOME_PREFIX) ? join(process.env['HOME'] ?? '', path.slice(HOME_PREFIX.length)) : path;
-}
 
 // A project note claims a folder with `dir:`; without one, the folder name is matched against the note's file name.
 export function findProject(vault: string, cwd: string): Note | null {

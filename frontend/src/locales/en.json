@@ -6,7 +6,8 @@
     "sessions": "Sessions",
     "status": "Status",
     "search": "Search notes",
-    "usage": "Usage"
+    "usage": "Usage",
+    "capture": "Capture"
   },
   "clients": {
     "claude": "Claude",
@@ -170,5 +171,61 @@
     "prompts": "Messages",
     "empty": "No records in this period.",
     "firstRead": "Reading the logs for the first time; this can take a few seconds."
+  },
+  "capture": {
+    "inputLabel": "Paste a link or text",
+    "placeholder": "https://… or a thought",
+    "project": "Project",
+    "projectAuto": "Let Nyx find the project",
+    "submit": "Capture",
+    "drop": "Drop or pick a file: image, audio, video, PDF",
+    "terminal": "From the terminal or an agent:",
+    "terminalArgs": "link|text|file",
+    "list": "Captured",
+    "filter": "By status",
+    "filters": {
+      "all": "All",
+      "ready": "Ready",
+      "waiting": "Waiting",
+      "failed": "Failed"
+    },
+    "empty": "Nothing captured yet.",
+    "type": "Type",
+    "titleColumn": "Title",
+    "statusColumn": "Status",
+    "when": "When",
+    "typed": "Typed in",
+    "types": {
+      "link": "Link",
+      "text": "Text",
+      "video": "Video",
+      "audio": "Audio",
+      "image": "Image",
+      "pdf": "PDF",
+      "file": "File"
+    },
+    "status": {
+      "ready": "Ready to approve",
+      "working": "Reading",
+      "waiting": "Waiting",
+      "failed": "Could not open"
+    },
+    "pick": "Pick a row on the left",
+    "tags": "Tags",
+    "tagsHint": "comma separated",
+    "bodyLabels": {
+      "link": "Summary",
+      "other": "Text"
+    },
+    "notes": {
+      "ready": "Approve it to save it as a note; it then reaches the agent in related messages.",
+      "working": "Reading the page; the summary appears here shortly.",
+      "waiting": "The file is stored. The see-and-hear module turns its contents into text.",
+      "failed": "Could not read it: {{error}}. Try again or type the text yourself."
+    },
+    "approve": "Make it a note",
+    "retry": "Try again",
+    "save": "Save",
+    "dismiss": "Delete"
   }
 }

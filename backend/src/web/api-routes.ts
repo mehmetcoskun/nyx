@@ -8,6 +8,7 @@ import { approveItem, dismissItem } from '#src/inbox/approval-queue';
 import { getLanguage, t } from '#src/locales/translate';
 import { addTask, completeTask, listTasks, reopenTask } from '#src/tasks/tasks';
 import { buildUsageReport } from '#src/usage/usage-report';
+import { captureEdit, captureList, captureNew, captureRetry, captureUpload } from './api-captures';
 import { editNote, getNote, listNotes } from './api-notes';
 import { optionalText, readBody, requireFlag, requireText } from './request-body';
 
@@ -32,7 +33,13 @@ async function changeTask({ vault, request }: ApiContext): Promise<unknown> {
 
 async function approve({ vault, request }: ApiContext): Promise<unknown> {
   const body = await readBody(request);
-  return { path: approveItem(vault, requireText(body, 'id'), { title: requireText(body, 'title'), body: requireText(body, 'body') }) };
+  const tags = (optionalText(body, 'tags') ?? '')
+    .split(',')
+    .map((tag) => tag.trim())
+    .filter((tag) => tag.length > 0);
+  // A missing project keeps the draft's own; an empty one means the note belongs to no project.
+  const project = 'project' in body ? optionalText(body, 'project') : undefined;
+  return { path: approveItem(vault, requireText(body, 'id'), { title: requireText(body, 'title'), body: requireText(body, 'body'), tags, project }) };
 }
 
 async function dismiss({ vault, request }: ApiContext): Promise<unknown> {
@@ -81,6 +88,11 @@ const ROUTES: Record<string, Handler> = {
   [`${POST} /api/queue/approve`]: approve,
   [`${POST} /api/queue/dismiss`]: dismiss,
   [`${GET} /api/usage`]: usage,
+  [`${GET} /api/captures`]: captureList,
+  [`${POST} /api/captures`]: captureNew,
+  [`${PUT} /api/captures`]: captureEdit,
+  [`${POST} /api/captures/upload`]: captureUpload,
+  [`${POST} /api/captures/retry`]: captureRetry,
   [`${GET} /api/sessions`]: ({ vault }) => listSessions(vault),
   [`${GET} /api/status`]: () => runChecks().map((check) => ({ status: check.status, text: t(check.key, check.values) })),
 };

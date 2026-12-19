@@ -17,3 +17,7 @@ export function apiGet<Result>(path: string, params: Record<string, string> = {}
 export function apiSend<Result>(method: 'POST' | 'PUT', path: string, body: object): Promise<Result> {
   return send(path, { method, headers: JSON_HEADERS, body: JSON.stringify(body) });
 }
+
+export function apiUpload<Result>(path: string, form: FormData): Promise<Result> {
+  return send(path, { method: 'POST', body: form });
+}

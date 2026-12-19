@@ -23,6 +23,8 @@
     "#src/*": "./src/*.ts"
   },
   "dependencies": {
-    "i18next": "^27.2.15"
+    "@mozilla/readability": "^0.6.0",
+    "i18next": "^27.2.15",
+    "linkedom": "^0.18.15"
   }
 }

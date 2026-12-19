@@ -15,7 +15,8 @@
     "update": "Nyx'i güncelle (nyx update --rollback önceki sürüme döner)",
     "review": "Eskimiş, boş, iki kez yazılmış ya da kırık bağlantılı olabilecek notları listele",
     "import": "Başka bir yapay zekanın senin hakkında bildiklerini taşı: nyx import prompt, sonra nyx import <dosya|-> [--yes]",
-    "web": "Nyx sayfasını tarayıcıda aç: nyx web [--port N] [--no-open] [--idle dakika] [--rebuild]"
+    "web": "Nyx sayfasını tarayıcıda aç: nyx web [--port N] [--no-open] [--idle dakika] [--rebuild]",
+    "capture": "Bir bağlantıyı, metni ya da dosyayı sonrası için yakala: nyx capture <bağlantı|metin|dosya> [--project ad]"
   },
   "save": {
     "created": "Kaydedildi: {{path}}",
@@ -56,7 +57,13 @@
     "badRequest": "İstek okunamadı.",
     "missingField": "Eksik alan: {{field}}.",
     "noteMissing": "Böyle bir not yok: {{path}}.",
-    "queueMissing": "Bu iş artık beklemiyor: {{id}}."
+    "queueMissing": "Bu iş artık beklemiyor: {{id}}.",
+    "emptyCapture": "Yakalanacak bir şey yok. Bağlantı, metin ya da dosya ver.",
+    "pageFailed": "Sayfa açılamadı: {{detail}}",
+    "pageTooLarge": "Sayfa okunamayacak kadar büyük.",
+    "noOpenRouter": "backend/.env içinde OPENROUTER_API_KEY yok.",
+    "openRouterFailed": "OpenRouter hata verdi: {{detail}}",
+    "fileTooLarge": "Dosya çok büyük."
   },
   "task": {
     "added": "Görev eklendi: {{id}}",
@@ -123,5 +130,11 @@
     "closed": "Nyx sayfası kapandı.",
     "forbidden": "Bu sayfayı nyx web komutunun verdiği bağlantıyla aç.",
     "notFound": "Böyle bir adres yok."
+  },
+  "capture": {
+    "ready": "Yakalandı, onayını bekliyor: {{title}}",
+    "waiting": "Yakalandı: {{title}}. İçeriği görme ve duyma modülü kurulunca okunur.",
+    "working": "Yakalandı, hâlâ okunuyor: {{title}}",
+    "failed": "Yakalandı ama okunamadı: {{title}} ({{error}})"
   }
 }

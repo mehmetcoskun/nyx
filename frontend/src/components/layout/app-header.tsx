@@ -6,6 +6,7 @@ import { cn } from '@/lib/class-names';
 
 const NAV_ITEMS = [
   { to: '/', label: 'nav.overview' },
+  { to: '/capture', label: 'nav.capture' },
   { to: '/notes', label: 'nav.notes' },
   { to: '/tasks', label: 'nav.tasks' },
   { to: '/sessions', label: 'nav.sessions' },

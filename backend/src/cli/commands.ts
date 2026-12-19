@@ -1,3 +1,4 @@
+import { captureCommand } from '#src/commands/capture-command';
 import { connectCommand } from '#src/commands/connect-command';
 import { contextCommand } from '#src/commands/context-command';
 import { doctorCommand } from '#src/commands/doctor-command';
@@ -16,6 +17,7 @@ import type { Command } from './command';
 export const COMMANDS: readonly Command[] = [
   setupCommand,
   saveCommand,
+  captureCommand,
   searchCommand,
   taskCommand,
   contextCommand,

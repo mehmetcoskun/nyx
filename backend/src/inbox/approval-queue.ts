@@ -10,7 +10,7 @@ import { DEFAULT_STALE_DAYS, findStale } from '#src/review/review-notes';
 import { today } from '#src/text/dates';
 import { IMPORTED_TAG } from '#src/transfer/import-notes';
 import { statePath, type NoteType } from '#src/vault/layout';
-import { listInboxItems, type InboxKind } from './inbox-items';
+import { listInboxItems, readInboxItem, type InboxKind } from './inbox-items';
 
 type QueueKind = InboxKind | 'import' | 'stale';
 export type QueueItem = {
@@ -23,7 +23,9 @@ export type QueueItem = {
   project: string | null;
   created: string;
 };
-export type QueueEdit = { title: string; body: string };
+export type QueueEdit = { title: string; body: string; tags?: string[]; project?: string | null };
+
+const READY = 'ready';
 
 const DISMISSED_DIR = 'dismissed';
 
@@ -33,7 +35,19 @@ function fromNote(vault: string, path: string, kind: QueueKind): QueueItem {
 }
 
 export function listQueue(vault: string): QueueItem[] {
-  const drafts: QueueItem[] = listInboxItems(vault).map(({ path, ...item }) => ({ ...item, id: path }));
+  // Captures still being read or waiting for the media module are not ready to approve yet.
+  const drafts: QueueItem[] = listInboxItems(vault)
+    .filter((item) => (item.extra['status'] ?? READY) === READY)
+    .map((item) => ({
+      id: item.path,
+      kind: item.kind,
+      title: item.title,
+      body: item.body,
+      target: item.target,
+      source: item.source,
+      project: item.project,
+      created: item.created,
+    }));
   const notes = listMarkdownFiles(vault).map((path) => readNote(vault, path));
   const imported = notes.filter((note) => note.tags.includes(IMPORTED_TAG)).map((note) => fromNote(vault, note.path, 'import'));
   const importedPaths = new Set(imported.map((item) => item.id));
@@ -65,11 +79,23 @@ export function approveItem(vault: string, id: string, edit: QueueEdit): string 
     updateNote(vault, id, { title: edit.title, body: edit.body, removedTag: IMPORTED_TAG });
     return id;
   }
-  const saved = saveNote(vault, { type: item.target, title: edit.title, body: edit.body, tags: [], project: item.project });
-  moveAside(vault, id);
+  const url = readInboxItem(vault, id)?.extra['url'];
+  const body = url ? `${edit.body.trim()}\n\n<${url}>` : edit.body;
+  const project = edit.project === undefined ? item.project : edit.project;
+  const saved = saveNote(vault, { type: item.target, title: edit.title, body, tags: edit.tags ?? [], project });
+  dismissDraft(vault, id);
   return saved.path;
 }
 
+// A captured file travels with its draft, so nothing is left behind in the inbox.
+function dismissDraft(vault: string, path: string): void {
+  const file = readInboxItem(vault, path)?.extra['file'];
+  if (file && existsSync(join(vault, file))) moveAside(vault, file);
+  moveAside(vault, path);
+}
+
 export function dismissItem(vault: string, id: string): void {
-  moveAside(vault, requireItem(vault, id).id);
+  const item = requireItem(vault, id);
+  if (item.kind === 'import' || item.kind === 'stale') moveAside(vault, item.id);
+  else dismissDraft(vault, item.id);
 }

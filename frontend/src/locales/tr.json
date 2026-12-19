@@ -6,7 +6,8 @@
     "sessions": "Oturumlar",
     "status": "Durum",
     "search": "Notlarda ara",
-    "usage": "Kullanım"
+    "usage": "Kullanım",
+    "capture": "Yakala"
   },
   "clients": {
     "claude": "Claude",
@@ -170,5 +171,61 @@
     "prompts": "Mesaj",
     "empty": "Bu dönemde kayıt yok.",
     "firstRead": "Kayıtlar ilk kez okunuyor, birkaç saniye sürebilir."
+  },
+  "capture": {
+    "inputLabel": "Bağlantı ya da metin yapıştır",
+    "placeholder": "https://… ya da aklındaki not",
+    "project": "Proje",
+    "projectAuto": "Projeyi Nyx bulsun",
+    "submit": "Yakala",
+    "drop": "Dosya bırak ya da seç: görsel, ses, video, PDF",
+    "terminal": "Terminalden ya da ajandan:",
+    "terminalArgs": "bağlantı|metin|dosya",
+    "list": "Yakalananlar",
+    "filter": "Duruma göre",
+    "filters": {
+      "all": "Hepsi",
+      "ready": "Hazır",
+      "waiting": "Bekleyen",
+      "failed": "Hatalı"
+    },
+    "empty": "Henüz bir şey yakalanmadı.",
+    "type": "Tür",
+    "titleColumn": "Başlık",
+    "statusColumn": "Durum",
+    "when": "Ne zaman",
+    "typed": "Yazılarak eklendi",
+    "types": {
+      "link": "Bağlantı",
+      "text": "Metin",
+      "video": "Video",
+      "audio": "Ses",
+      "image": "Görsel",
+      "pdf": "PDF",
+      "file": "Dosya"
+    },
+    "status": {
+      "ready": "Onaya hazır",
+      "working": "Okunuyor",
+      "waiting": "Bekliyor",
+      "failed": "Açılamadı"
+    },
+    "pick": "Soldan bir kayıt seç",
+    "tags": "Etiketler",
+    "tagsHint": "virgülle ayır",
+    "bodyLabels": {
+      "link": "Özet",
+      "other": "Metin"
+    },
+    "notes": {
+      "ready": "Onaylarsan not olarak kaydedilir ve ilgili mesajlarda ajana gider.",
+      "working": "Sayfa okunuyor, birazdan özeti burada olur.",
+      "waiting": "Dosya kasaya kondu. İçeriğini görme ve duyma modülü yazıya döker.",
+      "failed": "Okunamadı: {{error}}. Yeniden dene ya da metni elle yaz."
+    },
+    "approve": "Nota çevir",
+    "retry": "Yeniden dene",
+    "save": "Kaydet",
+    "dismiss": "Sil"
   }
 }
