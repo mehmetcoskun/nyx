@@ -14,7 +14,8 @@
     "doctor": "Kurulumu denetle, neyin düzeltileceğini söyle",
     "update": "Nyx'i güncelle (nyx update --rollback önceki sürüme döner)",
     "review": "Eskimiş, boş, iki kez yazılmış ya da kırık bağlantılı olabilecek notları listele",
-    "import": "Başka bir yapay zekanın senin hakkında bildiklerini taşı: nyx import prompt, sonra nyx import <dosya|-> [--yes]"
+    "import": "Başka bir yapay zekanın senin hakkında bildiklerini taşı: nyx import prompt, sonra nyx import <dosya|-> [--yes]",
+    "web": "Nyx sayfasını tarayıcıda aç: nyx web [--port N] [--no-open] [--idle dakika] [--rebuild]"
   },
   "save": {
     "created": "Kaydedildi: {{path}}",
@@ -50,7 +51,12 @@
     "localChanges": "Nyx klasöründe yerel değişiklik var; güncellemeden önce commit'le ya da kaldır.",
     "noRollback": "Dönülecek önceki bir sürüm yok.",
     "missingSource": "Bir dosya ya da standart girdi için - ver, ya da şunu kullan: nyx import prompt",
-    "noBlocks": "Hiç [NYX-NOTE] bloğu bulunamadı."
+    "noBlocks": "Hiç [NYX-NOTE] bloğu bulunamadı.",
+    "buildFailed": "Sayfa hazırlanamadı: {{detail}}",
+    "badRequest": "İstek okunamadı.",
+    "missingField": "Eksik alan: {{field}}.",
+    "noteMissing": "Böyle bir not yok: {{path}}.",
+    "queueMissing": "Bu iş artık beklemiyor: {{id}}."
   },
   "task": {
     "added": "Görev eklendi: {{id}}",
@@ -110,5 +116,12 @@
     "copyFailed": "Yukarıdaki promptu kopyala, öteki yapay zekaya yapıştır, cevabını bir dosyaya kaydet ve çalıştır: nyx import <dosya>",
     "preview": "{{number}} not bulundu. Hiçbiri kaydedilmedi; kaydetmek için --yes ekle.",
     "saved": "{{number}} not imported etiketiyle kaydedildi."
+  },
+  "web": {
+    "building": "Sayfa hazırlanıyor (yalnız ilk seferde ve güncellemeden sonra)…",
+    "ready": "Nyx açık: {{url}}\nSon sayfa kapandıktan {{minutes}} dakika sonra kendi kapanır.",
+    "closed": "Nyx sayfası kapandı.",
+    "forbidden": "Bu sayfayı nyx web komutunun verdiği bağlantıyla aç.",
+    "notFound": "Böyle bir adres yok."
   }
 }

@@ -5,8 +5,9 @@
   "tabWidth": 2,
   "useTabs": false,
   "endOfLine": "lf",
-  "plugins": ["@ianvs/prettier-plugin-sort-imports"],
+  "plugins": ["@ianvs/prettier-plugin-sort-imports", "prettier-plugin-tailwindcss"],
   "importOrder": ["<BUILTIN_MODULES>", "<THIRD_PARTY_MODULES>", "^(@|#[\\w-]*)/", "^[.]"],
   "importOrderTypeScriptVersion": "5.0.0",
-  "importOrderParserPlugins": ["typescript", "jsx", "decorators-legacy"]
+  "importOrderParserPlugins": ["typescript", "jsx", "decorators-legacy"],
+  "tailwindStylesheet": "./src/index.css"
 }

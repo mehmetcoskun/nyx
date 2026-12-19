@@ -24,8 +24,8 @@ export const HOOK_ERROR_LOG = 'hook-errors.log';
 export const DEFAULT_NOTE_TYPE: NoteType = 'note';
 export const MARKDOWN_EXTENSION = '.md';
 
-// Folders that hold tools or other apps' data, never notes.
-export const SKIPPED_DIRS = new Set([STATE_DIR, '.git', '.obsidian', '.trash', 'node_modules']);
+// Folders that hold tools or other apps' data, never notes. The inbox holds drafts waiting for approval.
+export const SKIPPED_DIRS = new Set([STATE_DIR, INBOX_DIR, '.git', '.obsidian', '.trash', 'node_modules']);
 
 export function isNoteType(value: unknown): value is NoteType {
   return NOTE_TYPES.some((type) => type === value);

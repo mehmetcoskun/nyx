@@ -1,14 +1,27 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { createRouter, RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { App } from './app';
+import '@/lib/i18n';
+import { routeTree } from './routeTree.gen';
 import './index.css';
 
-const rootElement = document.getElementById('root');
+const router = createRouter({ routeTree });
+const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 1 } } });
 
-if (rootElement) {
-  createRoot(rootElement).render(
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router;
+  }
+}
+
+const root = document.getElementById('root');
+if (root) {
+  createRoot(root).render(
     <StrictMode>
-      <App />
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>
     </StrictMode>,
   );
 }

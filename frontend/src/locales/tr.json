@@ -1,0 +1,139 @@
+{
+  "nav": {
+    "overview": "Kontrol",
+    "notes": "Notlar",
+    "tasks": "Görevler",
+    "sessions": "Oturumlar",
+    "status": "Durum",
+    "search": "Notlarda ara"
+  },
+  "clients": {
+    "claude": "Claude",
+    "codex": "Codex",
+    "connected": "{{client}} bağlı",
+    "notConnected": "{{client}} bağlı değil"
+  },
+  "stats": {
+    "queue": "Onay bekleyen",
+    "queueHint": "kural, rüya, yakalanan",
+    "openTasks": "Açık görev",
+    "openTasksHint": "{{number}} projede",
+    "savedToday": "Bugün kaydedilen",
+    "savedTodayNone": "henüz yok",
+    "sessionsToday": "Bugünkü oturum",
+    "sessionsTodayHint": "{{claude}} Claude, {{codex}} Codex",
+    "deliveredToday": "Ajana giden not",
+    "deliveredTodayHint": "bugün",
+    "memory": "Hafıza",
+    "memoryHint": "not, {{number}} projede"
+  },
+  "queue": {
+    "title": "Onay bekleyenler",
+    "hint": "Onayla ya da reddet; satıra tıkla, sağda düzenle",
+    "kind": "Tür",
+    "what": "Ne",
+    "source": "Nereden",
+    "action": "İşlem",
+    "empty": "Bekleyen bir şey yok.",
+    "dismiss": "Reddet",
+    "remove": "Kaldır",
+    "kinds": {
+      "rule": "Kural adayı",
+      "capture": "Yakalanan",
+      "dream": "Rüya",
+      "import": "İçe aktarılan",
+      "stale": "Eskimiş"
+    },
+    "approve": {
+      "rule": "Kural yap",
+      "capture": "Nota çevir",
+      "dream": "Kaydet",
+      "import": "Doğru",
+      "stale": "Geçerli"
+    },
+    "reasons": {
+      "rule": "Mesajında bir düzeltme ya da kalıcı bir tercih var. Kural olursa her oturumda ajana gider.",
+      "capture": "Yakalandı, henüz nota çevrilmedi.",
+      "dream": "Nyx oturumlarına bakarken bunu fark etti.",
+      "import": "Başka bir yapay zekadan geldi, doğruluğunu sen bilirsin.",
+      "stale": "Bu not uzun süredir güncellenmedi. Hâlâ geçerli mi?"
+    }
+  },
+  "editor": {
+    "title": "Başlık",
+    "body": "Kaydedilecek metin",
+    "target": "{{type}} olarak kaydedilir",
+    "pick": "Soldan bir satır seç."
+  },
+  "projects": {
+    "title": "Projeler · kaldığın yer",
+    "openTasks": "{{number}} açık görev",
+    "noTasks": "görev yok",
+    "notes": "{{number}} not",
+    "empty": "Henüz proje notu yok. projects/ klasörüne bir not eklediğinde burada görünür.",
+    "noResume": "Henüz oturum notu yok."
+  },
+  "timeline": {
+    "title": "Bugünkü oturumlar",
+    "empty": "Bugün henüz oturum yok.",
+    "ongoing": "sürüyor",
+    "noProject": "Proje dışı"
+  },
+  "delivery": {
+    "title": "Son mesajda ajana giden",
+    "empty": "Henüz bir mesaj gelmedi.",
+    "none": "Bu mesajda eşleşen not yoktu.",
+    "skipped": "Bu oturumda zaten gitti: {{titles}}"
+  },
+  "noteTypes": {
+    "note": "not",
+    "decision": "karar",
+    "rule": "kural",
+    "person": "kişi",
+    "project": "proje",
+    "task": "görev",
+    "session": "oturum",
+    "source": "kaynak"
+  },
+  "notes": {
+    "title": "Notlar",
+    "name": "Başlık",
+    "type": "Tür",
+    "project": "Proje",
+    "updated": "Güncellendi",
+    "empty": "Not bulunamadı.",
+    "save": "Kaydet",
+    "saved": "Kaydedildi",
+    "private": "Gizli (ajana gitmez)",
+    "pick": "Soldan bir not seç.",
+    "general": "Genel"
+  },
+  "tasks": {
+    "add": "Ekle",
+    "newTitle": "Yeni görev",
+    "newProject": "Proje (isteğe bağlı)",
+    "open": "Açık",
+    "done": "Biten",
+    "empty": "Görev yok."
+  },
+  "sessions": {
+    "title": "Oturumlar",
+    "started": "Başladı",
+    "client": "Ajan",
+    "project": "Proje",
+    "duration": "Süre",
+    "prompts": "Mesaj",
+    "delivered": "Giden not",
+    "empty": "Henüz oturum kaydı yok.",
+    "minutes": "{{number}} dk"
+  },
+  "status": {
+    "title": "Durum",
+    "ok": "Tamam",
+    "warn": "Bakılmalı",
+    "fail": "Bozuk"
+  },
+  "errors": {
+    "generic": "Bir şey ters gitti: {{message}}"
+  }
+}

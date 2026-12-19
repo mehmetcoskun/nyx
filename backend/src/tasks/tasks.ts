@@ -41,9 +41,19 @@ export function listTasks(vault: string): Task[] {
     });
 }
 
-export function completeTask(vault: string, id: string): void {
+function setStatus(vault: string, id: string, isOpen: boolean): void {
   const file = taskFile(vault, id);
   if (!existsSync(file)) throw new NyxError('errors.taskMissing', { id });
   const { data, body } = parseMarkdown(readFileSync(file, 'utf8'));
-  writeFileSync(file, formatMarkdown({ ...data, status: DONE, completed: today() }, body));
+  const rest = { ...data };
+  delete rest['completed'];
+  writeFileSync(file, formatMarkdown(isOpen ? { ...rest, status: OPEN } : { ...rest, status: DONE, completed: today() }, body));
+}
+
+export function completeTask(vault: string, id: string): void {
+  setStatus(vault, id, false);
+}
+
+export function reopenTask(vault: string, id: string): void {
+  setStatus(vault, id, true);
 }

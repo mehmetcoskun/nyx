@@ -1,0 +1,58 @@
+export type QueueKind = 'rule' | 'capture' | 'dream' | 'import' | 'stale';
+
+export type QueueItem = {
+  id: string;
+  kind: QueueKind;
+  title: string;
+  body: string;
+  target: string;
+  source: string;
+  project: string | null;
+  created: string;
+};
+
+export type SessionRecord = {
+  id: string;
+  client: string;
+  project: string | null;
+  cwd: string;
+  started: string;
+  ended: string | null;
+  prompts: number;
+  delivered: number;
+};
+
+type DeliveredNote = { path: string; title: string; type: string; excerpt: string };
+
+export type LastDelivery = { at: string; client: string; project: string | null; prompt: string; notes: DeliveredNote[]; skipped: DeliveredNote[] };
+
+export type ProjectSummary = {
+  title: string;
+  path: string;
+  dir: string | null;
+  lastSeen: string | null;
+  resume: string | null;
+  openTasks: number;
+  notes: number;
+};
+
+export type Overview = {
+  queue: QueueItem[];
+  openTasks: number;
+  taskProjects: number;
+  totalNotes: number;
+  savedToday: Record<string, number>;
+  recentSessions: SessionRecord[];
+  lastDelivery: LastDelivery | null;
+  projects: ProjectSummary[];
+};
+
+export type Meta = { language: string; vault: string; clients: { name: string; isConnected: boolean }[] };
+
+export type NoteRow = { path: string; title: string; type: string; project: string | null; updated: string; isPrivate: boolean };
+
+export type NoteDetail = NoteRow & { tags: string[]; body: string };
+
+export type Task = { id: string; title: string; project: string | null; isOpen: boolean; created: string };
+
+export type CheckResult = { status: 'ok' | 'warn' | 'fail'; text: string };

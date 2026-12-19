@@ -2,10 +2,8 @@ import type { Command } from '#src/cli/command';
 import { writeLine } from '#src/cli/output';
 import { optionNumber, parseOptions } from '#src/cli/parse-options';
 import { t } from '#src/locales/translate';
-import { reviewNotes } from '#src/review/review-notes';
+import { DEFAULT_STALE_DAYS, reviewNotes } from '#src/review/review-notes';
 import { requireVault } from '#src/vault/current-vault';
-
-const DEFAULT_STALE_DAYS = 180;
 
 function section(title: string, lines: string[]): void {
   if (lines.length === 0) return;

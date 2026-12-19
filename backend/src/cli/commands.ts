@@ -10,6 +10,7 @@ import { searchCommand } from '#src/commands/search-command';
 import { setupCommand } from '#src/commands/setup-command';
 import { taskCommand } from '#src/commands/task-command';
 import { updateCommand } from '#src/commands/update-command';
+import { webCommand } from '#src/commands/web-command';
 import type { Command } from './command';
 
 export const COMMANDS: readonly Command[] = [
@@ -19,6 +20,7 @@ export const COMMANDS: readonly Command[] = [
   taskCommand,
   contextCommand,
   reviewCommand,
+  webCommand,
   importCommand,
   reindexCommand,
   connectCommand,

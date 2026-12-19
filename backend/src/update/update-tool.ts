@@ -1,7 +1,9 @@
+import { rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { NyxError } from '#src/cli/nyx-error';
 import { configDir } from '#src/config/global-config';
 import { readJsonObject, readString, writeJsonObject } from '#src/config/json-file';
+import { installPackages } from '#src/setup/install-packages';
 import { repoRoot } from '#src/setup/tool-paths';
 import { runProcess } from '#src/system/run-process';
 
@@ -21,12 +23,15 @@ function hasLocalChanges(): boolean {
 }
 
 function currentCommit(): string {
-  return currentCommit();
+  return git(['rev-parse', 'HEAD']);
 }
 
-function installPackages(): void {
-  const result = runProcess('bun', ['install', '--frozen-lockfile'], join(repoRoot(), 'backend'));
-  if (!result.isOk) throw new NyxError('errors.installFailed', { detail: result.output });
+// The built page belongs to the old code, so it is removed and nyx web builds it again.
+function installAll(): void {
+  for (const app of ['backend', 'frontend']) {
+    installPackages(join(repoRoot(), app));
+  }
+  rmSync(join(repoRoot(), 'frontend', 'dist'), { recursive: true, force: true });
 }
 
 function statePath(): string {
@@ -40,7 +45,7 @@ export function updateTool(): UpdateResult {
   git(['pull', '--ff-only']);
   const to = currentCommit();
   if (from !== to) {
-    installPackages();
+    installAll();
     writeJsonObject(statePath(), { [PREVIOUS_KEY]: from });
   }
   return { from, to };
@@ -52,6 +57,6 @@ export function rollbackTool(): UpdateResult {
   if (hasLocalChanges()) throw new NyxError('errors.localChanges');
   const from = currentCommit();
   git(['checkout', '--quiet', previous]);
-  installPackages();
+  installAll();
   return { from, to: previous };
 }

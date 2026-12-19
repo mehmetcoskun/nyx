@@ -1,0 +1,139 @@
+{
+  "nav": {
+    "overview": "Control",
+    "notes": "Notes",
+    "tasks": "Tasks",
+    "sessions": "Sessions",
+    "status": "Status",
+    "search": "Search notes"
+  },
+  "clients": {
+    "claude": "Claude",
+    "codex": "Codex",
+    "connected": "{{client}} connected",
+    "notConnected": "{{client}} not connected"
+  },
+  "stats": {
+    "queue": "Waiting for you",
+    "queueHint": "rules, dreams, captures",
+    "openTasks": "Open tasks",
+    "openTasksHint": "in {{number}} projects",
+    "savedToday": "Saved today",
+    "savedTodayNone": "nothing yet",
+    "sessionsToday": "Sessions today",
+    "sessionsTodayHint": "{{claude}} Claude, {{codex}} Codex",
+    "deliveredToday": "Notes sent to agents",
+    "deliveredTodayHint": "today",
+    "memory": "Memory",
+    "memoryHint": "notes, {{number}} projects"
+  },
+  "queue": {
+    "title": "Waiting for you",
+    "hint": "Approve or dismiss; click a row to edit it on the right",
+    "kind": "Kind",
+    "what": "What",
+    "source": "From",
+    "action": "Action",
+    "empty": "Nothing is waiting.",
+    "dismiss": "Dismiss",
+    "remove": "Remove",
+    "kinds": {
+      "rule": "Rule draft",
+      "capture": "Captured",
+      "dream": "Dream",
+      "import": "Imported",
+      "stale": "Stale"
+    },
+    "approve": {
+      "rule": "Make rule",
+      "capture": "Make note",
+      "dream": "Save",
+      "import": "Correct",
+      "stale": "Still true"
+    },
+    "reasons": {
+      "rule": "Your message corrects the agent or states a lasting preference. As a rule it reaches every session.",
+      "capture": "Captured, not turned into a note yet.",
+      "dream": "Nyx noticed this while going over your sessions.",
+      "import": "This came from another AI; only you know if it is right.",
+      "stale": "This note has not changed in a long time. Is it still true?"
+    }
+  },
+  "editor": {
+    "title": "Title",
+    "body": "Text to save",
+    "target": "Saved as {{type}}",
+    "pick": "Pick a row on the left."
+  },
+  "projects": {
+    "title": "Projects · where you left off",
+    "openTasks": "{{number}} open tasks",
+    "noTasks": "no tasks",
+    "notes": "{{number}} notes",
+    "empty": "No project notes yet. Add a note to the projects/ folder and it shows up here.",
+    "noResume": "No session note yet."
+  },
+  "timeline": {
+    "title": "Today's sessions",
+    "empty": "No sessions today yet.",
+    "ongoing": "running",
+    "noProject": "No project"
+  },
+  "delivery": {
+    "title": "Sent to the agent on the last message",
+    "empty": "No message yet.",
+    "none": "No note matched this message.",
+    "skipped": "Already sent this session: {{titles}}"
+  },
+  "noteTypes": {
+    "note": "note",
+    "decision": "decision",
+    "rule": "rule",
+    "person": "person",
+    "project": "project",
+    "task": "task",
+    "session": "session",
+    "source": "source"
+  },
+  "notes": {
+    "title": "Notes",
+    "name": "Title",
+    "type": "Kind",
+    "project": "Project",
+    "updated": "Updated",
+    "empty": "No notes found.",
+    "save": "Save",
+    "saved": "Saved",
+    "private": "Private (never sent to agents)",
+    "pick": "Pick a note on the left.",
+    "general": "General"
+  },
+  "tasks": {
+    "add": "Add",
+    "newTitle": "New task",
+    "newProject": "Project (optional)",
+    "open": "Open",
+    "done": "Done",
+    "empty": "No tasks."
+  },
+  "sessions": {
+    "title": "Sessions",
+    "started": "Started",
+    "client": "Agent",
+    "project": "Project",
+    "duration": "Length",
+    "prompts": "Messages",
+    "delivered": "Notes sent",
+    "empty": "No sessions recorded yet.",
+    "minutes": "{{number}} min"
+  },
+  "status": {
+    "title": "Status",
+    "ok": "Fine",
+    "warn": "Needs a look",
+    "fail": "Broken"
+  },
+  "errors": {
+    "generic": "Something went wrong: {{message}}"
+  }
+}

@@ -14,7 +14,8 @@
     "doctor": "Check the setup and say what to fix",
     "update": "Update Nyx (nyx update --rollback returns to the previous version)",
     "review": "List notes that may be stale, empty, duplicated or have broken links",
-    "import": "Move what another AI knows about you: nyx import prompt, then nyx import <file|-> [--yes]"
+    "import": "Move what another AI knows about you: nyx import prompt, then nyx import <file|-> [--yes]",
+    "web": "Open the Nyx page in the browser: nyx web [--port N] [--no-open] [--idle minutes] [--rebuild]"
   },
   "save": {
     "created": "Saved: {{path}}",
@@ -50,7 +51,12 @@
     "localChanges": "The Nyx folder has local changes; commit or remove them before updating.",
     "noRollback": "There is no earlier version to return to.",
     "missingSource": "Give a file or - for standard input, or use: nyx import prompt",
-    "noBlocks": "No [NYX-NOTE] block found."
+    "noBlocks": "No [NYX-NOTE] block found.",
+    "buildFailed": "The page could not be built: {{detail}}",
+    "badRequest": "The request could not be read.",
+    "missingField": "Missing field: {{field}}.",
+    "noteMissing": "No such note: {{path}}.",
+    "queueMissing": "This item is no longer waiting: {{id}}."
   },
   "task": {
     "added": "Task added: {{id}}",
@@ -110,5 +116,12 @@
     "copyFailed": "Copy the prompt above, paste it into the other AI, save its answer to a file and run: nyx import <file>",
     "preview": "{{number}} notes found. Nothing was saved; add --yes to save them.",
     "saved": "{{number}} notes saved with the imported tag."
+  },
+  "web": {
+    "building": "Preparing the page (only the first time and after an update)…",
+    "ready": "Nyx is open: {{url}}\nIt closes by itself {{minutes}} minutes after the last page is closed.",
+    "closed": "Nyx page closed.",
+    "forbidden": "Open this page with the link nyx web printed.",
+    "notFound": "No such address."
   }
 }

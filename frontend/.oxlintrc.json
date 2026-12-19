@@ -55,7 +55,8 @@
         "**/__tests__/**"
       ],
       "rules": { "eslint/max-lines": ["error", { "max": 600, "skipBlankLines": true, "skipComments": true }] }
-    }
+    },
+    { "files": ["src/routes/**"], "rules": { "unicorn/filename-case": "off" } }
   ],
   "ignorePatterns": ["**/gql/**", "**/*.gen.ts", "**/*.d.ts", "**/*.vue", "**/*.svelte"]
 }
