@@ -30,7 +30,7 @@ export function AppHeader() {
 
   return (
     <header className="flex h-[52px] shrink-0 items-center gap-5 bg-bar px-[18px] text-white">
-      <span className="text-base font-bold tracking-tight">nyx</span>
+      <img src="/logo-white.png" alt="nyx" className="h-[18px] w-auto" />
       <nav aria-label={t('nav.overview')} className="flex gap-1">
         {NAV_ITEMS.map((item) => (
           <Link key={item.to} to={item.to} className={NAV_LINK} activeProps={{ className: NAV_ACTIVE }} activeOptions={{ exact: true }}>
