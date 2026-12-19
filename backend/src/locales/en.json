@@ -23,7 +23,8 @@
     "image": "Make pictures in the brand style: nyx image \"<prompt>\" [--format square|portrait|story|wide] [--count 1-4] [--reference media/file.png]",
     "cover": "Make covers with an exact title: nyx cover \"<title>\" [--subtitle text] [--idea text] [--format youtube|blog|portrait|story] [--count 1-4]",
     "brand": "Show or set the brand used for pictures, covers and videos: nyx brand [--name] [--ink #hex] [--accent #hex] [--paper #hex] [--font] [--voice] [--logo media/logo.png]",
-    "video": "Plan and make a short captioned video: nyx video \"<topic>\" [--scenes 5] [--format story|wide|square] [--music file] | nyx video --plan media/videos/<folder>"
+    "video": "Plan and make a short captioned video: nyx video \"<topic>\" [--scenes 5] [--format story|wide|square] [--music file] | nyx video --plan media/videos/<folder>",
+    "scene": "Make a three.js 3D scene as one HTML file: nyx scene \"<description>\" [--from media/scenes/<folder>/scene.html]"
   },
   "save": {
     "created": "Saved: {{path}}",
@@ -78,7 +79,8 @@
     "badColor": "\"{{color}}\" is not a color like #2B4BFF.",
     "noPlan": "The model did not return a usable scene plan; try again.",
     "noFfmpeg": "ffmpeg is needed to make videos (brew install ffmpeg).",
-    "ffmpegFailed": "ffmpeg failed: {{detail}}"
+    "ffmpegFailed": "ffmpeg failed: {{detail}}",
+    "noScene": "The model did not return a usable three.js page; try again."
   },
   "task": {
     "added": "Task added: {{id}}",

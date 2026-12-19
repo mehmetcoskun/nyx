@@ -13,6 +13,7 @@ import { lookCommand } from '#src/commands/look-command';
 import { reindexCommand } from '#src/commands/reindex-command';
 import { reviewCommand } from '#src/commands/review-command';
 import { saveCommand } from '#src/commands/save-command';
+import { sceneCommand } from '#src/commands/scene-command';
 import { searchCommand } from '#src/commands/search-command';
 import { setupCommand } from '#src/commands/setup-command';
 import { taskCommand } from '#src/commands/task-command';
@@ -32,6 +33,7 @@ export const COMMANDS: readonly Command[] = [
   coverCommand,
   brandCommand,
   videoCommand,
+  sceneCommand,
   searchCommand,
   taskCommand,
   contextCommand,

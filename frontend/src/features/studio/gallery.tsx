@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { Message } from '@/components/ui/message';
 import type { Creation } from '@/lib/api-types';
@@ -27,6 +28,11 @@ export function Gallery({ creations }: { creations: Creation[] }) {
         <section key={creation.id} className="border-b border-line-soft px-3.5 py-3">
           <div className="mb-2 flex items-baseline gap-2">
             <span className="truncate font-medium">{creation.title}</span>
+            {creation.kind === 'video' && creation.prompt ? (
+              <Link to="/studio" search={{ kind: 'video', plan: creation.prompt }} className="shrink-0 text-[11px] text-accent-ink hover:underline">
+                {t('studio.openPlan')}
+              </Link>
+            ) : null}
             <span className="ml-auto shrink-0 text-[11px] text-muted">{formatMoment(creation.at, i18n.language)}</span>
           </div>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-2">

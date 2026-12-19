@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { extname } from 'node:path';
 import { BINARY_TYPE } from '#src/media/describe-media';
 import { hasOpenRouter } from '#src/openrouter/openrouter-client';
+import { makeScene } from '#src/scene/make-scene';
 import { readBrand, writeBrand } from '#src/studio/brand';
 import { listCreations, requireMediaFile } from '#src/studio/creations';
 import { FORMATS } from '#src/studio/formats';
@@ -79,4 +80,10 @@ export async function videoRender({ vault, request }: Context): Promise<unknown>
 
 export function videoPlanGet({ vault, url }: Context): unknown {
   return readPlan(vault, url.searchParams.get('path') ?? '');
+}
+
+export async function studioScene({ vault, request }: Context): Promise<unknown> {
+  const body = await readBody(request);
+  const from = text(body, 'from');
+  return makeScene(vault, { description: requireText(body, 'description'), from: from || undefined });
 }

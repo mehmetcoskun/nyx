@@ -282,7 +282,8 @@
     "kinds": {
       "image": "Görsel",
       "cover": "Kapak",
-      "video": "Video"
+      "video": "Video",
+      "scene": "3B"
     },
     "prompt": "Ne görmek istiyorsun?",
     "promptHint": "ör. sabah ışığında sade bir çalışma masası, üstte dizüstü",
@@ -330,6 +331,12 @@
     "seconds": "Sn",
     "music": "Müzik dosyası (isteğe bağlı)",
     "render": "Videoyu üret",
-    "savePlan": "Planı kaydet"
+    "savePlan": "Planı kaydet",
+    "changeScene": "Başlangıç",
+    "newScene": "Yeni sahne",
+    "whatToChange": "Neyi değiştireyim?",
+    "describeScene": "Sahneyi tarif et",
+    "sceneHint": "ör. yavaşça dönen, düşük poligonlu bir gezegen ve etrafında uydular",
+    "openPlan": "Planı aç"
   }
 }

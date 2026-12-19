@@ -23,7 +23,8 @@
     "image": "Markanın tarzında görsel üret: nyx image \"<istem>\" [--format square|portrait|story|wide] [--count 1-4] [--reference media/dosya.png]",
     "cover": "Başlığı birebir yazılmış kapak üret: nyx cover \"<başlık>\" [--subtitle metin] [--idea metin] [--format youtube|blog|portrait|story] [--count 1-4]",
     "brand": "Görsel, kapak ve videoda kullanılan markayı göster ya da ayarla: nyx brand [--name] [--ink #hex] [--accent #hex] [--paper #hex] [--font] [--voice] [--logo media/logo.png]",
-    "video": "Alt yazılı kısa video planla ve üret: nyx video \"<konu>\" [--scenes 5] [--format story|wide|square] [--music dosya] | nyx video --plan media/videos/<klasör>"
+    "video": "Alt yazılı kısa video planla ve üret: nyx video \"<konu>\" [--scenes 5] [--format story|wide|square] [--music dosya] | nyx video --plan media/videos/<klasör>",
+    "scene": "Tek HTML dosyalık three.js 3B sahne üret: nyx scene \"<tarif>\" [--from media/scenes/<klasör>/scene.html]"
   },
   "save": {
     "created": "Kaydedildi: {{path}}",
@@ -78,7 +79,8 @@
     "badColor": "\"{{color}}\" #2B4BFF gibi bir renk değil.",
     "noPlan": "Model kullanılabilir bir sahne planı döndürmedi; yeniden dene.",
     "noFfmpeg": "Video için ffmpeg gerekli (brew install ffmpeg).",
-    "ffmpegFailed": "ffmpeg hata verdi: {{detail}}"
+    "ffmpegFailed": "ffmpeg hata verdi: {{detail}}",
+    "noScene": "Model kullanılabilir bir three.js sayfası döndürmedi; yeniden dene."
   },
   "task": {
     "added": "Görev eklendi: {{id}}",

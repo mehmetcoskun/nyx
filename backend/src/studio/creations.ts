@@ -43,7 +43,7 @@ function toCreation(value: unknown): Creation[] {
   return [{ id, kind, title: typeof title === 'string' ? title : '', prompt: typeof prompt === 'string' ? prompt : '', files: kept, at }];
 }
 
-// Newest first; a creation whose files were deleted by hand drops out of the list.
+// Newest first; deleted files drop out and a file made again shows once.
 export function listCreations(vault: string): Creation[] {
   const log = statePath(vault, CREATIONS_LOG);
   if (!existsSync(log)) return [];
@@ -57,7 +57,8 @@ export function listCreations(vault: string): Creation[] {
       }
     })
     .filter((creation) => creation.files.some((file) => existsSync(join(vault, file))))
-    .reverse();
+    .reverse()
+    .filter((creation, index, all) => all.findIndex((other) => other.files.join() === creation.files.join()) === index);
 }
 
 // Paths come from the browser, so only files under media/ are ever served.

@@ -7,11 +7,12 @@ import { SkeletonLines } from '@/components/ui/skeleton-lines';
 import { BrandForm } from './brand-form';
 import { Gallery } from './gallery';
 import { MakeForm } from './make-form';
+import { SceneForm } from './scene-form';
 import { useStudio } from './use-studio';
 import { useStudioAction } from './use-studio-action';
 import { VideoForm } from './video-form';
 
-export const STUDIO_KINDS = ['image', 'cover', 'video'] as const;
+export const STUDIO_KINDS = ['image', 'cover', 'video', 'scene'] as const;
 export type StudioKind = (typeof STUDIO_KINDS)[number];
 
 export function StudioPage({ kind, plan }: { kind: StudioKind; plan: string | null }) {
@@ -40,9 +41,11 @@ export function StudioPage({ kind, plan }: { kind: StudioKind; plan: string | nu
         {studio.error ? <ErrorMessage error={studio.error} /> : null}
         {data ? (
           <>
-            {kind === 'video' ? (
-              <VideoForm plan={plan} canGenerate={data.canGenerate} />
-            ) : (
+            {kind === 'video' ? <VideoForm plan={plan} canGenerate={data.canGenerate} /> : null}
+            {kind === 'scene' ? (
+              <SceneForm scenes={shown} canGenerate={data.canGenerate} isBusy={action.isPending} onMake={(request) => action.mutate(request)} />
+            ) : null}
+            {kind === 'image' || kind === 'cover' ? (
               <MakeForm
                 key={kind}
                 kind={kind}
@@ -51,7 +54,7 @@ export function StudioPage({ kind, plan }: { kind: StudioKind; plan: string | nu
                 isBusy={action.isPending}
                 onMake={(request) => action.mutate(request)}
               />
-            )}
+            ) : null}
             {action.error ? (
               <div className="px-3.5 pb-2">
                 <ErrorMessage error={action.error} />

@@ -282,7 +282,8 @@
     "kinds": {
       "image": "Picture",
       "cover": "Cover",
-      "video": "Video"
+      "video": "Video",
+      "scene": "3D"
     },
     "prompt": "What should it show?",
     "promptHint": "e.g. a calm desk in morning light with a laptop",
@@ -330,6 +331,12 @@
     "seconds": "Sec",
     "music": "Music file (optional)",
     "render": "Make the video",
-    "savePlan": "Save plan"
+    "savePlan": "Save plan",
+    "changeScene": "Start from",
+    "newScene": "New scene",
+    "whatToChange": "What should change?",
+    "describeScene": "Describe the scene",
+    "sceneHint": "e.g. a slowly turning low-poly planet with moons around it",
+    "openPlan": "Open plan"
   }
 }

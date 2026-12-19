@@ -6,6 +6,7 @@ import { QUERY_KEYS } from '@/lib/query-keys';
 export type StudioAction =
   | { action: 'image'; prompt: string; format: string; count: number }
   | { action: 'cover'; title: string; subtitle: string; idea: string; format: string; count: number }
+  | { action: 'scene'; description: string; from: string }
   | { action: 'brand'; brand: Brand };
 
 function run(request: StudioAction): Promise<unknown> {
