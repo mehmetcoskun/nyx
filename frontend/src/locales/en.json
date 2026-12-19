@@ -8,7 +8,8 @@
     "search": "Search notes",
     "usage": "Usage",
     "capture": "Capture",
-    "bridge": "Bridge"
+    "bridge": "Bridge",
+    "studio": "Studio"
   },
   "clients": {
     "claude": "Claude",
@@ -274,5 +275,50 @@
     "sent": "{{number}} notes in the approval queue.",
     "toQueue": "Go to Kontrol",
     "noBlocks": "No [NYX-NOTE] block found in the text."
+  },
+  "studio": {
+    "title": "Studio",
+    "kind": "What to make",
+    "kinds": {
+      "image": "Picture",
+      "cover": "Cover"
+    },
+    "prompt": "What should it show?",
+    "promptHint": "e.g. a calm desk in morning light with a laptop",
+    "subtitle": "Subtitle",
+    "idea": "Background idea",
+    "ideaHint": "taken from the title when empty",
+    "format": "Size",
+    "count": "How many",
+    "make": "Make",
+    "making": "Making…",
+    "needsKey": "Add OPENROUTER_API_KEY to backend/.env to make pictures.",
+    "empty": "Nothing made yet.",
+    "brand": "Brand",
+    "saveBrand": "Save brand",
+    "brandFields": {
+      "ink": "Main color",
+      "accent": "Accent",
+      "paper": "Background",
+      "name": "Brand name",
+      "font": "Font",
+      "voice": "Tone",
+      "logo": "Logo file"
+    },
+    "brandHints": {
+      "name": "written small on covers",
+      "font": "e.g. Helvetica",
+      "voice": "e.g. plain, calm, technical",
+      "logo": "media/logo.png"
+    },
+    "formats": {
+      "square": "Square 1080×1080",
+      "portrait": "Portrait 1080×1350",
+      "story": "Story 1080×1920",
+      "wide": "Wide 1920×1080",
+      "youtube": "YouTube 1280×720",
+      "blog": "Blog 1600×900"
+    },
+    "coverTitle": "Cover title"
   }
 }

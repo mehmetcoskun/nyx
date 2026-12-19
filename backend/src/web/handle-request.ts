@@ -22,7 +22,8 @@ async function handleApi(app: WebApp, request: Request, url: URL): Promise<Respo
   const handler = findRoute(request.method, url.pathname);
   if (!handler) return errorResponse(STATUS_NOT_FOUND, t('web.notFound'));
   try {
-    return Response.json(await handler({ vault: app.vault, request, url }));
+    const result = await handler({ vault: app.vault, request, url });
+    return result instanceof Response ? result : Response.json(result);
   } catch (error) {
     if (error instanceof NyxError) return errorResponse(STATUS_BAD_REQUEST, t(error.key, error.values));
     return errorResponse(STATUS_SERVER_ERROR, error instanceof Error ? error.message : String(error));

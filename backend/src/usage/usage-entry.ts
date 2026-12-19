@@ -18,6 +18,11 @@ export function readField(source: unknown, key: string): unknown {
   return Object.entries(source).find(([name]) => name === key)?.[1];
 }
 
+// Walks nested objects and arrays, so a deep field of an untyped reply can be read without casts.
+export function readPath(source: unknown, ...keys: (string | number)[]): unknown {
+  return keys.reduce<unknown>((value, key) => readField(value, String(key)), source);
+}
+
 export function readTextField(source: unknown, key: string): string {
   const value = readField(source, key);
   return typeof value === 'string' ? value : '';

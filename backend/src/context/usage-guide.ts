@@ -6,5 +6,6 @@ export const USAGE_GUIDE = `## How to use Nyx
 - When a rule can be checked in commands, file paths or written text, add --forbid "<regex>" [--forbid-in command|file|content]; Nyx then stops the turn that breaks it.
 - Before the session ends, save what was done and what is next: nyx save --type session --title "<date> <topic>" --project "<project>" --body "<result, open items, next step>"
 - To see an image, PDF or video or hear audio (a file or a video link): nyx look <file|url> [--ask "question"]
+- Pictures in the brand's style: nyx image "<prompt>" [--format square|portrait|story|wide] [--count n]; covers with an exact title: nyx cover "<title>" [--subtitle ..] [--format youtube|blog|portrait|story]
 - Tasks: nyx task add "<title>" [--project "<project>"], nyx task list, nyx task done <id>
 - Notes are Markdown files in the vault; open them directly when an excerpt is not enough.`;

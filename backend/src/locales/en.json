@@ -19,7 +19,10 @@
     "capture": "Capture a link, text or file for later: nyx capture <link|text|file> [--project name]",
     "dream": "Read your recent messages to agents and suggest rules and decisions to remember: nyx dream [--days 7]",
     "look": "Read an image, PDF, audio or video (file or link) and print what it holds: nyx look <file|url> [--ask \"question\"]",
-    "bridge": "Make a memory summary file to upload to ChatGPT or Gemini: nyx bridge [--project name] [--out file] [--copy]"
+    "bridge": "Make a memory summary file to upload to ChatGPT or Gemini: nyx bridge [--project name] [--out file] [--copy]",
+    "image": "Make pictures in the brand style: nyx image \"<prompt>\" [--format square|portrait|story|wide] [--count 1-4] [--reference media/file.png]",
+    "cover": "Make covers with an exact title: nyx cover \"<title>\" [--subtitle text] [--idea text] [--format youtube|blog|portrait|story] [--count 1-4]",
+    "brand": "Show or set the brand used for pictures, covers and videos: nyx brand [--name] [--ink #hex] [--accent #hex] [--paper #hex] [--font] [--voice] [--logo media/logo.png]"
   },
   "save": {
     "created": "Saved: {{path}}",
@@ -69,7 +72,9 @@
     "fileTooLarge": "The file is too large.",
     "badPattern": "\"{{pattern}}\" is not a valid regular expression.",
     "noMediaReader": "Nothing can read this yet: add OPENROUTER_API_KEY to backend/.env (or NYX_WHISPER_MODEL for speech).",
-    "notMedia": "\"{{input}}\" is not an image, PDF, audio or video file or link."
+    "notMedia": "\"{{input}}\" is not an image, PDF, audio or video file or link.",
+    "noImage": "The model returned no picture: {{detail}}",
+    "badColor": "\"{{color}}\" is not a color like #2B4BFF."
   },
   "task": {
     "added": "Task added: {{id}}",
@@ -173,5 +178,10 @@
     "written": "Bridge file ready: {{path}} ({{included}} notes; {{left}} did not fit)",
     "copied": "The content is on the clipboard too.",
     "next": "Upload the file to ChatGPT or Gemini. To bring back the [NYX-NOTE] blocks in their answers: nyx import <file> --yes, or the Bridge page in the web UI."
+  },
+  "studio": {
+    "made": "Made: {{path}}",
+    "brandTitle": "Brand",
+    "brandBody": "Nyx uses these colors, font and tone for pictures, covers and videos."
   }
 }

@@ -15,6 +15,7 @@ import { Route as CaptureRouteImport } from './routes/capture'
 import { Route as NotesRouteImport } from './routes/notes'
 import { Route as SessionsRouteImport } from './routes/sessions'
 import { Route as StatusRouteImport } from './routes/status'
+import { Route as StudioRouteImport } from './routes/studio'
 import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as UsageRouteImport } from './routes/usage'
 
@@ -48,6 +49,11 @@ const StatusRoute = StatusRouteImport.update({
   path: '/status',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StudioRoute = StudioRouteImport.update({
+  id: '/studio',
+  path: '/studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TasksRoute = TasksRouteImport.update({
   id: '/tasks',
   path: '/tasks',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/notes': typeof NotesRoute
   '/sessions': typeof SessionsRoute
   '/status': typeof StatusRoute
+  '/studio': typeof StudioRoute
   '/tasks': typeof TasksRoute
   '/usage': typeof UsageRoute
 }
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/notes': typeof NotesRoute
   '/sessions': typeof SessionsRoute
   '/status': typeof StatusRoute
+  '/studio': typeof StudioRoute
   '/tasks': typeof TasksRoute
   '/usage': typeof UsageRoute
 }
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/notes': typeof NotesRoute
   '/sessions': typeof SessionsRoute
   '/status': typeof StatusRoute
+  '/studio': typeof StudioRoute
   '/tasks': typeof TasksRoute
   '/usage': typeof UsageRoute
 }
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/notes'
     | '/sessions'
     | '/status'
+    | '/studio'
     | '/tasks'
     | '/usage'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/notes'
     | '/sessions'
     | '/status'
+    | '/studio'
     | '/tasks'
     | '/usage'
   id:
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/notes'
     | '/sessions'
     | '/status'
+    | '/studio'
     | '/tasks'
     | '/usage'
   fileRoutesById: FileRoutesById
@@ -130,6 +142,7 @@ export interface RootRouteChildren {
   NotesRoute: typeof NotesRoute
   SessionsRoute: typeof SessionsRoute
   StatusRoute: typeof StatusRoute
+  StudioRoute: typeof StudioRoute
   TasksRoute: typeof TasksRoute
   UsageRoute: typeof UsageRoute
 }
@@ -178,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StatusRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/studio': {
+      id: '/studio'
+      path: '/studio'
+      fullPath: '/studio'
+      preLoaderRoute: typeof StudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tasks': {
       id: '/tasks'
       path: '/tasks'
@@ -202,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   NotesRoute: NotesRoute,
   SessionsRoute: SessionsRoute,
   StatusRoute: StatusRoute,
+  StudioRoute: StudioRoute,
   TasksRoute: TasksRoute,
   UsageRoute: UsageRoute,
 }

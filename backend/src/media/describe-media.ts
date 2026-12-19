@@ -11,6 +11,7 @@ export type MediaSource = { type: CaptureType; file: string | null; url: string 
 
 // Reads images, audio, video and PDF in one request; NYX_MEDIA_MODEL in backend/.env picks another.
 const DEFAULT_MEDIA_MODEL = 'google/gemini-3.8-flash';
+export const BINARY_TYPE = 'application/octet-stream';
 const VIDEO_UPLOAD_BYTES = 20_000_000;
 const MIME: Record<string, string> = {
   '.png': 'image/png',
@@ -32,7 +33,7 @@ const ASKS: Partial<Record<CaptureType, string>> = {
 };
 
 function dataUrl(file: string): string {
-  const mime = MIME[extname(file).toLowerCase()] ?? 'application/octet-stream';
+  const mime = MIME[extname(file).toLowerCase()] ?? BINARY_TYPE;
   return `data:${mime};base64,${readFileSync(file).toString('base64')}`;
 }
 

@@ -8,7 +8,8 @@
     "search": "Notlarda ara",
     "usage": "Kullanım",
     "capture": "Yakala",
-    "bridge": "Köprü"
+    "bridge": "Köprü",
+    "studio": "Stüdyo"
   },
   "clients": {
     "claude": "Claude",
@@ -274,5 +275,50 @@
     "sent": "{{number}} not onay kuyruğunda.",
     "toQueue": "Kontrol'e git",
     "noBlocks": "Metinde [NYX-NOTE] bloğu bulunamadı."
+  },
+  "studio": {
+    "title": "Stüdyo",
+    "kind": "Ne üretilecek",
+    "kinds": {
+      "image": "Görsel",
+      "cover": "Kapak"
+    },
+    "prompt": "Ne görmek istiyorsun?",
+    "promptHint": "ör. sabah ışığında sade bir çalışma masası, üstte dizüstü",
+    "subtitle": "Alt başlık",
+    "idea": "Arka plan fikri",
+    "ideaHint": "boş bırakırsan başlıktan çıkarılır",
+    "format": "Boyut",
+    "count": "Adet",
+    "make": "Üret",
+    "making": "Üretiliyor…",
+    "needsKey": "Üretmek için backend/.env içine OPENROUTER_API_KEY gir.",
+    "empty": "Henüz bir şey üretilmedi.",
+    "brand": "Marka",
+    "saveBrand": "Markayı kaydet",
+    "brandFields": {
+      "ink": "Ana renk",
+      "accent": "Vurgu",
+      "paper": "Zemin",
+      "name": "Marka adı",
+      "font": "Yazı tipi",
+      "voice": "Ton",
+      "logo": "Logo dosyası"
+    },
+    "brandHints": {
+      "name": "kapakta küçük yazılır",
+      "font": "ör. Helvetica",
+      "voice": "ör. sade, sakin, teknik",
+      "logo": "media/logo.png"
+    },
+    "formats": {
+      "square": "Kare 1080×1080",
+      "portrait": "Dikey 1080×1350",
+      "story": "Hikâye 1080×1920",
+      "wide": "Geniş 1920×1080",
+      "youtube": "YouTube 1280×720",
+      "blog": "Blog 1600×900"
+    },
+    "coverTitle": "Kapak başlığı"
   }
 }

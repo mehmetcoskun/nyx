@@ -19,7 +19,10 @@
     "capture": "Bir bağlantıyı, metni ya da dosyayı sonrası için yakala: nyx capture <bağlantı|metin|dosya> [--project ad]",
     "dream": "Ajanlara son yazdıklarını okuyup akılda tutulacak kural ve kararlar öner: nyx dream [--days 7]",
     "look": "Bir görseli, PDF'i, sesi ya da videoyu (dosya ya da bağlantı) okuyup içinde ne olduğunu yaz: nyx look <dosya|bağlantı> [--ask \"soru\"]",
-    "bridge": "ChatGPT ya da Gemini'ye yüklenecek hafıza özeti dosyası hazırla: nyx bridge [--project ad] [--out dosya] [--copy]"
+    "bridge": "ChatGPT ya da Gemini'ye yüklenecek hafıza özeti dosyası hazırla: nyx bridge [--project ad] [--out dosya] [--copy]",
+    "image": "Markanın tarzında görsel üret: nyx image \"<istem>\" [--format square|portrait|story|wide] [--count 1-4] [--reference media/dosya.png]",
+    "cover": "Başlığı birebir yazılmış kapak üret: nyx cover \"<başlık>\" [--subtitle metin] [--idea metin] [--format youtube|blog|portrait|story] [--count 1-4]",
+    "brand": "Görsel, kapak ve videoda kullanılan markayı göster ya da ayarla: nyx brand [--name] [--ink #hex] [--accent #hex] [--paper #hex] [--font] [--voice] [--logo media/logo.png]"
   },
   "save": {
     "created": "Kaydedildi: {{path}}",
@@ -69,7 +72,9 @@
     "fileTooLarge": "Dosya çok büyük.",
     "badPattern": "\"{{pattern}}\" geçerli bir düzenli ifade değil.",
     "noMediaReader": "Bunu okuyacak bir şey yok: backend/.env içine OPENROUTER_API_KEY gir (konuşma için NYX_WHISPER_MODEL da olur).",
-    "notMedia": "\"{{input}}\" bir görsel, PDF, ses ya da video dosyası veya bağlantısı değil."
+    "notMedia": "\"{{input}}\" bir görsel, PDF, ses ya da video dosyası veya bağlantısı değil.",
+    "noImage": "Model görsel döndürmedi: {{detail}}",
+    "badColor": "\"{{color}}\" #2B4BFF gibi bir renk değil."
   },
   "task": {
     "added": "Görev eklendi: {{id}}",
@@ -173,5 +178,10 @@
     "written": "Köprü dosyası hazır: {{path}} ({{included}} not; sığmayan {{left}} not dışarıda kaldı)",
     "copied": "İçerik panoya da kopyalandı.",
     "next": "Dosyayı ChatGPT ya da Gemini'ye yükle. Cevaplarındaki [NYX-NOTE] bloklarını geri getirmek için: nyx import <dosya> --yes ya da web arayüzünde Köprü sayfası."
+  },
+  "studio": {
+    "made": "Üretildi: {{path}}",
+    "brandTitle": "Marka",
+    "brandBody": "Nyx görsel, kapak ve videolarda bu renkleri, yazı tipini ve tonu kullanır."
   }
 }

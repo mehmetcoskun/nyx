@@ -83,6 +83,12 @@ export type BridgePack = { text: string; included: number; left: number; chars: 
 
 export type NoteBlock = { type: string; title: string; tags: string[]; body: string };
 
+export type Brand = { name: string; ink: string; accent: string; paper: string; font: string; voice: string; logo: string };
+
+export type Creation = { id: string; kind: 'image' | 'cover' | 'video' | 'scene'; title: string; prompt: string; files: string[]; at: string };
+
+export type StudioState = { brand: Brand; creations: Creation[]; formats: string[]; canGenerate: boolean };
+
 export type CaptureStatus = 'working' | 'ready' | 'waiting' | 'failed';
 
 export type Capture = {

@@ -15,6 +15,7 @@ import { buildUsageReport } from '#src/usage/usage-report';
 import { bridgeImport, bridgePack, bridgePreview } from './api-bridge';
 import { captureEdit, captureList, captureNew, captureRetry, captureUpload } from './api-captures';
 import { editNote, getNote, listNotes } from './api-notes';
+import { brandSave, mediaFile, studioCover, studioImage, studioState } from './api-studio';
 import { optionalText, readBody, requireFlag, requireText } from './request-body';
 
 type ApiContext = { vault: string; request: Request; url: URL };
@@ -102,6 +103,11 @@ const ROUTES: Record<string, Handler> = {
   [`${POST} /api/captures/upload`]: captureUpload,
   [`${POST} /api/captures/retry`]: captureRetry,
   [`${GET} /api/sessions`]: ({ vault }) => listSessions(vault),
+  [`${GET} /api/studio`]: studioState,
+  [`${PUT} /api/brand`]: brandSave,
+  [`${POST} /api/studio/image`]: studioImage,
+  [`${POST} /api/studio/cover`]: studioCover,
+  [`${GET} /api/media`]: mediaFile,
   [`${GET} /api/bridge`]: bridgePack,
   [`${POST} /api/bridge/preview`]: bridgePreview,
   [`${POST} /api/bridge/import`]: bridgeImport,

@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { to: '/notes', label: 'nav.notes' },
   { to: '/tasks', label: 'nav.tasks' },
   { to: '/sessions', label: 'nav.sessions' },
+  { to: '/studio', label: 'nav.studio' },
   { to: '/bridge', label: 'nav.bridge' },
   { to: '/usage', label: 'nav.usage' },
   { to: '/status', label: 'nav.status' },
