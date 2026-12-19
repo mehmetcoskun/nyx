@@ -6,7 +6,7 @@ export type CodexState = { session: string; cwd: string; model: string };
 function handleEvent(payload: unknown, time: string, state: CodexState, parsed: ParsedLines): void {
   const kind = readTextField(payload, 'type');
   const base = { session: state.session, cwd: state.cwd, time };
-  if (kind === 'user_message') parsed.prompts.push(base);
+  if (kind === 'user_message') parsed.prompts.push({ ...base, text: readTextField(payload, 'message') });
   const usage = readField(readField(payload, 'info'), 'last_token_usage');
   if (kind !== 'token_count' || !usage) return;
   const input = readNumber(usage, 'input_tokens');

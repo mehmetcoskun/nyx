@@ -45,7 +45,11 @@ export type Overview = {
   recentSessions: SessionRecord[];
   lastDelivery: LastDelivery | null;
   projects: ProjectSummary[];
+  lastDream: DreamResult | null;
+  canDream: boolean;
 };
+
+export type DreamResult = { at: string; days: number; prompts: number; added: number; skipped: number };
 
 export type Meta = { language: string; vault: string; clients: { name: string; isConnected: boolean }[] };
 

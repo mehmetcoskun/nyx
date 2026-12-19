@@ -1,11 +1,10 @@
-import { getLanguage } from '#src/locales/translate';
+import { getLanguage, LANGUAGE_NAMES } from '#src/locales/translate';
 import { chat, hasOpenRouter, modelFor } from '#src/openrouter/openrouter-client';
 
 // Cheap, quick and good in Turkish; NYX_TEXT_MODEL in backend/.env picks another.
 const DEFAULT_TEXT_MODEL = 'anthropic/claude-haiku-5.5';
 const MAX_INPUT_CHARS = 60_000;
 const FALLBACK_CHARS = 1200;
-const LANGUAGE_NAMES = { en: 'English', tr: 'Turkish' };
 
 // Whole paragraphs up to a length, so the stand-in summary never stops mid-sentence.
 function firstParagraphs(text: string): string {

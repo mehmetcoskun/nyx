@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ErrorMessage } from '@/components/ui/error-message';
 import { Panel } from '@/components/ui/panel';
 import { Skeleton } from '@/components/ui/skeleton';
+import { DreamButton } from '@/features/queue/dream-button';
 import { QueueEditor, type Draft } from '@/features/queue/queue-editor';
 import { QueueTable } from '@/features/queue/queue-table';
 import { useQueueAction } from '@/features/queue/use-queue-action';
@@ -60,7 +61,13 @@ export function OverviewPage() {
               <span className="rounded-full bg-ink px-[7px] py-px text-[11px] text-white">{queue.length}</span>
             </>
           }
-          aside={action.error ? <span className="text-fail">{action.error.message}</span> : t('queue.hint')}
+          aside={
+            action.error ? (
+              <span className="text-fail">{action.error.message}</span>
+            ) : (
+              <DreamButton last={overview.data.lastDream} canDream={overview.data.canDream} />
+            )
+          }
         >
           <QueueTable
             items={queue}

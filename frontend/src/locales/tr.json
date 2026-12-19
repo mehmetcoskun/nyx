@@ -31,7 +31,6 @@
   },
   "queue": {
     "title": "Onay bekleyenler",
-    "hint": "Onayla ya da reddet; satıra tıkla, sağda düzenle",
     "kind": "Tür",
     "what": "Ne",
     "source": "Nereden",
@@ -227,5 +226,13 @@
     "retry": "Yeniden dene",
     "save": "Kaydet",
     "dismiss": "Sil"
+  },
+  "dream": {
+    "run": "Rüya gör",
+    "running": "Rüya görülüyor…",
+    "hint": "Son 7 günde ajanlara yazdıklarını OpenRouter üzerinden okur, kalıcı kural ve kararları buraya öneri olarak koyar",
+    "last": "Son rüya {{when}} · {{added}} öneri",
+    "never": "Henüz rüya görülmedi",
+    "needsKey": "Rüya için backend/.env içine OPENROUTER_API_KEY gir"
   }
 }

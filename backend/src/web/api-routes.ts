@@ -1,9 +1,11 @@
 import { buildOverview } from '#src/activity/overview';
 import { listSessions } from '#src/activity/session-history';
+import { DEFAULT_DREAM_DAYS } from '#src/commands/dream-command';
 import { readJsonObject } from '#src/config/json-file';
 import { CLIENTS } from '#src/connect/clients';
 import { hasNyxHooks } from '#src/connect/hook-config';
 import { runChecks } from '#src/doctor/run-checks';
+import { runDream } from '#src/dream/run-dream';
 import { approveItem, dismissItem } from '#src/inbox/approval-queue';
 import { getLanguage, t } from '#src/locales/translate';
 import { addTask, completeTask, listTasks, reopenTask } from '#src/tasks/tasks';
@@ -79,6 +81,7 @@ const ROUTES: Record<string, Handler> = {
     clients: CLIENTS.map((client) => ({ name: client.name, isConnected: hasNyxHooks(readJsonObject(client.configFile())) })),
   }),
   [`${GET} /api/overview`]: ({ vault }) => buildOverview(vault),
+  [`${POST} /api/dream`]: ({ vault }) => runDream(vault, DEFAULT_DREAM_DAYS),
   [`${GET} /api/notes`]: (context) => listNotes(context.vault, query(context, 'query')),
   [`${GET} /api/note`]: (context) => getNote(context.vault, query(context, 'path')),
   [`${PUT} /api/note`]: saveNoteEdit,

@@ -16,7 +16,8 @@
     "review": "Eskimiş, boş, iki kez yazılmış ya da kırık bağlantılı olabilecek notları listele",
     "import": "Başka bir yapay zekanın senin hakkında bildiklerini taşı: nyx import prompt, sonra nyx import <dosya|-> [--yes]",
     "web": "Nyx sayfasını tarayıcıda aç: nyx web [--port N] [--no-open] [--idle dakika] [--rebuild]",
-    "capture": "Bir bağlantıyı, metni ya da dosyayı sonrası için yakala: nyx capture <bağlantı|metin|dosya> [--project ad]"
+    "capture": "Bir bağlantıyı, metni ya da dosyayı sonrası için yakala: nyx capture <bağlantı|metin|dosya> [--project ad]",
+    "dream": "Ajanlara son yazdıklarını okuyup akılda tutulacak kural ve kararlar öner: nyx dream [--days 7]"
   },
   "save": {
     "created": "Kaydedildi: {{path}}",
@@ -136,5 +137,8 @@
     "waiting": "Yakalandı: {{title}}. İçeriği görme ve duyma modülü kurulunca okunur.",
     "working": "Yakalandı, hâlâ okunuyor: {{title}}",
     "failed": "Yakalandı ama okunamadı: {{title}} ({{error}})"
+  },
+  "dream": {
+    "done": "{{prompts}} mesaj okundu; {{added}} öneri onay kuyruğuna eklendi, {{skipped}} tanesi zaten biliniyordu."
   }
 }

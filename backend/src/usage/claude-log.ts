@@ -9,6 +9,16 @@ function isTypedPrompt(message: unknown): boolean {
   return Array.isArray(content) && !content.some((block) => readTextField(block, 'type') === 'tool_result');
 }
 
+function promptText(message: unknown): string {
+  const content = readField(message, 'content');
+  if (typeof content === 'string') return content;
+  if (!Array.isArray(content)) return '';
+  return content
+    .filter((block) => readTextField(block, 'type') === 'text')
+    .map((block) => readTextField(block, 'text'))
+    .join('\n');
+}
+
 export function parseClaudeLines(lines: string[], state: ClaudeState): ParsedLines {
   const parsed: ParsedLines = { entries: [], prompts: [] };
   for (const line of lines) {
@@ -17,7 +27,7 @@ export function parseClaudeLines(lines: string[], state: ClaudeState): ParsedLin
     const message = readField(record, 'message');
     const base = { session: readTextField(record, 'sessionId'), cwd: readTextField(record, 'cwd'), time: readTextField(record, 'timestamp') };
     const isSidechain = readField(record, 'isSidechain') === true;
-    if (type === 'user' && !isSidechain && isTypedPrompt(message)) parsed.prompts.push(base);
+    if (type === 'user' && !isSidechain && isTypedPrompt(message)) parsed.prompts.push({ ...base, text: promptText(message) });
     const usage = readField(message, 'usage');
     const id = readTextField(message, 'id');
     if (type !== 'assistant' || !usage || id === state.lastMessageId) continue;

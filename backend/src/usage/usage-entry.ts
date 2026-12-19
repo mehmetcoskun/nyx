@@ -5,7 +5,7 @@ export type TokenCounts = { input: number; cacheRead: number; cacheWrite: number
 // One model reply, already reduced to the fields the panel shows.
 type UsageEntry = TokenCounts & { client: UsageClient; session: string; cwd: string; model: string; time: string };
 
-export type ParsedLines = { entries: UsageEntry[]; prompts: { session: string; cwd: string; time: string }[] };
+export type ParsedLines = { entries: UsageEntry[]; prompts: { session: string; cwd: string; time: string; text: string }[] };
 
 export function readNumber(source: unknown, key: string): number {
   if (typeof source !== 'object' || source === null) return 0;

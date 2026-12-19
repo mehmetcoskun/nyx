@@ -2,6 +2,7 @@ import { captureCommand } from '#src/commands/capture-command';
 import { connectCommand } from '#src/commands/connect-command';
 import { contextCommand } from '#src/commands/context-command';
 import { doctorCommand } from '#src/commands/doctor-command';
+import { dreamCommand } from '#src/commands/dream-command';
 import { hookCommand } from '#src/commands/hook-command';
 import { importCommand } from '#src/commands/import-command';
 import { reindexCommand } from '#src/commands/reindex-command';
@@ -18,6 +19,7 @@ export const COMMANDS: readonly Command[] = [
   setupCommand,
   saveCommand,
   captureCommand,
+  dreamCommand,
   searchCommand,
   taskCommand,
   contextCommand,

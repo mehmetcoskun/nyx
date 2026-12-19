@@ -20,6 +20,9 @@ export function setLanguage(language: Language): void {
   void i18next.changeLanguage(language);
 }
 
+// The language a model is asked to answer in.
+export const LANGUAGE_NAMES: Record<Language, string> = { en: 'English', tr: 'Turkish' };
+
 export function getLanguage(): Language {
   return isLanguage(i18next.language) ? i18next.language : 'en';
 }

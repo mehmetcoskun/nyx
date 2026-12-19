@@ -31,7 +31,6 @@
   },
   "queue": {
     "title": "Waiting for you",
-    "hint": "Approve or dismiss; click a row to edit it on the right",
     "kind": "Kind",
     "what": "What",
     "source": "From",
@@ -227,5 +226,13 @@
     "retry": "Try again",
     "save": "Save",
     "dismiss": "Delete"
+  },
+  "dream": {
+    "run": "Dream",
+    "running": "Dreaming…",
+    "hint": "Reads what you wrote to agents in the last 7 days through OpenRouter and suggests lasting rules and decisions here",
+    "last": "Last dream {{when}} · {{added}} suggestions",
+    "never": "No dream yet",
+    "needsKey": "Add OPENROUTER_API_KEY to backend/.env to dream"
   }
 }
