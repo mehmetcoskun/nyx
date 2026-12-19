@@ -4,6 +4,7 @@ const TURKISH_LOCALE = 'tr';
 const FOLDS: Record<string, string> = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
 
 export function foldText(text: string): string {
-  const lowered = text.toLocaleLowerCase(TURKISH_LOCALE);
+  // macOS gives file names in decomposed form (s + combining cedilla); composing first keeps ş a single letter.
+  const lowered = text.normalize('NFC').toLocaleLowerCase(TURKISH_LOCALE);
   return lowered.replace(/[çğıöşüâîû]/g, (letter) => FOLDS[letter] ?? letter);
 }
