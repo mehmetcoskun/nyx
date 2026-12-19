@@ -1,0 +1,11 @@
+{
+  "name": "nyx",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "sheriff": "github:mehmetcoskun/sheriff#main"
+  },
+  "scripts": {
+    "check": "sheriff"
+  }
+}
