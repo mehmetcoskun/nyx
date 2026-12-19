@@ -6,7 +6,7 @@ import { slugify } from '#src/text/slugify';
 import { MARKDOWN_EXTENSION, NOTE_FOLDERS, type NoteType } from '#src/vault/layout';
 import { formatMarkdown, parseMarkdown, type Frontmatter } from './frontmatter';
 
-export type NoteInput = { type: NoteType; title: string; body: string; tags: string[]; project: string | null };
+export type NoteInput = { type: NoteType; title: string; body: string; tags: string[]; project: string | null; extra?: Frontmatter };
 export type SavedNote = { path: string; isNew: boolean };
 
 function notePath(type: NoteType, title: string): string {
@@ -16,7 +16,7 @@ function notePath(type: NoteType, title: string): string {
 }
 
 function newNote(input: NoteInput, date: string): string {
-  const data: Frontmatter = { type: input.type, tags: input.tags, project: input.project ?? '', created: date, updated: date };
+  const data: Frontmatter = { type: input.type, tags: input.tags, project: input.project ?? '', ...input.extra, created: date, updated: date };
   return formatMarkdown(data, `# ${input.title}\n\n${input.body.trim()}\n`);
 }
 
@@ -24,7 +24,7 @@ function newNote(input: NoteInput, date: string): string {
 function appendToNote(existing: string, input: NoteInput, date: string): string {
   const { data, body } = parseMarkdown(existing);
   const tags = [...new Set([...(Array.isArray(data['tags']) ? data['tags'] : []), ...input.tags])];
-  const updatedData: Frontmatter = { ...data, tags, updated: date };
+  const updatedData: Frontmatter = { ...data, ...input.extra, tags, updated: date };
   return formatMarkdown(updatedData, `${body.trimEnd()}\n\n## ${date}\n\n${input.body.trim()}\n`);
 }
 

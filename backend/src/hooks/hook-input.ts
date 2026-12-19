@@ -7,6 +7,8 @@ export type HookInput = {
   prompt: string;
   toolName: string;
   toolInput: JsonObject;
+  transcriptPath: string;
+  isStopRetry: boolean;
 };
 
 const UNKNOWN_SESSION = 'unknown';
@@ -23,5 +25,7 @@ export function parseHookInput(raw: string): HookInput {
     prompt: readString(source, 'prompt') ?? '',
     toolName: readString(source, 'tool_name') ?? '',
     toolInput: isJsonObject(toolInput) ? toolInput : {},
+    transcriptPath: readString(source, 'transcript_path') ?? '',
+    isStopRetry: source['stop_hook_active'] === true,
   };
 }

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { FIELD } from '@/components/ui/styles';
 import { TypeTag } from '@/components/ui/type-tag';
 import type { NoteDetail } from '@/lib/api-types';
+import { RuleCheckFields } from './rule-check-fields';
 import { useSaveNote } from './use-save-note';
 
 // Mounted again for every note (keyed by path), so the fields always start from what is on disk.
@@ -13,10 +14,12 @@ export function NoteEditor({ note }: { note: NoteDetail }) {
   const [title, setTitle] = useState(note.title);
   const [body, setBody] = useState(note.body);
   const [isPrivate, setIsPrivate] = useState(note.isPrivate);
+  const [check, setCheck] = useState({ forbid: note.forbid, forbidIn: note.forbidIn });
+  const isRule = note.type === 'rule';
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    save.mutate({ path: note.path, title, body, isPrivate });
+    save.mutate({ path: note.path, title, body, isPrivate, ...(isRule ? check : {}) });
   };
 
   return (
@@ -32,6 +35,7 @@ export function NoteEditor({ note }: { note: NoteDetail }) {
         aria-label={t('editor.body')}
         className={`${FIELD} min-h-0 flex-1 resize-none leading-relaxed`}
       />
+      {isRule ? <RuleCheckFields forbid={check.forbid} forbidIn={check.forbidIn} onChange={(forbid, forbidIn) => setCheck({ forbid, forbidIn })} /> : null}
       <label className="flex items-center gap-2 text-xs">
         <input type="checkbox" checked={isPrivate} onChange={(event) => setIsPrivate(event.target.checked)} className="size-4 accent-ink" />
         {t('notes.private')}

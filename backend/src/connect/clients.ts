@@ -4,7 +4,7 @@ import { join } from 'node:path';
 export type Client = { name: string; configFile: () => string };
 
 // The events Nyx answers; each client gets the same list so both behave alike.
-export const HOOK_EVENTS = ['SessionStart', 'UserPromptSubmit', 'SessionEnd'];
+export const HOOK_EVENTS = ['SessionStart', 'UserPromptSubmit', 'Stop', 'SessionEnd'];
 
 // CLAUDE_CONFIG_DIR and CODEX_HOME are the clients' own overrides; tests point them at a sandbox.
 export function claudeHome(): string {

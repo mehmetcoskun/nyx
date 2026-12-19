@@ -64,7 +64,8 @@
     "pageTooLarge": "The page is too large to read.",
     "noOpenRouter": "OPENROUTER_API_KEY is not set in backend/.env.",
     "openRouterFailed": "OpenRouter returned an error: {{detail}}",
-    "fileTooLarge": "The file is too large."
+    "fileTooLarge": "The file is too large.",
+    "badPattern": "\"{{pattern}}\" is not a valid regular expression."
   },
   "task": {
     "added": "Task added: {{id}}",
@@ -140,5 +141,9 @@
   },
   "dream": {
     "done": "Read {{prompts}} messages; {{added}} suggestions added to the approval queue, {{skipped}} already known."
+  },
+  "evidence": {
+    "blocked": "Nyx: this turn broke a written rule. Fix it before finishing, or tell the person why it is needed.",
+    "line": "- Rule \"{{rule}}\" — found: {{evidence}}"
   }
 }

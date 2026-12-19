@@ -64,7 +64,8 @@
     "pageTooLarge": "Sayfa okunamayacak kadar büyük.",
     "noOpenRouter": "backend/.env içinde OPENROUTER_API_KEY yok.",
     "openRouterFailed": "OpenRouter hata verdi: {{detail}}",
-    "fileTooLarge": "Dosya çok büyük."
+    "fileTooLarge": "Dosya çok büyük.",
+    "badPattern": "\"{{pattern}}\" geçerli bir düzenli ifade değil."
   },
   "task": {
     "added": "Görev eklendi: {{id}}",
@@ -140,5 +141,9 @@
   },
   "dream": {
     "done": "{{prompts}} mesaj okundu; {{added}} öneri onay kuyruğuna eklendi, {{skipped}} tanesi zaten biliniyordu."
+  },
+  "evidence": {
+    "blocked": "Nyx: bu turda yazılı bir kural çiğnendi. Bitirmeden düzelt ya da neden gerektiğini kişiye söyle.",
+    "line": "- \"{{rule}}\" kuralı — bulunan: {{evidence}}"
   }
 }

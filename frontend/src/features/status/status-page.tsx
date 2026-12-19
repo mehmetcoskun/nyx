@@ -4,6 +4,7 @@ import { Panel } from '@/components/ui/panel';
 import { SkeletonLines } from '@/components/ui/skeleton-lines';
 import type { CheckResult } from '@/lib/api-types';
 import { cn } from '@/lib/class-names';
+import { EvidencePanels } from './evidence-panels';
 import { useStatus } from './use-status';
 
 const STATUS_STYLES: Record<CheckResult['status'], string> = {
@@ -16,8 +17,8 @@ export function StatusPage() {
   const { t } = useTranslation();
   const status = useStatus();
   return (
-    <div className="flex min-h-0 flex-1 flex-col p-3.5">
-      <Panel title={t('status.title')} className="flex-1">
+    <div className="flex min-h-0 flex-1 flex-col gap-2.5 p-3.5">
+      <Panel title={t('status.title')} className="max-h-[45%] shrink-0">
         {status.error ? <ErrorMessage error={status.error} /> : null}
         {status.data ? (
           <ul className="m-0 list-none p-0">
@@ -34,6 +35,7 @@ export function StatusPage() {
           <SkeletonLines size="long" />
         )}
       </Panel>
+      <EvidencePanels />
     </div>
   );
 }

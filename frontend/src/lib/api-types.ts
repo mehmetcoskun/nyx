@@ -55,7 +55,13 @@ export type Meta = { language: string; vault: string; clients: { name: string; i
 
 export type NoteRow = { path: string; title: string; type: string; project: string | null; updated: string; isPrivate: boolean };
 
-export type NoteDetail = NoteRow & { tags: string[]; body: string };
+export type NoteDetail = NoteRow & { tags: string[]; body: string; forbid: string; forbidIn: string };
+
+type RuleCheck = { path: string; title: string; pattern: string; scope: string; project: string | null };
+
+type Violation = { at: string; client: string; project: string | null; rule: string; path: string; scope: string; evidence: string };
+
+export type Evidence = { checks: RuleCheck[]; violations: Violation[] };
 
 export type Task = { id: string; title: string; project: string | null; isOpen: boolean; created: string };
 

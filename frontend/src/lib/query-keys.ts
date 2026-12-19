@@ -8,6 +8,7 @@ export const QUERY_KEYS = {
   status: ['status'],
   usage: ['usage'],
   captures: ['captures'],
+  evidence: ['evidence'],
 } as const;
 
 // The open page asks often enough that the server knows a tab is still there.

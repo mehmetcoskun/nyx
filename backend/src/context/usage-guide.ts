@@ -3,6 +3,7 @@ export const USAGE_GUIDE = `## How to use Nyx
 - Search before answering from memory: nyx search "<words>"
 - Save lasting knowledge as soon as it appears: nyx save --type <note|decision|rule|person|project|source> --title "<title>" [--tags a,b] [--project "<project>"] --body "<text>"
 - A correction or preference the user wants kept is a rule: nyx save --type rule ...
+- When a rule can be checked in commands, file paths or written text, add --forbid "<regex>" [--forbid-in command|file|content]; Nyx then stops the turn that breaks it.
 - Before the session ends, save what was done and what is next: nyx save --type session --title "<date> <topic>" --project "<project>" --body "<result, open items, next step>"
 - Tasks: nyx task add "<title>" [--project "<project>"], nyx task list, nyx task done <id>
 - Notes are Markdown files in the vault; open them directly when an excerpt is not enough.`;

@@ -234,5 +234,26 @@
     "last": "Son rüya {{when}} · {{added}} öneri",
     "never": "Henüz rüya görülmedi",
     "needsKey": "Rüya için backend/.env içine OPENROUTER_API_KEY gir"
+  },
+  "evidence": {
+    "pattern": "Yasak kalıp",
+    "patternHint": "ör. Co-Authored-By",
+    "scope": "Nerede aranır",
+    "scopes": {
+      "any": "Her yerde",
+      "command": "Komutlarda",
+      "file": "Dosya yollarında",
+      "content": "Yazılan metinde"
+    },
+    "explain": "Kanıt denetçisi: ajan bir işi bitirdiğinde o turda yaptıklarında bu kalıp bulunursa ajanı durdurur ve düzeltmesini ister. Boş bırakırsan kural denetlenmez.",
+    "checks": "Denetlenen kurallar",
+    "noChecks": "Henüz yasak kalıbı olan kural yok. Bir kural notunu açıp kalıp ekleyebilirsin.",
+    "rule": "Kural",
+    "caught": "Yakalanan ihlaller",
+    "caughtHint": "Ajan durduruldu ve düzeltmesi istendi",
+    "noViolations": "Henüz bir ihlal yakalanmadı.",
+    "when": "Ne zaman",
+    "where": "Nerede",
+    "found": "Bulunan"
   }
 }

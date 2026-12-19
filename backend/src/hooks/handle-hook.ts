@@ -3,11 +3,15 @@ import { clip } from '#src/context/context-budget';
 import { findProject } from '#src/context/find-project';
 import { buildPromptContext } from '#src/context/prompt-context';
 import { buildSessionContext } from '#src/context/session-context';
+import { recordViolations } from '#src/evidence/evidence-log';
+import { findViolations, listRuleChecks } from '#src/evidence/rule-checks';
+import { readLastTurn } from '#src/evidence/turn-actions';
 import { addInboxItem } from '#src/inbox/inbox-items';
+import { t } from '#src/locales/translate';
 import { openIndex } from '#src/search/index-database';
 import { syncIndex } from '#src/search/sync-index';
 import type { HookInput } from './hook-input';
-import { contextOutput } from './hook-output';
+import { blockOutput, contextOutput } from './hook-output';
 import { closeSession, readSession, writeSession, type SessionState } from './session-state';
 
 export type HookRequest = { vault: string; client: string; input: HookInput; now: string };
@@ -45,6 +49,21 @@ function promptSubmit(request: HookRequest): string {
   return context.text.length > 0 ? contextOutput(input.event, context.text) : '';
 }
 
+// A second stop in the same turn is let through, so a rule the agent cannot satisfy never traps it in a loop.
+function turnStop(request: HookRequest): string {
+  const { vault, client, input, now } = request;
+  if (input.isStopRetry) return '';
+  const project = findProject(vault, input.cwd)?.title ?? null;
+  const violations = findViolations(readLastTurn(input.transcriptPath), listRuleChecks(vault), project);
+  if (violations.length === 0) return '';
+  recordViolations(
+    vault,
+    violations.map((violation) => ({ ...violation, at: now, client, project })),
+  );
+  const lines = violations.map((violation) => t('evidence.line', { rule: violation.rule, evidence: violation.evidence }));
+  return blockOutput(`${t('evidence.blocked')}\n${lines.join('\n')}`);
+}
+
 function sessionEnd(request: HookRequest): string {
   closeSession(request.vault, request.input.sessionId, currentSession(request), request.now);
   return '';
@@ -53,6 +72,7 @@ function sessionEnd(request: HookRequest): string {
 const HANDLERS: Record<string, (request: HookRequest) => string> = {
   SessionStart: sessionStart,
   UserPromptSubmit: promptSubmit,
+  Stop: turnStop,
   SessionEnd: sessionEnd,
 };
 

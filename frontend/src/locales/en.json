@@ -234,5 +234,26 @@
     "last": "Last dream {{when}} · {{added}} suggestions",
     "never": "No dream yet",
     "needsKey": "Add OPENROUTER_API_KEY to backend/.env to dream"
+  },
+  "evidence": {
+    "pattern": "Forbidden pattern",
+    "patternHint": "e.g. Co-Authored-By",
+    "scope": "Where to look",
+    "scopes": {
+      "any": "Anywhere",
+      "command": "In commands",
+      "file": "In file paths",
+      "content": "In written text"
+    },
+    "explain": "Evidence checker: when the agent finishes a turn and this pattern appears in what it did, Nyx stops it and asks for a fix. Leave empty to skip the check.",
+    "checks": "Checked rules",
+    "noChecks": "No rule has a forbidden pattern yet. Open a rule note to add one.",
+    "rule": "Rule",
+    "caught": "Caught violations",
+    "caughtHint": "The agent was stopped and asked to fix it",
+    "noViolations": "Nothing caught yet.",
+    "when": "When",
+    "where": "Where",
+    "found": "Found"
   }
 }

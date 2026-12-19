@@ -6,6 +6,8 @@ import { CLIENTS } from '#src/connect/clients';
 import { hasNyxHooks } from '#src/connect/hook-config';
 import { runChecks } from '#src/doctor/run-checks';
 import { runDream } from '#src/dream/run-dream';
+import { listViolations } from '#src/evidence/evidence-log';
+import { listRuleChecks } from '#src/evidence/rule-checks';
 import { approveItem, dismissItem } from '#src/inbox/approval-queue';
 import { getLanguage, t } from '#src/locales/translate';
 import { addTask, completeTask, listTasks, reopenTask } from '#src/tasks/tasks';
@@ -61,6 +63,8 @@ async function saveNoteEdit({ vault, request }: ApiContext): Promise<unknown> {
     title: requireText(body, 'title'),
     body: requireText(body, 'body'),
     isPrivate: requireFlag(body, 'isPrivate'),
+    forbid: typeof body['forbid'] === 'string' ? body['forbid'].trim() : undefined,
+    forbidIn: typeof body['forbidIn'] === 'string' ? body['forbidIn'] : undefined,
   });
 }
 
@@ -97,6 +101,10 @@ const ROUTES: Record<string, Handler> = {
   [`${POST} /api/captures/upload`]: captureUpload,
   [`${POST} /api/captures/retry`]: captureRetry,
   [`${GET} /api/sessions`]: ({ vault }) => listSessions(vault),
+  [`${GET} /api/evidence`]: ({ vault }) => ({
+    checks: listRuleChecks(vault).map(({ path, title, pattern, scope, project }) => ({ path, title, pattern: pattern.source, scope, project })),
+    violations: listViolations(vault),
+  }),
   [`${GET} /api/status`]: () => runChecks().map((check) => ({ status: check.status, text: t(check.key, check.values) })),
 };
 

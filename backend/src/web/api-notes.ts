@@ -1,4 +1,8 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { withoutTitle } from '#src/context/context-budget';
+import { checkPattern } from '#src/evidence/rule-checks';
+import { parseMarkdown, readText } from '#src/notes/frontmatter';
 import { listMarkdownFiles } from '#src/notes/note-files';
 import { readNote } from '#src/notes/read-note';
 import { requireNotePath, updateNote } from '#src/notes/update-note';
@@ -7,8 +11,8 @@ import { searchNotes } from '#src/search/search-notes';
 import { syncIndex } from '#src/search/sync-index';
 
 export type NoteRow = { path: string; title: string; type: string; project: string | null; updated: string; isPrivate: boolean };
-export type NoteDetail = NoteRow & { tags: string[]; body: string };
-export type NoteEdit = { path: string; title: string; body: string; isPrivate: boolean };
+export type NoteDetail = NoteRow & { tags: string[]; body: string; forbid: string; forbidIn: string };
+export type NoteEdit = { path: string; title: string; body: string; isPrivate: boolean; forbid?: string; forbidIn?: string };
 
 const SEARCH_LIMIT = 200;
 
@@ -34,10 +38,18 @@ export function listNotes(vault: string, query: string): NoteRow[] {
 export function getNote(vault: string, path: string): NoteDetail {
   requireNotePath(vault, path);
   const note = readNote(vault, path);
-  return { ...toRow(vault, path), tags: note.tags, body: withoutTitle(note.body) };
+  const { data } = parseMarkdown(readFileSync(join(vault, path), 'utf8'));
+  return {
+    ...toRow(vault, path),
+    tags: note.tags,
+    body: withoutTitle(note.body),
+    forbid: readText(data, 'forbid') ?? '',
+    forbidIn: readText(data, 'forbidIn') ?? 'any',
+  };
 }
 
 export function editNote(vault: string, edit: NoteEdit): NoteDetail {
-  updateNote(vault, edit.path, { title: edit.title, body: edit.body, isPrivate: edit.isPrivate });
+  if (edit.forbid) checkPattern(edit.forbid);
+  updateNote(vault, edit.path, { title: edit.title, body: edit.body, isPrivate: edit.isPrivate, forbid: edit.forbid, forbidIn: edit.forbidIn });
   return getNote(vault, edit.path);
 }
