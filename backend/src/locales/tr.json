@@ -6,7 +6,10 @@
     "init": "Kasa oluştur ya da var olan bir klasörü kasa yap",
     "save": "Not kaydet (metin --body ile ya da standart girdiden)",
     "search": "Notlarda ara",
-    "reindex": "Arama dizinini güncelle"
+    "reindex": "Arama dizinini güncelle",
+    "task": "Görevler: ekle (add), listele (list), bitir (done)",
+    "context": "Bir ajanın oturum başında ya da bir mesajda aldığını göster",
+    "hook": "Claude Code ve Codex kancalarının giriş noktası (olayı standart girdiden okur)"
   },
   "init": {
     "done": "Kasa hazır: {{vault}}"
@@ -35,6 +38,14 @@
     "missingOption": "--{{option}} gerekli.",
     "emptyTitle": "Başlıkta en az bir harf ya da rakam olmalı.",
     "emptyBody": "Not boş. --body ver ya da metni girdi olarak gönder.",
-    "emptyQuery": "Ne arayacağını yaz."
+    "emptyQuery": "Ne arayacağını yaz.",
+    "taskExists": "{{id}} adında bir görev zaten var.",
+    "taskMissing": "{{id}} adında görev yok.",
+    "unknownAction": "Bilinmeyen işlem: {{action}}."
+  },
+  "task": {
+    "added": "Görev eklendi: {{id}}",
+    "completed": "Görev bitti: {{id}}",
+    "empty": "Açık görev yok."
   }
 }

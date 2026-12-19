@@ -6,7 +6,10 @@
     "init": "Create a vault or adopt an existing folder",
     "save": "Save a note (body from --body or standard input)",
     "search": "Search the notes",
-    "reindex": "Bring the search index up to date"
+    "reindex": "Bring the search index up to date",
+    "task": "Tasks: add, list, done",
+    "context": "Show what an agent receives at session start or for a message",
+    "hook": "Entry point for Claude Code and Codex hooks (reads the event from standard input)"
   },
   "init": {
     "done": "Vault ready: {{vault}}"
@@ -35,6 +38,14 @@
     "missingOption": "--{{option}} is required.",
     "emptyTitle": "The title must contain at least one letter or digit.",
     "emptyBody": "The note is empty. Give --body or pipe text in.",
-    "emptyQuery": "Write what to search for."
+    "emptyQuery": "Write what to search for.",
+    "taskExists": "A task named {{id}} already exists.",
+    "taskMissing": "No task named {{id}}.",
+    "unknownAction": "Unknown action: {{action}}."
+  },
+  "task": {
+    "added": "Task added: {{id}}",
+    "completed": "Task done: {{id}}",
+    "empty": "No open task."
   }
 }
