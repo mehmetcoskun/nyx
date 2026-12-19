@@ -2,16 +2,18 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readEnv } from '#src/config/env';
-import { hasCommand } from '#src/system/run-process';
+import { hasCommand, runProcessAsync } from '#src/system/run-process';
 
 const AUDIO_RATE = '16000';
 export const WHISPER = 'whisper-cli';
 export const FFMPEG = 'ffmpeg';
 const CHANNELS = '-ac';
+export const VIDEO_CODEC = '-c:v';
+export const AUDIO_CODEC = '-c:a';
 
 async function run(command: string[]): Promise<boolean> {
-  const child = Bun.spawn(command, { stdout: 'ignore', stderr: 'ignore' });
-  return (await child.exited) === 0;
+  const [program, ...args] = command;
+  return program ? (await runProcessAsync(program, args)).isOk : false;
 }
 
 // A whisper.cpp model file is large and chosen by the person, so its path comes from backend/.env.
@@ -47,13 +49,13 @@ export async function shrinkVideo(file: string, dir: string): Promise<string | n
     file,
     '-vf',
     'scale=-2:480,fps=2',
-    '-c:v',
+    VIDEO_CODEC,
     'libx264',
     '-crf',
     '32',
     '-preset',
     'veryfast',
-    '-c:a',
+    AUDIO_CODEC,
     'aac',
     CHANNELS,
     '1',

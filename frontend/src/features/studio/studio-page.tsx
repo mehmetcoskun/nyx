@@ -9,11 +9,12 @@ import { Gallery } from './gallery';
 import { MakeForm } from './make-form';
 import { useStudio } from './use-studio';
 import { useStudioAction } from './use-studio-action';
+import { VideoForm } from './video-form';
 
-export const STUDIO_KINDS = ['image', 'cover'] as const;
+export const STUDIO_KINDS = ['image', 'cover', 'video'] as const;
 export type StudioKind = (typeof STUDIO_KINDS)[number];
 
-export function StudioPage({ kind }: { kind: StudioKind }) {
+export function StudioPage({ kind, plan }: { kind: StudioKind; plan: string | null }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const studio = useStudio();
@@ -39,14 +40,18 @@ export function StudioPage({ kind }: { kind: StudioKind }) {
         {studio.error ? <ErrorMessage error={studio.error} /> : null}
         {data ? (
           <>
-            <MakeForm
-              key={kind}
-              kind={kind}
-              formats={data.formats}
-              canGenerate={data.canGenerate}
-              isBusy={action.isPending}
-              onMake={(request) => action.mutate(request)}
-            />
+            {kind === 'video' ? (
+              <VideoForm plan={plan} canGenerate={data.canGenerate} />
+            ) : (
+              <MakeForm
+                key={kind}
+                kind={kind}
+                formats={data.formats}
+                canGenerate={data.canGenerate}
+                isBusy={action.isPending}
+                onMake={(request) => action.mutate(request)}
+              />
+            )}
             {action.error ? (
               <div className="px-3.5 pb-2">
                 <ErrorMessage error={action.error} />

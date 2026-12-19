@@ -281,7 +281,8 @@
     "kind": "Ne üretilecek",
     "kinds": {
       "image": "Görsel",
-      "cover": "Kapak"
+      "cover": "Kapak",
+      "video": "Video"
     },
     "prompt": "Ne görmek istiyorsun?",
     "promptHint": "ör. sabah ışığında sade bir çalışma masası, üstte dizüstü",
@@ -319,6 +320,16 @@
       "youtube": "YouTube 1280×720",
       "blog": "Blog 1600×900"
     },
-    "coverTitle": "Kapak başlığı"
+    "coverTitle": "Kapak başlığı",
+    "topic": "Konu",
+    "topicHint": "ör. Nyx ile ajanlara kalıcı hafıza",
+    "sceneCount": "Sahne",
+    "plan": "Plan çıkar",
+    "caption": "Alt yazı",
+    "picture": "Görsel istemi",
+    "seconds": "Sn",
+    "music": "Müzik dosyası (isteğe bağlı)",
+    "render": "Videoyu üret",
+    "savePlan": "Planı kaydet"
   }
 }

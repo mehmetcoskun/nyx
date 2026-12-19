@@ -7,6 +7,8 @@ import { listCreations, requireMediaFile } from '#src/studio/creations';
 import { FORMATS } from '#src/studio/formats';
 import { makeCovers } from '#src/studio/make-covers';
 import { makeImages } from '#src/studio/make-images';
+import { renderVideo } from '#src/video/render-video';
+import { planVideo, readPlan, savePlan } from '#src/video/video-plan';
 import { readBody, requireText } from './request-body';
 
 type Context = { vault: string; request: Request; url: URL };
@@ -58,4 +60,23 @@ export function mediaFile({ vault, url }: Context): Response {
   const headers: Record<string, string> = { 'content-type': type, 'cache-control': 'no-store' };
   if (type.startsWith('text/html')) headers['content-security-policy'] = SCENE_POLICY;
   return new Response(readFileSync(path), { headers });
+}
+
+export async function videoPlan({ vault, request }: Context): Promise<unknown> {
+  const body = await readBody(request);
+  return planVideo(vault, requireText(body, 'topic'), Number(body['scenes'] ?? 1), text(body, 'format'));
+}
+
+export async function videoPlanSave({ vault, request }: Context): Promise<unknown> {
+  const body = await readBody(request);
+  const plan = readPlan(vault, requireText(body, 'path'));
+  return savePlan(vault, { ...plan, music: text(body, 'music'), scenes: body['scenes'] });
+}
+
+export async function videoRender({ vault, request }: Context): Promise<unknown> {
+  return renderVideo(vault, requireText(await readBody(request), 'path'));
+}
+
+export function videoPlanGet({ vault, url }: Context): unknown {
+  return readPlan(vault, url.searchParams.get('path') ?? '');
 }

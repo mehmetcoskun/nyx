@@ -281,7 +281,8 @@
     "kind": "What to make",
     "kinds": {
       "image": "Picture",
-      "cover": "Cover"
+      "cover": "Cover",
+      "video": "Video"
     },
     "prompt": "What should it show?",
     "promptHint": "e.g. a calm desk in morning light with a laptop",
@@ -319,6 +320,16 @@
       "youtube": "YouTube 1280×720",
       "blog": "Blog 1600×900"
     },
-    "coverTitle": "Cover title"
+    "coverTitle": "Cover title",
+    "topic": "Topic",
+    "topicHint": "e.g. lasting memory for coding agents with Nyx",
+    "sceneCount": "Scenes",
+    "plan": "Make a plan",
+    "caption": "Caption",
+    "picture": "Picture prompt",
+    "seconds": "Sec",
+    "music": "Music file (optional)",
+    "render": "Make the video",
+    "savePlan": "Save plan"
   }
 }

@@ -87,6 +87,10 @@ export type Brand = { name: string; ink: string; accent: string; paper: string; 
 
 export type Creation = { id: string; kind: 'image' | 'cover' | 'video' | 'scene'; title: string; prompt: string; files: string[]; at: string };
 
+type VideoScene = { caption: string; picture: string; seconds: number; image: string };
+
+export type VideoPlan = { path: string; title: string; format: string; music: string; scenes: VideoScene[] };
+
 export type StudioState = { brand: Brand; creations: Creation[]; formats: string[]; canGenerate: boolean };
 
 export type CaptureStatus = 'working' | 'ready' | 'waiting' | 'failed';

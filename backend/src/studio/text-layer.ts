@@ -1,5 +1,6 @@
 import type { Brand } from './brand';
 import type { Format } from './formats';
+import { escapeXml, wrapWords } from './svg-text';
 
 export type CoverText = { title: string; subtitle: string };
 
@@ -17,19 +18,8 @@ const RULE_WIDTH = 1.2;
 const RULE_MIN_HEIGHT = 4;
 const RULE_HEIGHT_DIVISOR = 12;
 
-function escapeXml(text: string): string {
-  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
 function wrap(text: string, size: number, width: number): string[] {
-  const perLine = Math.max(1, Math.floor(width / (size * GLYPH_WIDTH)));
-  const lines: string[] = [];
-  for (const word of text.split(/\s+/).filter(Boolean)) {
-    const last = lines.at(-1);
-    if (last !== undefined && `${last} ${word}`.length <= perLine) lines[lines.length - 1] = `${last} ${word}`;
-    else lines.push(word);
-  }
-  return lines;
+  return wrapWords(text, Math.max(1, Math.floor(width / (size * GLYPH_WIDTH))));
 }
 
 // The title shrinks until it fits in three lines, so long titles never run off the cover.

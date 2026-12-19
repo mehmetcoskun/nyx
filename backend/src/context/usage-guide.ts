@@ -7,5 +7,6 @@ export const USAGE_GUIDE = `## How to use Nyx
 - Before the session ends, save what was done and what is next: nyx save --type session --title "<date> <topic>" --project "<project>" --body "<result, open items, next step>"
 - To see an image, PDF or video or hear audio (a file or a video link): nyx look <file|url> [--ask "question"]
 - Pictures in the brand's style: nyx image "<prompt>" [--format square|portrait|story|wide] [--count n]; covers with an exact title: nyx cover "<title>" [--subtitle ..] [--format youtube|blog|portrait|story]
+- Short videos with captions: nyx video "<topic>" [--scenes 5] [--format story|wide|square] [--music media/song.mp3]; edit media/videos/<name>/plan.json and run nyx video --plan <folder> to make it again
 - Tasks: nyx task add "<title>" [--project "<project>"], nyx task list, nyx task done <id>
 - Notes are Markdown files in the vault; open them directly when an excerpt is not enough.`;

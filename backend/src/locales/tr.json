@@ -22,7 +22,8 @@
     "bridge": "ChatGPT ya da Gemini'ye yüklenecek hafıza özeti dosyası hazırla: nyx bridge [--project ad] [--out dosya] [--copy]",
     "image": "Markanın tarzında görsel üret: nyx image \"<istem>\" [--format square|portrait|story|wide] [--count 1-4] [--reference media/dosya.png]",
     "cover": "Başlığı birebir yazılmış kapak üret: nyx cover \"<başlık>\" [--subtitle metin] [--idea metin] [--format youtube|blog|portrait|story] [--count 1-4]",
-    "brand": "Görsel, kapak ve videoda kullanılan markayı göster ya da ayarla: nyx brand [--name] [--ink #hex] [--accent #hex] [--paper #hex] [--font] [--voice] [--logo media/logo.png]"
+    "brand": "Görsel, kapak ve videoda kullanılan markayı göster ya da ayarla: nyx brand [--name] [--ink #hex] [--accent #hex] [--paper #hex] [--font] [--voice] [--logo media/logo.png]",
+    "video": "Alt yazılı kısa video planla ve üret: nyx video \"<konu>\" [--scenes 5] [--format story|wide|square] [--music dosya] | nyx video --plan media/videos/<klasör>"
   },
   "save": {
     "created": "Kaydedildi: {{path}}",
@@ -74,7 +75,10 @@
     "noMediaReader": "Bunu okuyacak bir şey yok: backend/.env içine OPENROUTER_API_KEY gir (konuşma için NYX_WHISPER_MODEL da olur).",
     "notMedia": "\"{{input}}\" bir görsel, PDF, ses ya da video dosyası veya bağlantısı değil.",
     "noImage": "Model görsel döndürmedi: {{detail}}",
-    "badColor": "\"{{color}}\" #2B4BFF gibi bir renk değil."
+    "badColor": "\"{{color}}\" #2B4BFF gibi bir renk değil.",
+    "noPlan": "Model kullanılabilir bir sahne planı döndürmedi; yeniden dene.",
+    "noFfmpeg": "Video için ffmpeg gerekli (brew install ffmpeg).",
+    "ffmpegFailed": "ffmpeg hata verdi: {{detail}}"
   },
   "task": {
     "added": "Görev eklendi: {{id}}",
@@ -182,6 +186,7 @@
   "studio": {
     "made": "Üretildi: {{path}}",
     "brandTitle": "Marka",
-    "brandBody": "Nyx görsel, kapak ve videolarda bu renkleri, yazı tipini ve tonu kullanır."
+    "brandBody": "Nyx görsel, kapak ve videolarda bu renkleri, yazı tipini ve tonu kullanır.",
+    "planned": "Plan yazıldı: {{path}}/plan.json"
   }
 }
