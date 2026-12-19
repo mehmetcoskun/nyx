@@ -4,6 +4,7 @@ import { NyxError } from '#src/cli/nyx-error';
 import { clip } from '#src/context/context-budget';
 import { addInboxItem, listInboxItems, readInboxItem, updateInboxItem, type InboxItem } from '#src/inbox/inbox-items';
 import { t } from '#src/locales/translate';
+import { describeMedia } from '#src/media/describe-media';
 import { today } from '#src/text/dates';
 import { slugify } from '#src/text/slugify';
 import { INBOX_DIR } from '#src/vault/layout';
@@ -115,18 +116,28 @@ function describeError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
 
-// Runs after the capture is saved, so a slow page never blocks the person who captured it.
+async function readContent(vault: string, capture: Capture): Promise<{ title: string; body: string }> {
+  if (capture.type === 'link' && capture.url) {
+    const page = await readWebPage(capture.url);
+    return { title: page.title, body: (await summarizeText(page.title, page.text)).summary };
+  }
+  const file = capture.file ? join(vault, capture.file) : null;
+  return { title: capture.title, body: await describeMedia({ type: capture.type, file, url: capture.url }) };
+}
+
+// Runs after the capture is saved, so a slow page or video never blocks the person who captured it.
 export async function processCapture(vault: string, id: string): Promise<Capture> {
   const capture = requireCapture(vault, id);
-  if (capture.type !== 'link' || !capture.url) return capture;
+  if (capture.type === 'text') return capture;
   updateInboxItem(vault, id, { extra: { status: 'working', error: '' } });
   try {
-    const page = await readWebPage(capture.url);
-    const { summary } = await summarizeText(page.title, page.text);
-    const project = capture.project ?? guessProject(vault, `${page.title}\n${summary}`);
-    updateInboxItem(vault, id, { title: page.title, body: summary, project, extra: { status: 'ready' } });
+    const content = await readContent(vault, capture);
+    const project = capture.project ?? guessProject(vault, `${content.title}\n${content.body}`);
+    updateInboxItem(vault, id, { ...content, project, extra: { status: 'ready' } });
   } catch (error) {
-    updateInboxItem(vault, id, { extra: { status: 'failed', error: describeError(error) } });
+    // Media nobody can read yet keeps waiting, so adding a key later is enough to finish it.
+    const isWaiting = error instanceof NyxError && error.key === 'errors.noMediaReader';
+    updateInboxItem(vault, id, { extra: { status: isWaiting ? 'waiting' : 'failed', error: describeError(error) } });
   }
   return requireCapture(vault, id);
 }

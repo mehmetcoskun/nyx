@@ -3,6 +3,7 @@ import { readEnv } from '#src/config/env';
 import { readJsonObject } from '#src/config/json-file';
 import { CLIENTS } from '#src/connect/clients';
 import { hasNyxHooks } from '#src/connect/hook-config';
+import { FFMPEG, WHISPER, whisperModel } from '#src/media/local-tools';
 import { isBinDirOnPath } from '#src/setup/install-launcher';
 import { binDir, launcherPath } from '#src/setup/tool-paths';
 import { hasCommand } from '#src/system/run-process';
@@ -26,7 +27,8 @@ export function clientChecks(): CheckResult[] {
 
 // Media tools are optional; their absence only narrows what the see-and-hear module can do.
 export function optionalToolChecks(): CheckResult[] {
-  const tools = ['ffmpeg', 'whisper-cli'].map((tool) => (hasCommand(tool) ? result('ok', 'doctor.tool', { tool }) : result('warn', 'doctor.noTool', { tool })));
+  const tools = [FFMPEG, WHISPER].map((tool) => (hasCommand(tool) ? result('ok', 'doctor.tool', { tool }) : result('warn', 'doctor.noTool', { tool })));
   const key = readEnv('OPENROUTER_API_KEY') ? result('ok', 'doctor.openRouter') : result('warn', 'doctor.noOpenRouter');
-  return [...tools, key];
+  const whisper = whisperModel() ? result('ok', 'doctor.whisperModel') : result('warn', 'doctor.noWhisperModel');
+  return [...tools, whisper, key];
 }

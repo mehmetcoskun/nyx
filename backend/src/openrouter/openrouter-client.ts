@@ -1,8 +1,12 @@
 import { NyxError } from '#src/cli/nyx-error';
 import { readEnv } from '#src/config/env';
 
-type ChatPart =
-  { type: 'text'; text: string } | { type: 'image_url'; image_url: { url: string } } | { type: 'input_audio'; input_audio: { data: string; format: string } };
+export type ChatPart =
+  | { type: 'text'; text: string }
+  | { type: 'image_url'; image_url: { url: string } }
+  | { type: 'input_audio'; input_audio: { data: string; format: string } }
+  | { type: 'video_url'; video_url: { url: string } }
+  | { type: 'file'; file: { filename: string; file_data: string } };
 export type ChatMessage = { role: 'system' | 'user'; content: string | ChatPart[] };
 
 const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';

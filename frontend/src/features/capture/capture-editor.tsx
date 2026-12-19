@@ -32,7 +32,7 @@ export function CaptureEditor({ capture, isBusy, onApprove, onSave, onDismiss, o
   const [draft, setDraft] = useState<CaptureDraft>({ title: capture.title, body: capture.body, tags: capture.tags, project: capture.project ?? '' });
   const change = (key: keyof CaptureDraft, value: string) => setDraft({ ...draft, [key]: value });
   const isReady = capture.status === 'ready';
-  const note = capture.status === 'failed' ? t('capture.notes.failed', { error: capture.error ?? '' }) : t(`capture.notes.${capture.status}`);
+  const note = capture.error ? t('capture.notes.failed', { error: capture.error }) : t(`capture.notes.${capture.status}`);
 
   return (
     <div className="flex h-full flex-col">
@@ -72,7 +72,7 @@ export function CaptureEditor({ capture, isBusy, onApprove, onSave, onDismiss, o
             {t('capture.approve')}
           </Button>
         ) : null}
-        {capture.status === 'failed' ? (
+        {capture.status === 'failed' || capture.status === 'waiting' ? (
           <Button disabled={isBusy} onClick={onRetry}>
             {t('capture.retry')}
           </Button>

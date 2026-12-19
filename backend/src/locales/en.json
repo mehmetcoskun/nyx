@@ -17,7 +17,8 @@
     "import": "Move what another AI knows about you: nyx import prompt, then nyx import <file|-> [--yes]",
     "web": "Open the Nyx page in the browser: nyx web [--port N] [--no-open] [--idle minutes] [--rebuild]",
     "capture": "Capture a link, text or file for later: nyx capture <link|text|file> [--project name]",
-    "dream": "Read your recent messages to agents and suggest rules and decisions to remember: nyx dream [--days 7]"
+    "dream": "Read your recent messages to agents and suggest rules and decisions to remember: nyx dream [--days 7]",
+    "look": "Read an image, PDF, audio or video (file or link) and print what it holds: nyx look <file|url> [--ask \"question\"]"
   },
   "save": {
     "created": "Saved: {{path}}",
@@ -65,7 +66,9 @@
     "noOpenRouter": "OPENROUTER_API_KEY is not set in backend/.env.",
     "openRouterFailed": "OpenRouter returned an error: {{detail}}",
     "fileTooLarge": "The file is too large.",
-    "badPattern": "\"{{pattern}}\" is not a valid regular expression."
+    "badPattern": "\"{{pattern}}\" is not a valid regular expression.",
+    "noMediaReader": "Nothing can read this yet: add OPENROUTER_API_KEY to backend/.env (or NYX_WHISPER_MODEL for speech).",
+    "notMedia": "\"{{input}}\" is not an image, PDF, audio or video file or link."
   },
   "task": {
     "added": "Task added: {{id}}",
@@ -101,7 +104,9 @@
     "tool": "{{tool}} found",
     "noTool": "{{tool}} not found (only needed to see and hear media)",
     "openRouter": "OpenRouter key found",
-    "noOpenRouter": "No OpenRouter key in backend/.env (only needed for media and images)"
+    "noOpenRouter": "No OpenRouter key in backend/.env (only needed for media and images)",
+    "whisperModel": "Local speech to text is ready (whisper.cpp model set)",
+    "noWhisperModel": "No local whisper.cpp model (NYX_WHISPER_MODEL); without OpenRouter speech cannot be read"
   },
   "update": {
     "current": "Already up to date ({{to}}).",
@@ -135,7 +140,7 @@
   },
   "capture": {
     "ready": "Captured, waiting for your approval: {{title}}",
-    "waiting": "Captured: {{title}}. Its contents are read once the see-and-hear module is set up.",
+    "waiting": "Captured, but not read yet: {{title}} ({{error}})",
     "working": "Captured, still reading: {{title}}",
     "failed": "Captured, but it could not be read: {{title}} ({{error}})"
   },

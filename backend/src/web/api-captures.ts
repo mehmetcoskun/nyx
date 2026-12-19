@@ -39,7 +39,9 @@ export async function captureUpload({ vault, request }: Context): Promise<unknow
   if (file.size > UPLOAD_LIMIT_BYTES) throw new NyxError('errors.fileTooLarge');
   const project = form.get('project');
   const upload = { name: file.name, data: new Uint8Array(await file.arrayBuffer()) };
-  return createCapture(vault, { input: '', project: typeof project === 'string' && project.length > 0 ? project : null, upload });
+  const capture = createCapture(vault, { input: '', project: typeof project === 'string' && project.length > 0 ? project : null, upload });
+  startReading(vault, capture.id);
+  return capture;
 }
 
 export async function captureEdit({ vault, request }: Context): Promise<unknown> {

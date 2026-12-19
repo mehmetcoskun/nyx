@@ -219,8 +219,8 @@
     "notes": {
       "ready": "Approve it to save it as a note; it then reaches the agent in related messages.",
       "working": "Reading the page; the summary appears here shortly.",
-      "waiting": "The file is stored. The see-and-hear module turns its contents into text.",
-      "failed": "Could not read it: {{error}}. Try again or type the text yourself."
+      "waiting": "Being read; images, audio, video and PDF go through OpenRouter, or speech through local Whisper without a key.",
+      "failed": "Could not read it: {{error}} Fix that and try again, or type the text yourself."
     },
     "approve": "Make it a note",
     "retry": "Try again",

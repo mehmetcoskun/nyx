@@ -17,7 +17,8 @@
     "import": "Başka bir yapay zekanın senin hakkında bildiklerini taşı: nyx import prompt, sonra nyx import <dosya|-> [--yes]",
     "web": "Nyx sayfasını tarayıcıda aç: nyx web [--port N] [--no-open] [--idle dakika] [--rebuild]",
     "capture": "Bir bağlantıyı, metni ya da dosyayı sonrası için yakala: nyx capture <bağlantı|metin|dosya> [--project ad]",
-    "dream": "Ajanlara son yazdıklarını okuyup akılda tutulacak kural ve kararlar öner: nyx dream [--days 7]"
+    "dream": "Ajanlara son yazdıklarını okuyup akılda tutulacak kural ve kararlar öner: nyx dream [--days 7]",
+    "look": "Bir görseli, PDF'i, sesi ya da videoyu (dosya ya da bağlantı) okuyup içinde ne olduğunu yaz: nyx look <dosya|bağlantı> [--ask \"soru\"]"
   },
   "save": {
     "created": "Kaydedildi: {{path}}",
@@ -65,7 +66,9 @@
     "noOpenRouter": "backend/.env içinde OPENROUTER_API_KEY yok.",
     "openRouterFailed": "OpenRouter hata verdi: {{detail}}",
     "fileTooLarge": "Dosya çok büyük.",
-    "badPattern": "\"{{pattern}}\" geçerli bir düzenli ifade değil."
+    "badPattern": "\"{{pattern}}\" geçerli bir düzenli ifade değil.",
+    "noMediaReader": "Bunu okuyacak bir şey yok: backend/.env içine OPENROUTER_API_KEY gir (konuşma için NYX_WHISPER_MODEL da olur).",
+    "notMedia": "\"{{input}}\" bir görsel, PDF, ses ya da video dosyası veya bağlantısı değil."
   },
   "task": {
     "added": "Görev eklendi: {{id}}",
@@ -101,7 +104,9 @@
     "tool": "{{tool}} bulundu",
     "noTool": "{{tool}} bulunamadı (yalnız video ve ses için gerekli)",
     "openRouter": "OpenRouter anahtarı bulundu",
-    "noOpenRouter": "backend/.env içinde OpenRouter anahtarı yok (yalnız medya ve görsel için gerekli)"
+    "noOpenRouter": "backend/.env içinde OpenRouter anahtarı yok (yalnız medya ve görsel için gerekli)",
+    "whisperModel": "Yerel konuşmayı yazıya çevirme hazır (whisper.cpp modeli tanımlı)",
+    "noWhisperModel": "Yerel whisper.cpp modeli yok (NYX_WHISPER_MODEL); OpenRouter olmadan konuşma okunamaz"
   },
   "update": {
     "current": "Zaten güncel ({{to}}).",
@@ -135,7 +140,7 @@
   },
   "capture": {
     "ready": "Yakalandı, onayını bekliyor: {{title}}",
-    "waiting": "Yakalandı: {{title}}. İçeriği görme ve duyma modülü kurulunca okunur.",
+    "waiting": "Yakalandı ama henüz okunamadı: {{title}} ({{error}})",
     "working": "Yakalandı, hâlâ okunuyor: {{title}}",
     "failed": "Yakalandı ama okunamadı: {{title}} ({{error}})"
   },
