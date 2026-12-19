@@ -5,7 +5,8 @@
     "tasks": "Tasks",
     "sessions": "Sessions",
     "status": "Status",
-    "search": "Search notes"
+    "search": "Search notes",
+    "usage": "Usage"
   },
   "clients": {
     "claude": "Claude",
@@ -135,5 +136,39 @@
   },
   "errors": {
     "generic": "Something went wrong: {{message}}"
+  },
+  "usage": {
+    "title": "Tokens per day",
+    "range": "Period",
+    "agent": "Agent",
+    "all": "All",
+    "today": "Today",
+    "week": "7 days",
+    "twoWeeks": "14 days",
+    "source": "Read from Claude Code's and Codex's own logs; nothing is sent anywhere",
+    "total": "Total tokens",
+    "totalHint": "input, cache and output",
+    "share": "{{number}}% share",
+    "cached": "Read from cache",
+    "cachedHint": "share of input served from cache",
+    "sessions": "Sessions",
+    "sessionsHint": "{{tokens}} per session",
+    "delivered": "Notes sent to agents",
+    "deliveredHint": "context Nyx added",
+    "models": "Models",
+    "model": "Model",
+    "tokens": "Tokens",
+    "sharePart": "Share",
+    "projects": "By project",
+    "projectsHint": "Cache reads are cheap; new input and output are the real load",
+    "project": "Project",
+    "newInput": "New input",
+    "fromCache": "From cache",
+    "output": "Output",
+    "top": "Sessions that used the most",
+    "when": "When",
+    "prompts": "Messages",
+    "empty": "No records in this period.",
+    "firstRead": "Reading the logs for the first time; this can take a few seconds."
   }
 }

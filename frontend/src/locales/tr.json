@@ -5,7 +5,8 @@
     "tasks": "Görevler",
     "sessions": "Oturumlar",
     "status": "Durum",
-    "search": "Notlarda ara"
+    "search": "Notlarda ara",
+    "usage": "Kullanım"
   },
   "clients": {
     "claude": "Claude",
@@ -135,5 +136,39 @@
   },
   "errors": {
     "generic": "Bir şey ters gitti: {{message}}"
+  },
+  "usage": {
+    "title": "Günlük token",
+    "range": "Dönem",
+    "agent": "Ajan",
+    "all": "Hepsi",
+    "today": "Bugün",
+    "week": "7 gün",
+    "twoWeeks": "14 gün",
+    "source": "Claude Code ve Codex'in kendi kayıtlarından okunur; hiçbir yere gönderilmez",
+    "total": "Toplam token",
+    "totalHint": "giriş, önbellek ve çıkış",
+    "share": "%{{number}} pay",
+    "cached": "Önbellekten okunan",
+    "cachedHint": "girişin önbellekten gelen kısmı",
+    "sessions": "Oturum",
+    "sessionsHint": "oturum başına {{tokens}}",
+    "delivered": "Ajana giden not",
+    "deliveredHint": "Nyx'in eklediği bağlam",
+    "models": "Modeller",
+    "model": "Model",
+    "tokens": "Token",
+    "sharePart": "Pay",
+    "projects": "Projelere göre",
+    "projectsHint": "Önbellek okuması ucuzdur; asıl yük yeni giriş ve çıkış",
+    "project": "Proje",
+    "newInput": "Yeni giriş",
+    "fromCache": "Önbellekten",
+    "output": "Çıkış",
+    "top": "En çok harcayan oturumlar",
+    "when": "Ne zaman",
+    "prompts": "Mesaj",
+    "empty": "Bu dönemde kayıt yok.",
+    "firstRead": "Kayıtlar ilk kez okunuyor, birkaç saniye sürebilir."
   }
 }

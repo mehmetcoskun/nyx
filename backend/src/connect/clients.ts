@@ -7,9 +7,17 @@ export type Client = { name: string; configFile: () => string };
 export const HOOK_EVENTS = ['SessionStart', 'UserPromptSubmit', 'SessionEnd'];
 
 // CLAUDE_CONFIG_DIR and CODEX_HOME are the clients' own overrides; tests point them at a sandbox.
+export function claudeHome(): string {
+  return process.env['CLAUDE_CONFIG_DIR'] ?? join(homedir(), '.claude');
+}
+
+export function codexHome(): string {
+  return process.env['CODEX_HOME'] ?? join(homedir(), '.codex');
+}
+
 export const CLIENTS: readonly Client[] = [
-  { name: 'claude', configFile: () => join(process.env['CLAUDE_CONFIG_DIR'] ?? join(homedir(), '.claude'), 'settings.json') },
-  { name: 'codex', configFile: () => join(process.env['CODEX_HOME'] ?? join(homedir(), '.codex'), 'hooks.json') },
+  { name: 'claude', configFile: () => join(claudeHome(), 'settings.json') },
+  { name: 'codex', configFile: () => join(codexHome(), 'hooks.json') },
 ];
 
 export function findClient(name: string): Client | null {

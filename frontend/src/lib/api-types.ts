@@ -56,3 +56,15 @@ export type NoteDetail = NoteRow & { tags: string[]; body: string };
 export type Task = { id: string; title: string; project: string | null; isOpen: boolean; created: string };
 
 export type CheckResult = { status: 'ok' | 'warn' | 'fail'; text: string };
+
+type TokenCounts = { input: number; cacheRead: number; cacheWrite: number; output: number };
+
+export type UsageReport = {
+  totals: TokenCounts & { claude: number; codex: number };
+  sessions: number;
+  delivered: number;
+  daily: { day: string; claude: number; codex: number }[];
+  models: { model: string; client: string; tokens: number }[];
+  projects: (TokenCounts & { name: string | null; sessions: number; total: number })[];
+  topSessions: { session: string; started: string; project: string | null; client: string; prompts: number; tokens: number }[];
+};

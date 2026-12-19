@@ -1,12 +1,13 @@
 import { useTranslation } from 'react-i18next';
+import { ClientLegend } from '@/components/ui/client-legend';
 import { Message } from '@/components/ui/message';
 import type { SessionRecord } from '@/lib/api-types';
+import { PERCENT } from '@/lib/format-number';
 import { formatTime, hourOf } from '@/lib/time';
 
 const MIN_SPAN_HOURS = 8;
 const HOURS_PER_DAY = 24;
 const TICK_HOURS = 2;
-const PERCENT = 100;
 const MIN_WIDTH_PERCENT = 1.5;
 const CODEX = 'codex';
 
@@ -59,7 +60,7 @@ export function SessionTimeline({ sessions, now }: { sessions: SessionRecord[]; 
                 <div
                   key={session.id}
                   title={label}
-                  className={`absolute inset-y-0 flex items-center overflow-hidden rounded px-1.5 text-[11px] whitespace-nowrap text-white ${session.client === CODEX ? 'bg-accent' : 'bg-ink'}`}
+                  className={`absolute inset-y-0 flex items-center overflow-hidden rounded px-1.5 text-[11px] whitespace-nowrap text-white ${session.client === CODEX ? 'bg-codex' : 'bg-claude'}`}
                   style={{ left: `${left}%`, width: `${width}%` }}
                 >
                   {label}
@@ -69,9 +70,8 @@ export function SessionTimeline({ sessions, now }: { sessions: SessionRecord[]; 
           </div>
         </div>
       ))}
-      <div className="mt-auto flex gap-3.5 text-[11px] text-muted">
-        <span>{t('clients.claude')}</span>
-        <span className="text-accent">{t('clients.codex')}</span>
+      <div className="mt-auto">
+        <ClientLegend />
       </div>
     </div>
   );

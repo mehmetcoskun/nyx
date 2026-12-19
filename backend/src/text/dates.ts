@@ -8,3 +8,12 @@ export function toDateString(date: Date): string {
 export function today(): string {
   return toDateString(new Date());
 }
+
+const MONTH_OFFSET = 1;
+const PAD = 2;
+
+// Usage is grouped by the day the user lived it, not by the UTC day.
+export function toLocalDay(date: Date): string {
+  const month = String(date.getMonth() + MONTH_OFFSET).padStart(PAD, '0');
+  return `${date.getFullYear()}-${month}-${String(date.getDate()).padStart(PAD, '0')}`;
+}

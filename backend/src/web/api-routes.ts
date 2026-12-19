@@ -7,6 +7,7 @@ import { runChecks } from '#src/doctor/run-checks';
 import { approveItem, dismissItem } from '#src/inbox/approval-queue';
 import { getLanguage, t } from '#src/locales/translate';
 import { addTask, completeTask, listTasks, reopenTask } from '#src/tasks/tasks';
+import { buildUsageReport } from '#src/usage/usage-report';
 import { editNote, getNote, listNotes } from './api-notes';
 import { optionalText, readBody, requireFlag, requireText } from './request-body';
 
@@ -54,6 +55,16 @@ async function saveNoteEdit({ vault, request }: ApiContext): Promise<unknown> {
   });
 }
 
+const USAGE_RANGES = new Set([1, 7, 14]);
+const DEFAULT_RANGE = 7;
+const CLIENT_NAMES = new Set(['claude', 'codex']);
+
+function usage(context: ApiContext): unknown {
+  const days = Number(query(context, 'days'));
+  const client = query(context, 'client');
+  return buildUsageReport(context.vault, { days: USAGE_RANGES.has(days) ? days : DEFAULT_RANGE, client: CLIENT_NAMES.has(client) ? client : null });
+}
+
 const ROUTES: Record<string, Handler> = {
   [`${GET} /api/meta`]: ({ vault }) => ({
     language: getLanguage(),
@@ -69,6 +80,7 @@ const ROUTES: Record<string, Handler> = {
   [`${POST} /api/tasks/status`]: changeTask,
   [`${POST} /api/queue/approve`]: approve,
   [`${POST} /api/queue/dismiss`]: dismiss,
+  [`${GET} /api/usage`]: usage,
   [`${GET} /api/sessions`]: ({ vault }) => listSessions(vault),
   [`${GET} /api/status`]: () => runChecks().map((check) => ({ status: check.status, text: t(check.key, check.values) })),
 };

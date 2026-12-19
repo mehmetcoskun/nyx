@@ -42,7 +42,12 @@ export function SessionsPage() {
                 return (
                   <tr key={`${session.id}-${session.started}`}>
                     <td className={TABLE_CELL}>{`${formatDay(session.started, i18n.language)} ${formatTime(session.started, i18n.language)}`}</td>
-                    <td className={cn(TABLE_CELL, session.client === 'codex' && 'text-accent')}>{t(`clients.${session.client}`, session.client)}</td>
+                    <td className={TABLE_CELL}>
+                      <span className="flex items-center gap-1.5">
+                        <span className={cn('size-2 rounded-full', session.client === 'codex' ? 'bg-codex' : 'bg-claude')} />
+                        {t(`clients.${session.client}`, session.client)}
+                      </span>
+                    </td>
                     <td className={TABLE_CELL}>{session.project ?? t('timeline.noProject')}</td>
                     <td className={cn(TABLE_CELL, 'text-muted')}>{minutes === null ? t('timeline.ongoing') : t('sessions.minutes', { number: minutes })}</td>
                     <td className={TABLE_CELL}>{session.prompts}</td>

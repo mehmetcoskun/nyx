@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { to: '/notes', label: 'nav.notes' },
   { to: '/tasks', label: 'nav.tasks' },
   { to: '/sessions', label: 'nav.sessions' },
+  { to: '/usage', label: 'nav.usage' },
   { to: '/status', label: 'nav.status' },
 ] as const;
 

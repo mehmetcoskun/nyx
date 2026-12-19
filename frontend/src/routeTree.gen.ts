@@ -14,6 +14,7 @@ import { Route as NotesRouteImport } from './routes/notes'
 import { Route as SessionsRouteImport } from './routes/sessions'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as TasksRouteImport } from './routes/tasks'
+import { Route as UsageRouteImport } from './routes/usage'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const TasksRoute = TasksRouteImport.update({
   path: '/tasks',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UsageRoute = UsageRouteImport.update({
+  id: '/usage',
+  path: '/usage',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/sessions': typeof SessionsRoute
   '/status': typeof StatusRoute
   '/tasks': typeof TasksRoute
+  '/usage': typeof UsageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/sessions': typeof SessionsRoute
   '/status': typeof StatusRoute
   '/tasks': typeof TasksRoute
+  '/usage': typeof UsageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,15 @@ export interface FileRoutesById {
   '/sessions': typeof SessionsRoute
   '/status': typeof StatusRoute
   '/tasks': typeof TasksRoute
+  '/usage': typeof UsageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/notes' | '/sessions' | '/status' | '/tasks'
+  fullPaths: '/' | '/notes' | '/sessions' | '/status' | '/tasks' | '/usage'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/notes' | '/sessions' | '/status' | '/tasks'
-  id: '__root__' | '/' | '/notes' | '/sessions' | '/status' | '/tasks'
+  to: '/' | '/notes' | '/sessions' | '/status' | '/tasks' | '/usage'
+  id:
+    '__root__' | '/' | '/notes' | '/sessions' | '/status' | '/tasks' | '/usage'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +87,7 @@ export interface RootRouteChildren {
   SessionsRoute: typeof SessionsRoute
   StatusRoute: typeof StatusRoute
   TasksRoute: typeof TasksRoute
+  UsageRoute: typeof UsageRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +127,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TasksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/usage': {
+      id: '/usage'
+      path: '/usage'
+      fullPath: '/usage'
+      preLoaderRoute: typeof UsageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +143,7 @@ const rootRouteChildren: RootRouteChildren = {
   SessionsRoute: SessionsRoute,
   StatusRoute: StatusRoute,
   TasksRoute: TasksRoute,
+  UsageRoute: UsageRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
