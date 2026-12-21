@@ -109,7 +109,8 @@
     "saved": "Kaydedildi",
     "private": "Gizli (ajana gitmez)",
     "pick": "Soldan bir not seç.",
-    "general": "Genel"
+    "general": "Genel",
+    "delete": "Sil"
   },
   "tasks": {
     "add": "Ekle",
@@ -337,6 +338,12 @@
     "whatToChange": "Neyi değiştireyim?",
     "describeScene": "Sahneyi tarif et",
     "sceneHint": "ör. yavaşça dönen, düşük poligonlu bir gezegen ve etrafında uydular",
-    "openPlan": "Planı aç"
+    "openPlan": "Planı aç",
+    "delete": "Sil"
+  },
+  "confirm": {
+    "question": "Emin misin?",
+    "yes": "Evet, sil",
+    "no": "Vazgeç"
   }
 }

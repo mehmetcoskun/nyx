@@ -1,8 +1,10 @@
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
+import { ConfirmButton } from '@/components/ui/confirm-button';
 import { Message } from '@/components/ui/message';
 import type { Creation } from '@/lib/api-types';
 import { formatMoment } from '@/lib/time';
+import { useDeleteCreation } from './use-delete-creation';
 
 function mediaUrl(path: string): string {
   return `/api/media?${new URLSearchParams({ path }).toString()}`;
@@ -21,9 +23,11 @@ function Preview({ path }: { path: string }) {
 
 export function Gallery({ creations }: { creations: Creation[] }) {
   const { t, i18n } = useTranslation();
+  const remove = useDeleteCreation();
   if (creations.length === 0) return <Message>{t('studio.empty')}</Message>;
   return (
     <div className="flex flex-col">
+      {remove.error ? <p className="px-3.5 pt-2 text-xs text-fail">{remove.error.message}</p> : null}
       {creations.map((creation) => (
         <section key={creation.id} className="border-b border-line-soft px-3.5 py-3">
           <div className="mb-2 flex items-baseline gap-2">
@@ -34,6 +38,7 @@ export function Gallery({ creations }: { creations: Creation[] }) {
               </Link>
             ) : null}
             <span className="ml-auto shrink-0 text-[11px] text-muted">{formatMoment(creation.at, i18n.language)}</span>
+            <ConfirmButton label={t('studio.delete')} isBusy={remove.isPending} onConfirm={() => remove.mutate(creation.id)} />
           </div>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-2">
             {creation.files.map((file) => (

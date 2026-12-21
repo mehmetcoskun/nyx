@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { NyxError } from '#src/cli/nyx-error';
 import { withoutTitle } from '#src/context/context-budget';
 import { checkPattern } from '#src/evidence/rule-checks';
 import { parseMarkdown, readText } from '#src/notes/frontmatter';
@@ -9,6 +10,8 @@ import { requireNotePath, updateNote } from '#src/notes/update-note';
 import { openIndex } from '#src/search/index-database';
 import { searchNotes } from '#src/search/search-notes';
 import { syncIndex } from '#src/search/sync-index';
+import { ME_FILE, RULES_FILE } from '#src/vault/layout';
+import { moveToTrash } from '#src/vault/trash';
 
 export type NoteRow = { path: string; title: string; type: string; project: string | null; updated: string; isPrivate: boolean };
 export type NoteDetail = NoteRow & { tags: string[]; body: string; forbid: string; forbidIn: string };
@@ -52,4 +55,15 @@ export function editNote(vault: string, edit: NoteEdit): NoteDetail {
   if (edit.forbid) checkPattern(edit.forbid);
   updateNote(vault, edit.path, { title: edit.title, body: edit.body, isPrivate: edit.isPrivate, forbid: edit.forbid, forbidIn: edit.forbidIn });
   return getNote(vault, edit.path);
+}
+
+// The profile and the rules file hold the session context together, so they can be emptied but not deleted.
+export function deleteNote(vault: string, path: string): { isDone: boolean } {
+  requireNotePath(vault, path);
+  if (path === ME_FILE || path === RULES_FILE) throw new NyxError('errors.noteKept', { path });
+  moveToTrash(vault, path);
+  const database = openIndex(vault);
+  syncIndex(database, vault);
+  database.close();
+  return { isDone: true };
 }

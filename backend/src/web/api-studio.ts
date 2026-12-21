@@ -4,7 +4,7 @@ import { BINARY_TYPE } from '#src/media/describe-media';
 import { hasOpenRouter } from '#src/openrouter/openrouter-client';
 import { makeScene } from '#src/scene/make-scene';
 import { readBrand, writeBrand } from '#src/studio/brand';
-import { listCreations, requireMediaFile } from '#src/studio/creations';
+import { deleteCreation, listCreations, requireMediaFile } from '#src/studio/creations';
 import { FORMATS } from '#src/studio/formats';
 import { makeCovers } from '#src/studio/make-covers';
 import { makeImages } from '#src/studio/make-images';
@@ -86,4 +86,9 @@ export async function studioScene({ vault, request }: Context): Promise<unknown>
   const body = await readBody(request);
   const from = text(body, 'from');
   return makeScene(vault, { description: requireText(body, 'description'), from: from || undefined });
+}
+
+export async function studioDelete({ vault, request }: Context): Promise<unknown> {
+  deleteCreation(vault, requireText(await readBody(request), 'id'));
+  return { isDone: true };
 }

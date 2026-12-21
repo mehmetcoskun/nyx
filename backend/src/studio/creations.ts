@@ -5,6 +5,7 @@ import { isJsonObject } from '#src/config/json-file';
 import { today } from '#src/text/dates';
 import { slugify } from '#src/text/slugify';
 import { statePath } from '#src/vault/layout';
+import { moveToTrash } from '#src/vault/trash';
 
 const CREATION_KINDS = ['image', 'cover', 'video', 'scene'] as const;
 export type CreationKind = (typeof CREATION_KINDS)[number];
@@ -66,4 +67,17 @@ export function requireMediaFile(vault: string, path: string): string {
   const clean = normalize(path);
   if (!clean.startsWith(`${MEDIA_DIR}/`) || clean.includes('..') || !existsSync(join(vault, clean))) throw new NyxError('errors.noteMissing', { path });
   return join(vault, clean);
+}
+
+// A folder no other creation still shows goes to the trash whole, so a video takes its plan and scene pictures with it.
+export function deleteCreation(vault: string, id: string): void {
+  const all = listCreations(vault);
+  const creation = all.find((entry) => entry.id === id);
+  if (!creation) throw new NyxError('errors.noteMissing', { path: id });
+  const others = all.filter((entry) => entry !== creation).flatMap((entry) => entry.files.map((file) => dirname(file)));
+  for (const folder of new Set(creation.files.map((file) => dirname(file)))) {
+    const isShared = others.includes(folder) || folder === MEDIA_DIR;
+    if (isShared) creation.files.filter((file) => dirname(file) === folder && existsSync(join(vault, file))).forEach((file) => moveToTrash(vault, file));
+    else moveToTrash(vault, folder);
+  }
 }

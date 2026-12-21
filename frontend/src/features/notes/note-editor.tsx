@@ -1,16 +1,19 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
+import { ConfirmButton } from '@/components/ui/confirm-button';
 import { FIELD } from '@/components/ui/styles';
 import { TypeTag } from '@/components/ui/type-tag';
 import type { NoteDetail } from '@/lib/api-types';
 import { RuleCheckFields } from './rule-check-fields';
+import { useDeleteNote } from './use-delete-note';
 import { useSaveNote } from './use-save-note';
 
 // Mounted again for every note (keyed by path), so the fields always start from what is on disk.
 export function NoteEditor({ note }: { note: NoteDetail }) {
   const { t } = useTranslation();
   const save = useSaveNote();
+  const remove = useDeleteNote();
   const [title, setTitle] = useState(note.title);
   const [body, setBody] = useState(note.body);
   const [isPrivate, setIsPrivate] = useState(note.isPrivate);
@@ -46,7 +49,9 @@ export function NoteEditor({ note }: { note: NoteDetail }) {
         </Button>
         {save.isSuccess ? <span className="text-xs text-ok">{t('notes.saved')}</span> : null}
         {save.error ? <span className="text-xs text-fail">{save.error.message}</span> : null}
+        {remove.error ? <span className="text-xs text-fail">{remove.error.message}</span> : null}
         <span className="ml-auto truncate font-mono text-[11px] text-muted">{note.path}</span>
+        <ConfirmButton label={t('notes.delete')} isBusy={remove.isPending} onConfirm={() => remove.mutate(note.path)} />
       </div>
     </form>
   );

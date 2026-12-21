@@ -65,6 +65,7 @@
     "badRequest": "İstek okunamadı.",
     "missingField": "Eksik alan: {{field}}.",
     "noteMissing": "Böyle bir not yok: {{path}}.",
+    "noteKept": "Bu dosya silinemez, istersen içini boşalt: {{path}}.",
     "queueMissing": "Bu iş artık beklemiyor: {{id}}.",
     "emptyCapture": "Yakalanacak bir şey yok. Bağlantı, metin ya da dosya ver.",
     "pageFailed": "Sayfa açılamadı: {{detail}}",

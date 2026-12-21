@@ -109,7 +109,8 @@
     "saved": "Saved",
     "private": "Private (never sent to agents)",
     "pick": "Pick a note on the left.",
-    "general": "General"
+    "general": "General",
+    "delete": "Delete"
   },
   "tasks": {
     "add": "Add",
@@ -337,6 +338,12 @@
     "whatToChange": "What should change?",
     "describeScene": "Describe the scene",
     "sceneHint": "e.g. a slowly turning low-poly planet with moons around it",
-    "openPlan": "Open plan"
+    "openPlan": "Open plan",
+    "delete": "Delete"
+  },
+  "confirm": {
+    "question": "Sure?",
+    "yes": "Yes, delete",
+    "no": "Cancel"
   }
 }

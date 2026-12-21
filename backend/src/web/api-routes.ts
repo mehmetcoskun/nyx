@@ -14,8 +14,20 @@ import { addTask, completeTask, listTasks, reopenTask } from '#src/tasks/tasks';
 import { buildUsageReport } from '#src/usage/usage-report';
 import { bridgeImport, bridgePack, bridgePreview } from './api-bridge';
 import { captureEdit, captureList, captureNew, captureRetry, captureUpload } from './api-captures';
-import { editNote, getNote, listNotes } from './api-notes';
-import { brandSave, mediaFile, studioCover, studioImage, studioScene, studioState, videoPlan, videoPlanGet, videoPlanSave, videoRender } from './api-studio';
+import { deleteNote, editNote, getNote, listNotes } from './api-notes';
+import {
+  brandSave,
+  mediaFile,
+  studioCover,
+  studioDelete,
+  studioImage,
+  studioScene,
+  studioState,
+  videoPlan,
+  videoPlanGet,
+  videoPlanSave,
+  videoRender,
+} from './api-studio';
 import { optionalText, readBody, requireFlag, requireText } from './request-body';
 
 type ApiContext = { vault: string; request: Request; url: URL };
@@ -91,6 +103,7 @@ const ROUTES: Record<string, Handler> = {
   [`${GET} /api/notes`]: (context) => listNotes(context.vault, query(context, 'query')),
   [`${GET} /api/note`]: (context) => getNote(context.vault, query(context, 'path')),
   [`${PUT} /api/note`]: saveNoteEdit,
+  [`${POST} /api/note/delete`]: async ({ vault, request }) => deleteNote(vault, requireText(await readBody(request), 'path')),
   [`${GET} /api/tasks`]: ({ vault }) => listTasks(vault),
   [`${POST} /api/tasks`]: newTask,
   [`${POST} /api/tasks/status`]: changeTask,
@@ -113,6 +126,7 @@ const ROUTES: Record<string, Handler> = {
   [`${PUT} /api/studio/plan`]: videoPlanSave,
   [`${POST} /api/studio/video`]: videoRender,
   [`${POST} /api/studio/scene`]: studioScene,
+  [`${POST} /api/studio/delete`]: studioDelete,
   [`${GET} /api/bridge`]: bridgePack,
   [`${POST} /api/bridge/preview`]: bridgePreview,
   [`${POST} /api/bridge/import`]: bridgeImport,

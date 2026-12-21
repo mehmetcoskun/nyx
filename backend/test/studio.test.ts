@@ -1,8 +1,9 @@
-import { join } from 'node:path';
+import { existsSync, readdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import sharp from 'sharp';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readBrand, writeBrand } from '#src/studio/brand';
-import { listCreations, requireMediaFile } from '#src/studio/creations';
+import { deleteCreation, listCreations, requireMediaFile } from '#src/studio/creations';
 import { makeCovers } from '#src/studio/make-covers';
 import { makeImages } from '#src/studio/make-images';
 import { createSandbox, type Sandbox } from './sandbox';
@@ -60,5 +61,14 @@ describe('studio', () => {
   it('serves only files under media', () => {
     expect(() => requireMediaFile(sandbox.vault, '../config/nyx.json')).toThrow();
     expect(() => requireMediaFile(sandbox.vault, 'media/../me.md')).toThrow();
+  });
+
+  it('moves a deleted creation to the trash with its folder', async () => {
+    const creation = await makeImages(sandbox.vault, { prompt: 'a desk', format: 'square', count: 2 });
+    deleteCreation(sandbox.vault, creation.id);
+    expect(existsSync(join(sandbox.vault, dirname(creation.files[0] ?? '')))).toBe(false);
+    expect(readdirSync(join(sandbox.vault, '.trash'))).toHaveLength(1);
+    expect(listCreations(sandbox.vault)).toHaveLength(0);
+    expect(() => deleteCreation(sandbox.vault, creation.id)).toThrow();
   });
 });

@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -59,5 +59,15 @@ describe('web server', () => {
     await call(app, '/api/tasks', headers, { method: 'POST', body: JSON.stringify({ title: 'Ship it', project: '' }) });
     await call(app, '/api/tasks/status', headers, { method: 'POST', body: JSON.stringify({ id: 'ship-it', isOpen: false }) });
     expect(listTasks(sandbox.vault).find((task) => task.id === 'ship-it')?.isOpen).toBe(false);
+  });
+
+  it('moves a deleted note to the trash and keeps the profile', async () => {
+    const headers = { cookie: COOKIE, 'content-type': 'application/json' };
+    const remove = (path: string) => call(app, '/api/note/delete', headers, { method: 'POST', body: JSON.stringify({ path }) });
+    writeFileSync(join(sandbox.vault, 'notes', 'old.md'), '# Old\n\ngone\n');
+    expect((await remove('notes/old.md')).status).toBe(200);
+    expect(existsSync(join(sandbox.vault, 'notes', 'old.md'))).toBe(false);
+    expect(existsSync(join(sandbox.vault, '.trash'))).toBe(true);
+    expect((await remove('me.md')).status).toBe(400);
   });
 });

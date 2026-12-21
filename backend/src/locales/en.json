@@ -65,6 +65,7 @@
     "badRequest": "The request could not be read.",
     "missingField": "Missing field: {{field}}.",
     "noteMissing": "No such note: {{path}}.",
+    "noteKept": "This file cannot be deleted; empty it instead: {{path}}.",
     "queueMissing": "This item is no longer waiting: {{id}}.",
     "emptyCapture": "Nothing to capture. Give a link, text or file.",
     "pageFailed": "The page could not be opened: {{detail}}",

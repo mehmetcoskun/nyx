@@ -1,4 +1,5 @@
 import { join } from 'node:path';
+import { TRASH_DIR } from './trash';
 
 const NOTE_TYPES = ['note', 'decision', 'rule', 'person', 'project', 'task', 'session', 'source'] as const;
 
@@ -25,7 +26,7 @@ export const DEFAULT_NOTE_TYPE: NoteType = 'note';
 export const MARKDOWN_EXTENSION = '.md';
 
 // Folders that hold tools or other apps' data, never notes. The inbox holds drafts waiting for approval.
-export const SKIPPED_DIRS = new Set([STATE_DIR, INBOX_DIR, '.git', '.obsidian', '.trash', 'node_modules']);
+export const SKIPPED_DIRS = new Set([STATE_DIR, INBOX_DIR, '.git', '.obsidian', TRASH_DIR, 'node_modules']);
 
 export function isNoteType(value: unknown): value is NoteType {
   return NOTE_TYPES.some((type) => type === value);
