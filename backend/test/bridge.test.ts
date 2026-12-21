@@ -14,6 +14,8 @@ describe('web bridge', () => {
     saveNote(sandbox.vault, { type: 'rule', title: 'Short answers', body: 'Four lines at most.', tags: [], project: null });
     saveNote(sandbox.vault, { type: 'decision', title: 'Stripe', body: 'Shop takes payments with Stripe.', tags: [], project: 'Shop' });
     saveNote(sandbox.vault, { type: 'decision', title: 'Comments off', body: 'Blog has no comments.', tags: [], project: 'Blog' });
+    saveNote(sandbox.vault, { type: 'project', title: 'Blog', body: 'A static blog.', tags: [], project: null });
+    saveNote(sandbox.vault, { type: 'project', title: 'Shop', body: 'An online shop.', tags: [], project: null });
     const secret = saveNote(sandbox.vault, { type: 'note', title: 'Bank', body: 'IBAN details.', tags: [], project: null });
     updateNote(sandbox.vault, secret.path, { isPrivate: true });
   });
@@ -24,6 +26,9 @@ describe('web bridge', () => {
     expect(pack.text).toContain('Four lines at most.');
     expect(pack.text).toContain('Stripe');
     expect(pack.text).not.toContain('Comments off');
+    expect(pack.text).toContain('An online shop.');
+    expect(pack.text).not.toContain('A static blog.');
+    expect(buildPack(sandbox.vault, null).text).toContain('A static blog.');
     expect(pack.text).not.toContain('IBAN');
     expect(pack.text).not.toContain('## About me');
     expect(pack.text).toContain('[NYX-NOTE]');

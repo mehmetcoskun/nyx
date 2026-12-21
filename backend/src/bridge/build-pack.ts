@@ -15,6 +15,15 @@ export type BridgePack = { text: string; included: number; left: number; chars: 
 const MAX_PACK_CHARS = 120_000;
 const SECTION_ORDER: NoteType[] = ['rule', 'project', 'decision', 'person', 'note', 'source', 'session'];
 const RECENT_SESSIONS = 5;
+const GENERAL_TYPES = new Set<NoteType>(['rule', 'decision', 'note']);
+
+// With a project picked, other projects and people stay out; general rules and notes still apply everywhere.
+function isForProject(note: Note, project: string | null): boolean {
+  if (project === null) return true;
+  if (note.type === 'project') return isSameProject(note.title, project) || isSameProject(note.project, project);
+  if (note.project !== null) return isSameProject(note.project, project);
+  return GENERAL_TYPES.has(note.type);
+}
 
 function noteText(note: Note): string {
   const project = note.project ? ` (${note.project})` : '';
@@ -25,7 +34,7 @@ function packNotes(vault: string, project: string | null): Note[] {
   const notes = listMarkdownFiles(vault)
     .map((path) => readNote(vault, path))
     .filter((note) => note.path !== ME_FILE && note.path !== RULES_FILE)
-    .filter((note) => !note.isPrivate && note.type !== 'task' && (project === null || note.project === null || isSameProject(note.project, project)));
+    .filter((note) => !note.isPrivate && note.type !== 'task' && isForProject(note, project));
   const sessions = notes
     .filter((note) => note.type === 'session')
     .sort((left, right) => right.updated.localeCompare(left.updated))
