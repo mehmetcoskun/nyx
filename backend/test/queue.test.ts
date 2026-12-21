@@ -8,7 +8,8 @@ import { approveItem, dismissItem, listQueue } from '#src/inbox/approval-queue';
 import { saveNote } from '#src/notes/save-note';
 import { createSandbox, type Sandbox } from './sandbox';
 
-const NOW = '2026-12-19T10:00:00.000Z';
+// The overview only shows recent sessions, so the test runs at the real time.
+const NOW = new Date().toISOString();
 
 function prompt(sandbox: Sandbox, text: string): void {
   const event = { hook_event_name: 'UserPromptSubmit', session_id: 'q1', cwd: sandbox.vault, prompt: text };
