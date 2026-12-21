@@ -5,6 +5,7 @@ import type { Note } from '#src/notes/note';
 import { listMarkdownFiles } from '#src/notes/note-files';
 import { readNote } from '#src/notes/read-note';
 import { listTasks } from '#src/tasks/tasks';
+import { foldText } from '#src/text/fold-text';
 import { formatNoteBlock } from '#src/transfer/note-blocks';
 import { ME_FILE, RULES_FILE, type NoteType } from '#src/vault/layout';
 import { ownText } from '#src/vault/own-text';
@@ -15,14 +16,18 @@ export type BridgePack = { text: string; included: number; left: number; chars: 
 const MAX_PACK_CHARS = 120_000;
 const SECTION_ORDER: NoteType[] = ['rule', 'project', 'decision', 'person', 'note', 'source', 'session'];
 const RECENT_SESSIONS = 5;
-const GENERAL_TYPES = new Set<NoteType>(['rule', 'decision', 'note']);
+const GENERAL_TYPES = new Set<NoteType>(['rule', 'decision']);
 
-// With a project picked, other projects and people stay out; general rules and notes still apply everywhere.
+function mentions(note: Note, project: string): boolean {
+  return foldText(note.body).includes(foldText(`[[${project}]]`));
+}
+
+// With a project picked, only its own notes, general rules and notes that link to it go in.
 function isForProject(note: Note, project: string | null): boolean {
   if (project === null) return true;
   if (note.type === 'project') return isSameProject(note.title, project) || isSameProject(note.project, project);
   if (note.project !== null) return isSameProject(note.project, project);
-  return GENERAL_TYPES.has(note.type);
+  return GENERAL_TYPES.has(note.type) || mentions(note, project);
 }
 
 function noteText(note: Note): string {

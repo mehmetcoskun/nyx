@@ -16,6 +16,8 @@ describe('web bridge', () => {
     saveNote(sandbox.vault, { type: 'decision', title: 'Comments off', body: 'Blog has no comments.', tags: [], project: 'Blog' });
     saveNote(sandbox.vault, { type: 'project', title: 'Blog', body: 'A static blog.', tags: [], project: null });
     saveNote(sandbox.vault, { type: 'project', title: 'Shop', body: 'An online shop.', tags: [], project: null });
+    saveNote(sandbox.vault, { type: 'person', title: 'Ayla', body: 'Runs the [[Shop]] books.', tags: [], project: null });
+    saveNote(sandbox.vault, { type: 'note', title: 'Other client', body: 'Unrelated work.', tags: [], project: null });
     const secret = saveNote(sandbox.vault, { type: 'note', title: 'Bank', body: 'IBAN details.', tags: [], project: null });
     updateNote(sandbox.vault, secret.path, { isPrivate: true });
   });
@@ -28,6 +30,8 @@ describe('web bridge', () => {
     expect(pack.text).not.toContain('Comments off');
     expect(pack.text).toContain('An online shop.');
     expect(pack.text).not.toContain('A static blog.');
+    expect(pack.text).toContain('Runs the [[Shop]] books.');
+    expect(pack.text).not.toContain('Unrelated work.');
     expect(buildPack(sandbox.vault, null).text).toContain('A static blog.');
     expect(pack.text).not.toContain('IBAN');
     expect(pack.text).not.toContain('## About me');
