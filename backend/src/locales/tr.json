@@ -68,6 +68,8 @@
     "noteMissing": "Böyle bir not yok: {{path}}.",
     "noteKept": "Bu dosya silinemez, istersen içini boşalt: {{path}}.",
     "queueMissing": "Bu iş artık beklemiyor: {{id}}.",
+    "nothingToUndo": "Geri alınacak bir karar yok.",
+    "undoChanged": "Bu karardan sonra dosyalar değişmiş, geri alınmadı.",
     "emptyCapture": "Yakalanacak bir şey yok. Bağlantı, metin ya da dosya ver.",
     "pageFailed": "Sayfa açılamadı: {{detail}}",
     "pageTooLarge": "Sayfa okunamayacak kadar büyük.",

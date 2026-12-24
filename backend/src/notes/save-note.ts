@@ -9,7 +9,7 @@ import { formatMarkdown, parseMarkdown, type Frontmatter } from './frontmatter';
 export type NoteInput = { type: NoteType; title: string; body: string; tags: string[]; project: string | null; extra?: Frontmatter };
 export type SavedNote = { path: string; isNew: boolean };
 
-function notePath(type: NoteType, title: string): string {
+export function notePath(type: NoteType, title: string): string {
   const slug = slugify(title);
   if (slug.length === 0) throw new NyxError('errors.emptyTitle');
   return `${NOTE_FOLDERS[type]}/${slug}${MARKDOWN_EXTENSION}`;

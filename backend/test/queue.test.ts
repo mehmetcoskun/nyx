@@ -5,6 +5,8 @@ import { buildOverview } from '#src/activity/overview';
 import { handleHook } from '#src/hooks/handle-hook';
 import { parseHookInput } from '#src/hooks/hook-input';
 import { approveItem, dismissItem, listQueue } from '#src/inbox/approval-queue';
+import { addInboxItem } from '#src/inbox/inbox-items';
+import { undoDecision } from '#src/inbox/last-decision';
 import { saveNote } from '#src/notes/save-note';
 import { createSandbox, type Sandbox } from './sandbox';
 
@@ -45,6 +47,35 @@ describe('approval queue', () => {
     expect(listQueue(sandbox.vault)).toHaveLength(0);
     expect(readFileSync(join(sandbox.vault, 'people/ayla.md'), 'utf8')).not.toContain('imported');
     expect(existsSync(join(sandbox.vault, 'decisions/old.md'))).toBe(false);
+  });
+
+  it('undoes an approval that made a note and one that changed a note', () => {
+    const draft = { kind: 'rule', title: 'Short answers', body: 'Keep it short.', target: 'rule', source: 'chat', project: null } as const;
+    const id = addInboxItem(sandbox.vault, draft) ?? '';
+    const path = approveItem(sandbox.vault, id, { title: 'Short answers', body: 'Keep it short.' });
+    expect(undoDecision(sandbox.vault).id).toBe(id);
+    expect(existsSync(join(sandbox.vault, path))).toBe(false);
+    expect(listQueue(sandbox.vault).map((item) => item.id)).toEqual([id]);
+    dismissItem(sandbox.vault, id);
+
+    const note = saveNote(sandbox.vault, { type: 'person', title: 'Ayla', body: 'Accountant.', tags: ['imported'], project: null }).path;
+    const before = readFileSync(join(sandbox.vault, note), 'utf8');
+    approveItem(sandbox.vault, note, { title: 'Ayla', body: 'Changed.' });
+    undoDecision(sandbox.vault);
+    expect(readFileSync(join(sandbox.vault, note), 'utf8')).toBe(before);
+  });
+
+  it('brings a dismissed note back once, and leaves a note edited since then alone', () => {
+    const note = saveNote(sandbox.vault, { type: 'person', title: 'Ayla', body: 'Accountant.', tags: ['imported'], project: null }).path;
+    dismissItem(sandbox.vault, note);
+    undoDecision(sandbox.vault);
+    expect(existsSync(join(sandbox.vault, note))).toBe(true);
+    expect(() => undoDecision(sandbox.vault)).toThrow();
+
+    approveItem(sandbox.vault, note, { title: 'Ayla', body: 'Accountant.' });
+    writeFileSync(join(sandbox.vault, note), '# Ayla\n\nWritten later.\n');
+    expect(() => undoDecision(sandbox.vault)).toThrow();
+    expect(readFileSync(join(sandbox.vault, note), 'utf8')).toContain('Written later.');
   });
 
   it('refuses ids the queue does not list', () => {

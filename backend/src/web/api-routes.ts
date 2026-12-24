@@ -10,6 +10,7 @@ import { runDream } from '#src/dream/run-dream';
 import { listViolations } from '#src/evidence/evidence-log';
 import { listRuleChecks } from '#src/evidence/rule-checks';
 import { approveItem, dismissItem } from '#src/inbox/approval-queue';
+import { undoDecision } from '#src/inbox/last-decision';
 import { getLanguage, t } from '#src/locales/translate';
 import { addTask, completeTask, listTasks, reopenTask } from '#src/tasks/tasks';
 import { buildUsageReport } from '#src/usage/usage-report';
@@ -111,6 +112,7 @@ const ROUTES: Record<string, Handler> = {
   [`${POST} /api/tasks/status`]: changeTask,
   [`${POST} /api/queue/approve`]: approve,
   [`${POST} /api/queue/dismiss`]: dismiss,
+  [`${POST} /api/queue/undo`]: ({ vault }) => undoDecision(vault),
   [`${GET} /api/usage`]: usage,
   [`${GET} /api/captures`]: captureList,
   [`${POST} /api/captures`]: captureNew,

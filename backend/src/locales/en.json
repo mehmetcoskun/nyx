@@ -68,6 +68,8 @@
     "noteMissing": "No such note: {{path}}.",
     "noteKept": "This file cannot be deleted; empty it instead: {{path}}.",
     "queueMissing": "This item is no longer waiting: {{id}}.",
+    "nothingToUndo": "There is no decision to undo.",
+    "undoChanged": "The files changed after this decision, so it was not undone.",
     "emptyCapture": "Nothing to capture. Give a link, text or file.",
     "pageFailed": "The page could not be opened: {{detail}}",
     "pageTooLarge": "The page is too large to read.",
