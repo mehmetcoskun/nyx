@@ -14,9 +14,10 @@ export function formatDay(iso: string, language: string): string {
   return new Date(iso).toLocaleDateString(language, DAY_OPTIONS);
 }
 
-// Today shows the clock, older moments the date: the list is about recency.
+// Today shows the clock, older moments the date: the list is about recency. Notes carry only a day, so they have no clock to show.
 export function formatMoment(iso: string, language: string): string {
-  return isToday(iso) ? formatTime(iso, language) : formatDay(iso, language);
+  const hasClock = iso.includes('T');
+  return hasClock && isToday(iso) ? formatTime(iso, language) : formatDay(iso, language);
 }
 
 export function toIso(time: number): string {
