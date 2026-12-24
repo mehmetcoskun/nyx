@@ -1,88 +1,90 @@
 <p align="center"><img src="frontend/public/logo.png" alt="nyx" width="160"></p>
 
-Nyx, Claude Code ve Codex için kalıcı hafızadır. Kuralların, kararların, projelerin ve oturumların düz Markdown notları olarak senin kasanda durur. Her oturumun başında ajana ne bilmesi gerektiğini, her mesajda da ilgili notları verir. Ajan kurallarını çiğnerse işi bitirmeden durdurur.
+<p align="center">English · <a href="README.tr.md">Türkçe</a></p>
 
-Sunucu yok, hesap yok. Notlar senin klasöründe, arama dizini yerel SQLite'ta.
+Nyx is persistent memory for Claude Code and Codex. Your rules, decisions, projects and sessions live in your own vault as plain Markdown notes. At the start of every session it tells the agent what it needs to know, and with every message it adds the related notes. If the agent breaks one of your rules, Nyx stops it before it finishes.
 
-## Neler yapar
+No server, no account. The notes stay in your folder and the search index is a local SQLite file.
 
-- **Hafıza:** Kurallar, kararlar, kişiler, projeler, görevler ve oturum özetleri. Ajan hangi projenin klasöründe açılırsa o projenin notu gelir.
-- **Kanıt denetçisi:** Kurala `--forbid` deseni eklersen ajanın o turda çalıştırdığı komutlara ve yazdığı dosyalara bakar, çiğnenmişse durdurur.
-- **Yakala:** Bağlantı, metin, PDF, görsel ya da ses kaydını özetler, onayına koyar.
-- **Rüya:** Son günlerde ajanlara yazdıklarını okur, tekrar eden isteklerinden kural ve karar önerir.
-- **Görme ve duyma:** Görseli, sesi, videoyu, PDF'i okuyup içinde ne olduğunu yazar.
-- **Köprü:** ChatGPT ya da Gemini'ye yüklenecek hafıza özeti hazırlar, cevaplarını geri alır.
-- **Stüdyo:** Marka renkleriyle görsel, başlığı birebir basılmış kapak, alt yazılı kısa video ve three.js 3B sahne üretir.
-- **Web sayfası:** Onay kuyruğu, notlar, görevler, oturumlar, kullanım ve durum tek yerde.
+## What it does
 
-## Kurulum
+- **Memory:** Rules, decisions, people, projects, tasks and session summaries. The agent gets the note of whichever project folder it is opened in.
+- **Evidence checker:** Add a `--forbid` pattern to a rule and Nyx looks at the commands the agent ran and the files it wrote in that turn, and stops it if the rule was broken.
+- **Capture:** Summarizes a link, text, PDF, image or audio recording and puts it up for your approval.
+- **Dream:** Reads what you wrote to your agents in recent days and suggests rules and decisions from the requests you keep repeating.
+- **See and hear:** Reads an image, audio, video or PDF and writes down what is in it.
+- **Bridge:** Prepares a memory summary to upload to ChatGPT or Gemini, and brings their answers back.
+- **Studio:** Makes images in your brand colors, covers with the title printed exactly as written, short captioned videos and three.js 3D scenes.
+- **Web page:** Approval queue, notes, tasks, sessions, usage and status in one place.
 
-macOS, Linux ve Windows'ta çalışır. Gerekenler: [Bun](https://bun.sh). Video için `ffmpeg`, yerel konuşma okuma için `whisper-cli` isteğe bağlı.
+## Installation
+
+Runs on macOS, Linux and Windows. You need [Bun](https://bun.sh). `ffmpeg` for video and `whisper-cli` for local speech recognition are optional.
 
 ```sh
-git clone <bu-depo> nyx
+git clone <this-repo> nyx
 cd nyx
 bun install
 bun install --cwd backend
 bun install --cwd frontend
-bun backend/src/cli.ts setup            # ~/Nyx kasasını ve nyx komutunu kurar
-nyx connect claude --dry-run            # ne yazılacağını gösterir
-nyx connect claude                      # ~/.claude/settings.json içine hook ekler (eski hali yanına yedeklenir)
+bun backend/src/cli.ts setup            # creates the ~/Nyx vault and the nyx command
+nyx connect claude --dry-run            # shows what will be written
+nyx connect claude                      # adds hooks to ~/.claude/settings.json (the old file is backed up next to it)
 nyx connect codex                       # ~/.codex/hooks.json
-nyx doctor                              # her şey yerinde mi
+nyx doctor                              # checks that everything is in place
 ```
 
-Yapay zekâ kullanan özellikler (özet, rüya, görme, stüdyo) için `backend/.env` dosyasına OpenRouter anahtarı girilir:
+Features that use AI (summaries, dream, see and hear, studio) need an OpenRouter key in `backend/.env`:
 
 ```sh
 cp backend/.env.example backend/.env    # OPENROUTER_API_KEY=...
 ```
 
-Modeller `NYX_TEXT_MODEL`, `NYX_DREAM_MODEL`, `NYX_MEDIA_MODEL`, `NYX_IMAGE_MODEL`, `NYX_PLAN_MODEL`, `NYX_SCENE_MODEL` ile değiştirilebilir. Yerel whisper modeli için `NYX_WHISPER_MODEL`.
+Models can be changed with `NYX_TEXT_MODEL`, `NYX_DREAM_MODEL`, `NYX_MEDIA_MODEL`, `NYX_IMAGE_MODEL`, `NYX_PLAN_MODEL` and `NYX_SCENE_MODEL`. Set `NYX_WHISPER_MODEL` for a local whisper model.
 
-İsteğe bağlı: `skills/` içindeki beceriler `~/.claude/skills/` altına kopyalanırsa Claude Nyx'i daha iyi kullanır.
+Optional: copy the skills in `skills/` to `~/.claude/skills/` and Claude will use Nyx better.
 
-Windows'ta `setup`, `nyx.exe` adında yaklaşık 90 MB'lık bir başlatıcı derler; Git Bash, PowerShell ve cmd'de aynı komutlar çalışır. `bun run check` şimdilik yalnız macOS ve Linux'ta çalışır.
+On Windows, `setup` builds a launcher of about 90 MB named `nyx.exe`; the same commands work in Git Bash, PowerShell and cmd. For now `bun run check` only works on macOS and Linux.
 
-Bağlantıyı kaldırmak için `nyx connect claude --remove`; yalnız Nyx'in eklediği satırlar silinir.
+To disconnect, run `nyx connect claude --remove`; only the lines Nyx added are deleted.
 
-## Kullanım
+## Usage
 
-Çoğu zaman bir şey yazmana gerek yok; ajana "bunu kural olarak kaydet", "Nyx'te ara" demen yeter. Sık kullanılanlar:
+Most of the time you do not need to type anything; telling the agent "save this as a rule" or "search Nyx" is enough. The common commands:
 
 ```sh
-nyx web                       # sayfayı aç
+nyx web                       # open the page
 nyx save --type rule --title "..." --body "..."
-nyx search "kelimeler"
+nyx search "words"
 nyx task add "..."
-nyx capture <bağlantı|dosya>
+nyx capture <link|file>
 nyx dream --days 7
-nyx look <dosya|bağlantı>
+nyx look <file|link>
 nyx bridge --copy
 nyx image "..." · nyx cover "..." · nyx video "..." · nyx scene "..."
-nyx update                    # güncelle (nyx update --rollback geri döner)
+nyx update                    # update (nyx update --rollback goes back)
 ```
 
-Tüm komutlar: `nyx help`.
+All commands: `nyx help`.
 
-## Kasa
+## Vault
 
 ```
 ~/Nyx/
-  rules.md      her oturumda geçerli kurallar
-  me.md         senin hakkında
-  projects/     proje notları (dir: ile klasöre bağlanır)
+  rules.md      rules that apply in every session
+  me.md         about you
+  projects/     project notes (dir: ties one to a folder)
   rules/ decisions/ people/ notes/ sources/ sessions/ tasks/
-  inbox/        onay bekleyenler
+  inbox/        waiting for approval
 ```
 
-Notlar Obsidian ya da herhangi bir editörle açılabilir. `private: true` olan not ajana gitmez.
+Notes open in Obsidian or any other editor. A note with `private: true` is not sent to the agent.
 
-## Geliştirme
+## Development
 
 ```sh
-bun run check                 # tip, lint, biçim, test (sheriff)
+bun run check                 # types, lint, format, tests (sheriff)
 cd backend && bunx vitest run
 ```
 
-Testler gerçek ayar dosyalarına dokunmaz; `NYX_CONFIG_DIR`, `NYX_BIN_DIR`, `CLAUDE_CONFIG_DIR` ve `CODEX_HOME` ile deneme klasörüne yönlenir.
+Tests do not touch your real settings; `NYX_CONFIG_DIR`, `NYX_BIN_DIR`, `CLAUDE_CONFIG_DIR` and `CODEX_HOME` point them at a trial folder.
