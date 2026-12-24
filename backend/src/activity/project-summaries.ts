@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { withoutTitle } from '#src/context/context-budget';
+import { clip, withoutTitle } from '#src/context/context-budget';
 import { isSameProject } from '#src/context/find-project';
 import { parseMarkdown, readText } from '#src/notes/frontmatter';
 import type { Note } from '#src/notes/note';
@@ -14,6 +14,8 @@ export type ProjectSummary = {
   dir: string | null;
   lastSeen: string | null;
   resume: string | null;
+  about: string | null;
+  notePath: string;
   openTasks: number;
   notes: number;
 };
@@ -21,13 +23,21 @@ export type ProjectSummary = {
 type Sources = { vault: string; notes: Note[]; tasks: Task[]; sessions: SessionRecord[] };
 
 const RESUME_LENGTH = 200;
+const BLANK_LINE = /\n\s*\n/;
 const SECTION_SEPARATOR = /\n##\s+[^\n]*\n/;
 
 // Session notes grow by dated sections, so the newest words are in the last one.
 function lastSection(note: Note): string | null {
   const sections = withoutTitle(note.body).split(SECTION_SEPARATOR);
   const text = (sections.at(-1) ?? '').trim();
-  return text.length > 0 ? text.slice(0, RESUME_LENGTH) : null;
+  return text.length > 0 ? clip(text, RESUME_LENGTH) : null;
+}
+
+// Many projects have no session note yet; what the project is says more than an empty line.
+function firstParagraph(note: Note): string | null {
+  const paragraphs = withoutTitle(note.body).split(BLANK_LINE);
+  const text = paragraphs.map((paragraph) => paragraph.trim()).find((paragraph) => paragraph.length > 0 && !paragraph.startsWith('#'));
+  return text ? clip(text, RESUME_LENGTH) : null;
 }
 
 function latest(values: (string | null | undefined)[]): string | null {
@@ -50,6 +60,8 @@ function summarize(project: Note, { vault, notes, tasks, sessions }: Sources): P
     dir: claimed ? expandHome(claimed) : projectSessions[0]?.cwd || null,
     lastSeen: latest([...projectSessions.map((session) => session.ended ?? session.started), latestNote?.updated]),
     resume: latestNote ? lastSection(latestNote) : null,
+    about: firstParagraph(project),
+    notePath: latestNote?.path ?? project.path,
     openTasks: tasks.filter((task) => task.isOpen && belongs(task.project)).length,
     notes: notes.filter((note) => belongs(note.project)).length,
   };

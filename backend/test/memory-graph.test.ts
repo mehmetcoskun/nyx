@@ -2,6 +2,7 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { buildGraph } from '#src/activity/memory-graph';
+import { buildOverview } from '#src/activity/overview';
 import { addInboxItem } from '#src/inbox/inbox-items';
 import { saveNote } from '#src/notes/save-note';
 import { addTask, completeTask } from '#src/tasks/tasks';
@@ -23,6 +24,13 @@ describe('memory graph', () => {
     expect(nodes.find((node) => node.id === 'notes/refunds.md')?.project).toBeNull();
     const pairs = links.map((pair) => [...pair].sort().join(' ')).sort();
     expect(pairs).toEqual(['decisions/payments.md notes/refunds.md', 'decisions/payments.md projects/shop.md']);
+  });
+
+  it('says what a project is until a session note says where it was left', () => {
+    const shop = () => buildOverview(sandbox.vault).projects.find((project) => project.title === 'Shop');
+    expect(shop()).toMatchObject({ resume: null, about: 'An online shop.', notePath: 'projects/shop.md' });
+    const path = saveNote(sandbox.vault, { type: 'session', title: 'Shop day one', body: 'Cart is next.', tags: [], project: 'Shop' }).path;
+    expect(shop()).toMatchObject({ resume: 'Cart is next.', notePath: path });
   });
 
   it('marks drafts as waiting and finished tasks as done', () => {
