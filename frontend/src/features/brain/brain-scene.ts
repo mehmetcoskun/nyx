@@ -1,5 +1,6 @@
 import { LinearSRGBColorSpace, Scene, WebGLRenderer } from 'three';
 import type { MemoryGraph } from '@/lib/api-types';
+import { REDUCED_MOTION } from '@/lib/constants';
 import { BrainCamera, type Size } from './brain-camera';
 import { RESTING, type BrainFocus } from './brain-focus';
 import { BrainLabels } from './brain-labels';
@@ -30,7 +31,7 @@ export class BrainScene {
   private readonly renderer: WebGLRenderer;
   private readonly film: FilmPass;
   private readonly labels: BrainLabels;
-  private readonly isCalm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private readonly isCalm = matchMedia(REDUCED_MOTION).matches;
   private readonly scene = new Scene();
   private readonly camera = new BrainCamera();
   private readonly cortex = buildCortex();

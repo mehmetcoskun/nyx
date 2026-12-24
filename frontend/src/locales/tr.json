@@ -14,7 +14,8 @@
     "menu": "Menü",
     "close": "Kapat",
     "back": "Geri",
-    "approvals": "Onaylar"
+    "approvals": "Onaylar",
+    "machine": "Makine"
   },
   "clients": {
     "claude": "Claude",
@@ -374,5 +375,34 @@
     "toProjects": "Projelere dön",
     "undo": "Geri al",
     "left": "{{number}} öneri bekliyor"
+  },
+  "machine": {
+    "watts": "Elektrik",
+    "cpu": "İşlemci",
+    "memory": "Bellek",
+    "battery": "Pil",
+    "measure": "Ölçü",
+    "now": "Şu an çekilen",
+    "nowHint": "bütün bilgisayar, dakikada bir yenilenir",
+    "programs": "Programların çektiği",
+    "programsHint": "ajanlar {{agents}}, diğerleri {{others}}",
+    "cpuHint": "bütün çekirdeklerin payı",
+    "memoryHint": "toplam {{total}} bellekten",
+    "memoryOver": "{{total}} var, fazlası sıkıştırılıyor",
+    "charging": "şarj oluyor",
+    "minutesLeft": "{{number}} dakika yeter",
+    "onPower": "prize takılı",
+    "unknown": "Bilinmiyor",
+    "flow": "Nereye gidiyor",
+    "live": "Canlı, hiçbir şey kaydedilmez",
+    "computer": "Bilgisayar",
+    "agents": "Ajanlar",
+    "general": "Diğerleri",
+    "smaller": "Küçükler",
+    "rest": "Ekran ve kalan",
+    "restAbout": "Ekran, grafik ve macOS’un program başına söylemediği her şey: bilgisayarın çektiğinden programların payı çıkınca kalan.",
+    "inside": "İçindekiler",
+    "part": "Ne",
+    "onlyMac": "Bu sayfa şimdilik yalnız Mac’te çalışıyor."
   }
 }

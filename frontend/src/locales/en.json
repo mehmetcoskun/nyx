@@ -14,7 +14,8 @@
     "menu": "Menu",
     "close": "Close",
     "back": "Back",
-    "approvals": "Approvals"
+    "approvals": "Approvals",
+    "machine": "Machine"
   },
   "clients": {
     "claude": "Claude",
@@ -374,5 +375,34 @@
     "toProjects": "Back to projects",
     "undo": "Undo",
     "left": "{{number}} suggestions waiting"
+  },
+  "machine": {
+    "watts": "Power",
+    "cpu": "Processor",
+    "memory": "Memory",
+    "battery": "Battery",
+    "measure": "Measure",
+    "now": "Drawing now",
+    "nowHint": "the whole computer, renewed every minute",
+    "programs": "Drawn by programs",
+    "programsHint": "agents {{agents}}, others {{others}}",
+    "cpuHint": "share of all cores",
+    "memoryHint": "of {{total}} memory",
+    "memoryOver": "of {{total}}, the rest is compressed",
+    "charging": "charging",
+    "minutesLeft": "{{number}} minutes left",
+    "onPower": "plugged in",
+    "unknown": "Unknown",
+    "flow": "Where it goes",
+    "live": "Live, nothing is saved",
+    "computer": "Computer",
+    "agents": "Agents",
+    "general": "Others",
+    "smaller": "Smaller ones",
+    "rest": "Screen and the rest",
+    "restAbout": "The screen, graphics and everything macOS does not report per program: what the computer draws minus the share of the programs.",
+    "inside": "Inside",
+    "part": "What",
+    "onlyMac": "This page only works on a Mac for now."
   }
 }

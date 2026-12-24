@@ -9,6 +9,7 @@ export const INNER_PAGES = [
   { to: '/capture', label: 'nav.capture' },
   { to: '/overview', label: 'nav.overview' },
   { to: '/usage', label: 'nav.usage' },
+  { to: '/machine', label: 'nav.machine' },
   { to: '/studio', label: 'nav.studio' },
   { to: '/bridge', label: 'nav.bridge' },
   { to: '/status', label: 'nav.status' },

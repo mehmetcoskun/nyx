@@ -1,4 +1,5 @@
 import type { Vector3 } from 'three';
+import { SMOOTH } from '@/lib/constants';
 import { noise, type Point } from './noise';
 
 const RADIUS = { x: 3.35, y: 3.05, z: 4.3 };
@@ -9,7 +10,6 @@ const WARP = { scale: 2.6, shiftX: 9, shiftY: 31, amount: 1.7, depth: 1.2 };
 const LARGE_FOLD = { scale: 4.1, sharpness: 4.6, power: 1.6 };
 const SMALL_FOLD = { scale: 8.5, sharpness: 5, strength: 0.45 };
 const MIDLINE = { top: 0.4, gap: 0.22 };
-const SMOOTH = 3;
 
 export function smoothStep(from: number, to: number, value: number): number {
   const part = Math.min(1, Math.max(0, (value - from) / (to - from)));

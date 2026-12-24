@@ -8,6 +8,7 @@ export const QUERY_KEYS = {
   sessions: ['sessions'],
   status: ['status'],
   usage: ['usage'],
+  machine: ['machine'],
   captures: ['captures'],
   evidence: ['evidence'],
   bridge: ['bridge'],

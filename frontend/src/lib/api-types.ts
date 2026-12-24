@@ -116,3 +116,16 @@ export type CaptureList = { captures: Capture[]; projects: string[] };
 export type GraphNode = { id: string; kind: string; title: string; project: string | null; updated: string; isPending: boolean; isDone: boolean };
 
 export type MemoryGraph = { nodes: GraphNode[]; links: [string, string][] };
+
+type MachineLoad = { name: string; watts: number | null; cpu: number; memory: number };
+
+export type ProgramPart = MachineLoad & { count: number };
+
+export type Program = MachineLoad & { id: string; kind: 'agent' | 'app' | 'system'; project: string | null; parts: ProgramPart[] };
+
+export type MachineReport = {
+  isSupported: boolean;
+  power: { watts: number | null; battery: number | null; isCharging: boolean; minutesLeft: number | null };
+  totalMemory: number;
+  programs: Program[];
+};

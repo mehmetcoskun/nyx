@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApprovalsRouteImport } from './routes/approvals'
 import { Route as BridgeRouteImport } from './routes/bridge'
 import { Route as CaptureRouteImport } from './routes/capture'
+import { Route as MachineRouteImport } from './routes/machine'
 import { Route as MenuRouteImport } from './routes/menu'
 import { Route as NotesRouteImport } from './routes/notes'
 import { Route as OverviewRouteImport } from './routes/overview'
@@ -42,6 +43,11 @@ const BridgeRoute = BridgeRouteImport.update({
 const CaptureRoute = CaptureRouteImport.update({
   id: '/capture',
   path: '/capture',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MachineRoute = MachineRouteImport.update({
+  id: '/machine',
+  path: '/machine',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MenuRoute = MenuRouteImport.update({
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/approvals': typeof ApprovalsRoute
   '/bridge': typeof BridgeRoute
   '/capture': typeof CaptureRoute
+  '/machine': typeof MachineRoute
   '/menu': typeof MenuRoute
   '/notes': typeof NotesRoute
   '/overview': typeof OverviewRoute
@@ -116,6 +123,7 @@ export interface FileRoutesByTo {
   '/approvals': typeof ApprovalsRoute
   '/bridge': typeof BridgeRoute
   '/capture': typeof CaptureRoute
+  '/machine': typeof MachineRoute
   '/menu': typeof MenuRoute
   '/notes': typeof NotesRoute
   '/overview': typeof OverviewRoute
@@ -133,6 +141,7 @@ export interface FileRoutesById {
   '/approvals': typeof ApprovalsRoute
   '/bridge': typeof BridgeRoute
   '/capture': typeof CaptureRoute
+  '/machine': typeof MachineRoute
   '/menu': typeof MenuRoute
   '/notes': typeof NotesRoute
   '/overview': typeof OverviewRoute
@@ -151,6 +160,7 @@ export interface FileRouteTypes {
     | '/approvals'
     | '/bridge'
     | '/capture'
+    | '/machine'
     | '/menu'
     | '/notes'
     | '/overview'
@@ -167,6 +177,7 @@ export interface FileRouteTypes {
     | '/approvals'
     | '/bridge'
     | '/capture'
+    | '/machine'
     | '/menu'
     | '/notes'
     | '/overview'
@@ -183,6 +194,7 @@ export interface FileRouteTypes {
     | '/approvals'
     | '/bridge'
     | '/capture'
+    | '/machine'
     | '/menu'
     | '/notes'
     | '/overview'
@@ -200,6 +212,7 @@ export interface RootRouteChildren {
   ApprovalsRoute: typeof ApprovalsRoute
   BridgeRoute: typeof BridgeRoute
   CaptureRoute: typeof CaptureRoute
+  MachineRoute: typeof MachineRoute
   MenuRoute: typeof MenuRoute
   NotesRoute: typeof NotesRoute
   OverviewRoute: typeof OverviewRoute
@@ -240,6 +253,13 @@ declare module '@tanstack/react-router' {
       path: '/capture'
       fullPath: '/capture'
       preLoaderRoute: typeof CaptureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/machine': {
+      id: '/machine'
+      path: '/machine'
+      fullPath: '/machine'
+      preLoaderRoute: typeof MachineRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/menu': {
@@ -320,6 +340,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApprovalsRoute: ApprovalsRoute,
   BridgeRoute: BridgeRoute,
   CaptureRoute: CaptureRoute,
+  MachineRoute: MachineRoute,
   MenuRoute: MenuRoute,
   NotesRoute: NotesRoute,
   OverviewRoute: OverviewRoute,

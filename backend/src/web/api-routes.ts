@@ -12,6 +12,7 @@ import { listRuleChecks } from '#src/evidence/rule-checks';
 import { approveItem, dismissItem } from '#src/inbox/approval-queue';
 import { undoDecision } from '#src/inbox/last-decision';
 import { getLanguage, t } from '#src/locales/translate';
+import { measureMachine } from '#src/machine/measure-machine';
 import { addTask, completeTask, listTasks, reopenTask } from '#src/tasks/tasks';
 import { buildUsageReport } from '#src/usage/usage-report';
 import { bridgeImport, bridgePack, bridgePreview } from './api-bridge';
@@ -114,6 +115,7 @@ const ROUTES: Record<string, Handler> = {
   [`${POST} /api/queue/dismiss`]: dismiss,
   [`${POST} /api/queue/undo`]: ({ vault }) => undoDecision(vault),
   [`${GET} /api/usage`]: usage,
+  [`${GET} /api/machine`]: ({ vault }) => measureMachine(vault),
   [`${GET} /api/captures`]: captureList,
   [`${POST} /api/captures`]: captureNew,
   [`${PUT} /api/captures`]: captureEdit,
