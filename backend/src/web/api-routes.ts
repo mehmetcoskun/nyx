@@ -1,3 +1,4 @@
+import { buildGraph } from '#src/activity/memory-graph';
 import { buildOverview } from '#src/activity/overview';
 import { listSessions } from '#src/activity/session-history';
 import { DEFAULT_DREAM_DAYS } from '#src/commands/dream-command';
@@ -99,6 +100,7 @@ const ROUTES: Record<string, Handler> = {
     clients: CLIENTS.map((client) => ({ name: client.name, isConnected: hasNyxHooks(readJsonObject(client.configFile())) })),
   }),
   [`${GET} /api/overview`]: ({ vault }) => buildOverview(vault),
+  [`${GET} /api/graph`]: ({ vault }) => buildGraph(vault),
   [`${POST} /api/dream`]: ({ vault }) => runDream(vault, DEFAULT_DREAM_DAYS),
   [`${GET} /api/notes`]: (context) => listNotes(context.vault, query(context, 'query')),
   [`${GET} /api/note`]: (context) => getNote(context.vault, query(context, 'path')),

@@ -5,6 +5,7 @@ import { isSameProject } from '#src/context/find-project';
 import { parseMarkdown, readText } from '#src/notes/frontmatter';
 import type { Note } from '#src/notes/note';
 import type { Task } from '#src/tasks/tasks';
+import { expandHome } from '#src/text/expand-home';
 import type { SessionRecord } from './session-history';
 
 export type ProjectSummary = {
@@ -41,10 +42,12 @@ function summarize(project: Note, { vault, notes, tasks, sessions }: Sources): P
     .sort((left, right) => left.updated.localeCompare(right.updated));
   const latestNote = sessionNotes.at(-1);
   const projectSessions = sessions.filter((session) => belongs(session.project));
+  const claimed = readText(parseMarkdown(readFileSync(join(vault, project.path), 'utf8')).data, 'dir');
   return {
     title: project.title,
     path: project.path,
-    dir: readText(parseMarkdown(readFileSync(join(vault, project.path), 'utf8')).data, 'dir'),
+    // Without a folder in the note, the place the last session ran in is where the work continues.
+    dir: claimed ? expandHome(claimed) : projectSessions[0]?.cwd || null,
     lastSeen: latest([...projectSessions.map((session) => session.ended ?? session.started), latestNote?.updated]),
     resume: latestNote ? lastSection(latestNote) : null,
     openTasks: tasks.filter((task) => task.isOpen && belongs(task.project)).length,

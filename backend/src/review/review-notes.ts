@@ -1,10 +1,10 @@
 import type { Note } from '#src/notes/note';
 import { listMarkdownFiles } from '#src/notes/note-files';
+import { linkTargets, noteNames } from '#src/notes/note-links';
 import { readNote } from '#src/notes/read-note';
 import { DAY_MS } from '#src/text/dates';
 import { foldText } from '#src/text/fold-text';
 import { slugify } from '#src/text/slugify';
-import { MARKDOWN_EXTENSION } from '#src/vault/layout';
 
 export type ReviewReport = { stale: Note[]; empty: Note[]; duplicates: [Note, Note][]; brokenLinks: { note: Note; target: string }[] };
 
@@ -12,7 +12,6 @@ export const DEFAULT_STALE_DAYS = 180;
 const MIN_BODY_LENGTH = 8;
 const DUPLICATE_OVERLAP = 0.8;
 const LONG_LIVED_TYPES = new Set(['decision', 'rule', 'project', 'person']);
-const LINK_PATTERN = /\[\[([^\]|#]+)/g;
 
 function words(title: string): Set<string> {
   return new Set(
@@ -40,9 +39,11 @@ function findDuplicates(notes: Note[]): [Note, Note][] {
 }
 
 function findBrokenLinks(notes: Note[]): ReviewReport['brokenLinks'] {
-  const known = new Set(notes.flatMap((note) => [slugify(note.title), slugify(note.path.split('/').pop()?.replace(MARKDOWN_EXTENSION, '') ?? '')]));
+  const known = new Set(notes.flatMap(noteNames));
   return notes.flatMap((note) =>
-    [...note.body.matchAll(LINK_PATTERN)].map((match) => ({ note, target: match[1]?.trim() ?? '' })).filter((link) => !known.has(slugify(link.target))),
+    linkTargets(note)
+      .filter((target) => !known.has(slugify(target)))
+      .map((target) => ({ note, target })),
   );
 }
 
