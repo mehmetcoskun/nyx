@@ -13,7 +13,7 @@ export function RuleCheckFields({ forbid, forbidIn, onChange }: RuleCheckFieldsP
     <div className="flex flex-col gap-1.5 rounded-lg border border-line-soft bg-subtle p-2.5">
       <div className="flex gap-2">
         <label className="flex flex-1 flex-col gap-1">
-          <span className="text-[11px] text-muted">{t('evidence.pattern')}</span>
+          <span className="text-xs text-muted">{t('evidence.pattern')}</span>
           <input
             value={forbid}
             onChange={(event) => onChange(event.target.value, forbidIn)}
@@ -22,7 +22,7 @@ export function RuleCheckFields({ forbid, forbidIn, onChange }: RuleCheckFieldsP
           />
         </label>
         <label className="flex w-40 flex-col gap-1">
-          <span className="text-[11px] text-muted">{t('evidence.scope')}</span>
+          <span className="text-xs text-muted">{t('evidence.scope')}</span>
           <select value={forbidIn} onChange={(event) => onChange(forbid, event.target.value)} className={FIELD}>
             {CHECK_SCOPES.map((scope) => (
               <option key={scope} value={scope}>
@@ -32,7 +32,7 @@ export function RuleCheckFields({ forbid, forbidIn, onChange }: RuleCheckFieldsP
           </select>
         </label>
       </div>
-      <span className="text-[11px] leading-snug text-muted">{t('evidence.explain')}</span>
+      <span className="text-xs leading-snug text-muted">{t('evidence.explain')}</span>
     </div>
   );
 }

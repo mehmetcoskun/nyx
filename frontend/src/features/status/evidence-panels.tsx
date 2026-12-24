@@ -41,7 +41,7 @@ export function EvidencePanels() {
                       {check.title}
                     </Link>
                   </td>
-                  <td className={cn(TABLE_CELL, 'truncate font-mono text-xs')}>{check.pattern}</td>
+                  <td className={cn(TABLE_CELL, 'truncate font-mono text-[13px]')}>{check.pattern}</td>
                   <td className={cn(TABLE_CELL, 'text-ink-soft')}>{t(`evidence.scopes.${check.scope}`)}</td>
                 </tr>
               ))}
@@ -76,7 +76,7 @@ export function EvidencePanels() {
                   <td className={cn(TABLE_CELL, 'whitespace-nowrap text-muted')}>{formatMoment(violation.at, i18n.language)}</td>
                   <td className={cn(TABLE_CELL, 'truncate font-medium')}>{violation.rule}</td>
                   <td className={cn(TABLE_CELL, 'truncate text-ink-soft')}>{[violation.client, violation.project].filter(Boolean).join(' · ')}</td>
-                  <td className={cn(TABLE_CELL, 'truncate font-mono text-xs')} title={violation.evidence}>
+                  <td className={cn(TABLE_CELL, 'truncate font-mono text-[13px]')} title={violation.evidence}>
                     {violation.evidence}
                   </td>
                 </tr>

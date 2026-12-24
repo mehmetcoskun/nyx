@@ -8,10 +8,10 @@ export function DeliveryList({ delivery }: { delivery: LastDelivery | null }) {
   if (!delivery) return <Message>{t('delivery.empty')}</Message>;
   return (
     <div className="flex h-full flex-col gap-2 px-3.5 py-2.5">
-      <div className="truncate font-mono text-[11px] text-muted">› {delivery.prompt}</div>
-      {delivery.notes.length === 0 ? <p className="m-0 text-xs text-muted">{t('delivery.none')}</p> : null}
+      <div className="truncate font-mono text-xs text-muted">› {delivery.prompt}</div>
+      {delivery.notes.length === 0 ? <p className="m-0 text-[13px] text-muted">{t('delivery.none')}</p> : null}
       {delivery.notes.map((note) => (
-        <div key={note.path} className="flex items-start gap-2 text-xs leading-snug">
+        <div key={note.path} className="flex items-start gap-2 text-[13px] leading-snug">
           <TypeTag type={note.type} />
           <span>
             <b className="font-semibold">{note.title}</b>
@@ -20,7 +20,7 @@ export function DeliveryList({ delivery }: { delivery: LastDelivery | null }) {
         </div>
       ))}
       {delivery.skipped.length > 0 ? (
-        <div className="mt-auto text-[11px] text-muted">{t('delivery.skipped', { titles: delivery.skipped.map((note) => note.title).join(', ') })}</div>
+        <div className="mt-auto text-xs text-muted">{t('delivery.skipped', { titles: delivery.skipped.map((note) => note.title).join(', ') })}</div>
       ) : null}
     </div>
   );

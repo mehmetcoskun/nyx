@@ -13,6 +13,7 @@ export function useDeleteNote() {
       void navigate({ to: '/notes', search: (previous) => ({ ...previous, path: undefined }) });
       void client.invalidateQueries({ queryKey: QUERY_KEYS.notes });
       void client.invalidateQueries({ queryKey: QUERY_KEYS.overview });
+      void client.invalidateQueries({ queryKey: QUERY_KEYS.graph });
       void client.invalidateQueries({ queryKey: QUERY_KEYS.evidence });
     },
   });

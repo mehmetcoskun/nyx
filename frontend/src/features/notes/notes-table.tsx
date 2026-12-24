@@ -35,7 +35,7 @@ export function NotesTable({ notes, selectedPath, onSelect }: NotesTableProps) {
               <button type="button" onClick={() => onSelect(note.path)} className="cursor-pointer border-0 bg-transparent p-0 text-left font-medium text-ink">
                 {note.title}
               </button>
-              {note.isPrivate ? <span className="ml-1.5 text-[11px] text-muted">🔒</span> : null}
+              {note.isPrivate ? <span className="ml-1.5 text-xs text-muted">🔒</span> : null}
             </td>
             <td className={cn(TABLE_CELL, 'text-ink-soft')}>{t(`noteTypes.${note.type}`, note.type)}</td>
             <td className={cn(TABLE_CELL, 'truncate text-ink-soft')}>{note.project ?? t('notes.general')}</td>

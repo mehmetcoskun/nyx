@@ -58,7 +58,7 @@ export function OverviewPage() {
           title={
             <>
               {t('queue.title')}
-              <span className="rounded-full bg-ink px-[7px] py-px text-[11px] text-white">{queue.length}</span>
+              <span className="rounded-full bg-ink px-[7px] py-px text-xs text-on-ink">{queue.length}</span>
             </>
           }
           aside={

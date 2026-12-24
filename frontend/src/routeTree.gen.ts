@@ -10,9 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApprovalsRouteImport } from './routes/approvals'
 import { Route as BridgeRouteImport } from './routes/bridge'
 import { Route as CaptureRouteImport } from './routes/capture'
+import { Route as MenuRouteImport } from './routes/menu'
 import { Route as NotesRouteImport } from './routes/notes'
+import { Route as OverviewRouteImport } from './routes/overview'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as RecordRouteImport } from './routes/record'
 import { Route as SessionsRouteImport } from './routes/sessions'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as StudioRouteImport } from './routes/studio'
@@ -22,6 +27,11 @@ import { Route as UsageRouteImport } from './routes/usage'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApprovalsRoute = ApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BridgeRoute = BridgeRouteImport.update({
@@ -34,9 +44,29 @@ const CaptureRoute = CaptureRouteImport.update({
   path: '/capture',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MenuRoute = MenuRouteImport.update({
+  id: '/menu',
+  path: '/menu',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NotesRoute = NotesRouteImport.update({
   id: '/notes',
   path: '/notes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OverviewRoute = OverviewRouteImport.update({
+  id: '/overview',
+  path: '/overview',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecordRoute = RecordRouteImport.update({
+  id: '/record',
+  path: '/record',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SessionsRoute = SessionsRouteImport.update({
@@ -67,9 +97,14 @@ const UsageRoute = UsageRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/approvals': typeof ApprovalsRoute
   '/bridge': typeof BridgeRoute
   '/capture': typeof CaptureRoute
+  '/menu': typeof MenuRoute
   '/notes': typeof NotesRoute
+  '/overview': typeof OverviewRoute
+  '/projects': typeof ProjectsRoute
+  '/record': typeof RecordRoute
   '/sessions': typeof SessionsRoute
   '/status': typeof StatusRoute
   '/studio': typeof StudioRoute
@@ -78,9 +113,14 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/approvals': typeof ApprovalsRoute
   '/bridge': typeof BridgeRoute
   '/capture': typeof CaptureRoute
+  '/menu': typeof MenuRoute
   '/notes': typeof NotesRoute
+  '/overview': typeof OverviewRoute
+  '/projects': typeof ProjectsRoute
+  '/record': typeof RecordRoute
   '/sessions': typeof SessionsRoute
   '/status': typeof StatusRoute
   '/studio': typeof StudioRoute
@@ -90,9 +130,14 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/approvals': typeof ApprovalsRoute
   '/bridge': typeof BridgeRoute
   '/capture': typeof CaptureRoute
+  '/menu': typeof MenuRoute
   '/notes': typeof NotesRoute
+  '/overview': typeof OverviewRoute
+  '/projects': typeof ProjectsRoute
+  '/record': typeof RecordRoute
   '/sessions': typeof SessionsRoute
   '/status': typeof StatusRoute
   '/studio': typeof StudioRoute
@@ -103,9 +148,14 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/approvals'
     | '/bridge'
     | '/capture'
+    | '/menu'
     | '/notes'
+    | '/overview'
+    | '/projects'
+    | '/record'
     | '/sessions'
     | '/status'
     | '/studio'
@@ -114,9 +164,14 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/approvals'
     | '/bridge'
     | '/capture'
+    | '/menu'
     | '/notes'
+    | '/overview'
+    | '/projects'
+    | '/record'
     | '/sessions'
     | '/status'
     | '/studio'
@@ -125,9 +180,14 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/approvals'
     | '/bridge'
     | '/capture'
+    | '/menu'
     | '/notes'
+    | '/overview'
+    | '/projects'
+    | '/record'
     | '/sessions'
     | '/status'
     | '/studio'
@@ -137,9 +197,14 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApprovalsRoute: typeof ApprovalsRoute
   BridgeRoute: typeof BridgeRoute
   CaptureRoute: typeof CaptureRoute
+  MenuRoute: typeof MenuRoute
   NotesRoute: typeof NotesRoute
+  OverviewRoute: typeof OverviewRoute
+  ProjectsRoute: typeof ProjectsRoute
+  RecordRoute: typeof RecordRoute
   SessionsRoute: typeof SessionsRoute
   StatusRoute: typeof StatusRoute
   StudioRoute: typeof StudioRoute
@@ -156,6 +221,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/approvals': {
+      id: '/approvals'
+      path: '/approvals'
+      fullPath: '/approvals'
+      preLoaderRoute: typeof ApprovalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/bridge': {
       id: '/bridge'
       path: '/bridge'
@@ -170,11 +242,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CaptureRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/menu': {
+      id: '/menu'
+      path: '/menu'
+      fullPath: '/menu'
+      preLoaderRoute: typeof MenuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/notes': {
       id: '/notes'
       path: '/notes'
       fullPath: '/notes'
       preLoaderRoute: typeof NotesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/overview': {
+      id: '/overview'
+      path: '/overview'
+      fullPath: '/overview'
+      preLoaderRoute: typeof OverviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/record': {
+      id: '/record'
+      path: '/record'
+      fullPath: '/record'
+      preLoaderRoute: typeof RecordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sessions': {
@@ -217,9 +317,14 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApprovalsRoute: ApprovalsRoute,
   BridgeRoute: BridgeRoute,
   CaptureRoute: CaptureRoute,
+  MenuRoute: MenuRoute,
   NotesRoute: NotesRoute,
+  OverviewRoute: OverviewRoute,
+  ProjectsRoute: ProjectsRoute,
+  RecordRoute: RecordRoute,
   SessionsRoute: SessionsRoute,
   StatusRoute: StatusRoute,
   StudioRoute: StudioRoute,

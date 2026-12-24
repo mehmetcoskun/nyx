@@ -1,6 +1,7 @@
 export const QUERY_KEYS = {
   meta: ['meta'],
   overview: ['overview'],
+  graph: ['graph'],
   notes: ['notes'],
   note: ['note'],
   tasks: ['tasks'],

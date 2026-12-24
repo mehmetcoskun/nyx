@@ -9,13 +9,16 @@
     "usage": "Usage",
     "capture": "Capture",
     "bridge": "Bridge",
-    "studio": "Studio"
+    "studio": "Studio",
+    "home": "Back to the project",
+    "menu": "Menu",
+    "close": "Close",
+    "back": "Back",
+    "approvals": "Approvals"
   },
   "clients": {
     "claude": "Claude",
-    "codex": "Codex",
-    "connected": "{{client}} connected",
-    "notConnected": "{{client}} not connected"
+    "codex": "Codex"
   },
   "stats": {
     "queue": "Waiting for you",
@@ -345,5 +348,31 @@
     "question": "Sure?",
     "yes": "Yes, delete",
     "no": "Cancel"
+  },
+  "project": {
+    "resume": "Continue",
+    "openInCodex": "Open in Codex",
+    "copied": "Copied, paste it in your terminal:",
+    "runThis": "Run this in your terminal:",
+    "noFolder": "The folder of this project is not known yet. Start a session in it once and you can continue from here.",
+    "lastSeen": "Last worked on: {{when}}",
+    "tasks_one": "{{count}} task",
+    "tasks_other": "{{count}} tasks",
+    "addTask": "Add a task",
+    "waiting_one": "{{count}} suggestion",
+    "waiting_other": "{{count}} suggestions",
+    "all": "All projects",
+    "tasksTitle": "What is next?",
+    "notesTitle": "What do I remember?",
+    "noNotes": "No notes in this project yet."
+  },
+  "record": {
+    "edit": "Edit"
+  },
+  "approvals": {
+    "done": "All done.",
+    "toProjects": "Back to projects",
+    "undo": "Undo",
+    "left": "{{number}} suggestions waiting"
   }
 }

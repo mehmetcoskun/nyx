@@ -28,7 +28,7 @@ export function ModelsTable({ models }: { models: UsageReport['models'] }) {
       <tbody>
         {models.map((model) => (
           <tr key={model.model}>
-            <td className={cn(TABLE_CELL, 'truncate font-mono text-xs')}>{model.model}</td>
+            <td className={cn(TABLE_CELL, 'truncate font-mono text-[13px]')}>{model.model}</td>
             <td className={TABLE_CELL}>{t(`clients.${model.client}`, model.client)}</td>
             <td className={cn(TABLE_CELL, 'text-right tabular-nums')}>{formatCompact(model.tokens, i18n.language)}</td>
             <td className={TABLE_CELL}>

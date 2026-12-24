@@ -16,11 +16,11 @@ export function BrandForm({ brand, isBusy, onSave }: BrandFormProps) {
   const change = (key: keyof Brand, value: string) => setDraft({ ...draft, [key]: value });
   return (
     <div className="flex flex-col gap-2 border-t border-line-soft px-3.5 py-3">
-      <div className="text-xs font-semibold">{t('studio.brand')}</div>
+      <div className="text-[13px] font-semibold">{t('studio.brand')}</div>
       <div className="grid grid-cols-3 gap-2">
         {COLORS.map((key) => (
           <label key={key} className="flex flex-col gap-1">
-            <span className="text-[11px] text-muted">{t(`studio.brandFields.${key}`)}</span>
+            <span className="text-xs text-muted">{t(`studio.brandFields.${key}`)}</span>
             <span className="flex items-center gap-1.5">
               <input
                 type="color"
@@ -28,7 +28,7 @@ export function BrandForm({ brand, isBusy, onSave }: BrandFormProps) {
                 onChange={(event) => change(key, event.target.value)}
                 className="size-7 shrink-0 cursor-pointer rounded border border-line bg-panel p-0.5"
               />
-              <input value={draft[key]} onChange={(event) => change(key, event.target.value)} className={cn(FIELD, 'w-full min-w-0 font-mono text-xs')} />
+              <input value={draft[key]} onChange={(event) => change(key, event.target.value)} className={cn(FIELD, 'w-full min-w-0 font-mono text-[13px]')} />
             </span>
           </label>
         ))}
@@ -36,7 +36,7 @@ export function BrandForm({ brand, isBusy, onSave }: BrandFormProps) {
       <div className="grid grid-cols-2 gap-2">
         {TEXTS.map((key) => (
           <label key={key} className="flex flex-col gap-1">
-            <span className="text-[11px] text-muted">{t(`studio.brandFields.${key}`)}</span>
+            <span className="text-xs text-muted">{t(`studio.brandFields.${key}`)}</span>
             <input value={draft[key]} onChange={(event) => change(key, event.target.value)} placeholder={t(`studio.brandHints.${key}`)} className={FIELD} />
           </label>
         ))}

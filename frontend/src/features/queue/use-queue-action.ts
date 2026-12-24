@@ -11,6 +11,7 @@ export function useQueueAction() {
     mutationFn: ({ action, ...body }: QueueAction) => apiSend<unknown>('POST', `/api/queue/${action}`, body),
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: QUERY_KEYS.overview });
+      void client.invalidateQueries({ queryKey: QUERY_KEYS.graph });
       void client.invalidateQueries({ queryKey: QUERY_KEYS.notes });
     },
   });

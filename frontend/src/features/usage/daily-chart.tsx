@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { UsageReport } from '@/lib/api-types';
+import { HALF } from '@/lib/constants';
 import { formatCompact, PERCENT } from '@/lib/format-number';
 import { formatDay } from '@/lib/time';
 
@@ -9,7 +10,6 @@ type DailyChartProps = { daily: UsageReport['daily']; client: string };
 const NO_HOVER = -1;
 // Keeps the tooltip inside the panel when the last bars are hovered.
 const MAX_TIP_LEFT = 78;
-const HALF = 0.5;
 
 export function DailyChart({ daily, client }: DailyChartProps) {
   const { t, i18n } = useTranslation();
@@ -24,7 +24,7 @@ export function DailyChart({ daily, client }: DailyChartProps) {
     <div className="relative flex h-full flex-col px-3.5 pt-3 pb-2.5">
       <div className="relative flex min-h-0 flex-1 items-end gap-1.5 border-b border-line" onMouseLeave={() => setHovered(NO_HOVER)}>
         <div className="absolute inset-x-0 top-0 border-t border-dashed border-line-soft" />
-        <span className="absolute top-[-2px] left-0 bg-panel pr-1 text-[10px] text-muted">{formatCompact(max, i18n.language)}</span>
+        <span className="absolute top-[-2px] left-0 bg-panel pr-1 text-[11px] text-muted">{formatCompact(max, i18n.language)}</span>
         {daily.map((day, index) => {
           const isDimmed = hovered !== NO_HOVER && hovered !== index;
           const hasCodexOnTop = isCodexShown && day.codex > 0;
@@ -42,14 +42,14 @@ export function DailyChart({ daily, client }: DailyChartProps) {
       </div>
       <div className="flex gap-1.5 pt-1.5">
         {daily.map((day) => (
-          <span key={day.day} className="flex-1 truncate text-center text-[10px] text-muted">
+          <span key={day.day} className="flex-1 truncate text-center text-[11px] text-muted">
             {formatDay(day.day, i18n.language)}
           </span>
         ))}
       </div>
       {tip ? (
         <div
-          className="pointer-events-none absolute top-3.5 min-w-[150px] rounded-lg bg-ink px-2.5 py-2 text-xs text-white"
+          className="pointer-events-none absolute top-3.5 min-w-[150px] rounded-lg bg-ink px-2.5 py-2 text-[13px] text-on-ink"
           style={{ left: `${Math.min(MAX_TIP_LEFT, ((hovered + HALF) / daily.length) * PERCENT)}%` }}
         >
           <div className="mb-1 font-semibold">{formatDay(tip.day, i18n.language)}</div>

@@ -71,7 +71,7 @@ export function UsagePage({ days, client }: UsagePageProps) {
           options={USAGE_CLIENTS.map((value) => ({ value, label: t(CLIENT_LABELS[value]) }))}
           onChange={(value) => change({ client: value })}
         />
-        <span className="ml-auto text-xs text-muted">{report ? t('usage.source') : t('usage.firstRead')}</span>
+        <span className="ml-auto text-[13px] text-muted">{report ? t('usage.source') : t('usage.firstRead')}</span>
       </div>
       {usage.error ? <ErrorMessage error={usage.error} /> : null}
       <div className="grid shrink-0 grid-cols-6 gap-2.5">

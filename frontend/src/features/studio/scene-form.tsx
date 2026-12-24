@@ -21,7 +21,7 @@ export function SceneForm({ scenes, canGenerate, isBusy, onMake }: SceneFormProp
   return (
     <form onSubmit={submit} className="flex flex-col gap-2.5 px-3.5 py-3">
       <label className="flex flex-col gap-1">
-        <span className="text-[11px] text-muted">{t('studio.changeScene')}</span>
+        <span className="text-xs text-muted">{t('studio.changeScene')}</span>
         <select value={from} onChange={(event) => setFrom(event.target.value)} className={FIELD}>
           <option value="">{t('studio.newScene')}</option>
           {scenes.flatMap((scene) =>
@@ -34,7 +34,7 @@ export function SceneForm({ scenes, canGenerate, isBusy, onMake }: SceneFormProp
         </select>
       </label>
       <label className="flex flex-col gap-1">
-        <span className="text-[11px] text-muted">{from ? t('studio.whatToChange') : t('studio.describeScene')}</span>
+        <span className="text-xs text-muted">{from ? t('studio.whatToChange') : t('studio.describeScene')}</span>
         <textarea
           value={description}
           onChange={(event) => setDescription(event.target.value)}
@@ -43,10 +43,10 @@ export function SceneForm({ scenes, canGenerate, isBusy, onMake }: SceneFormProp
           className={cn(FIELD, 'resize-y leading-normal')}
         />
       </label>
-      <Button type="submit" disabled={!canGenerate || isBusy || description.trim().length === 0} className="self-start px-4 py-2 text-[13px]">
+      <Button type="submit" disabled={!canGenerate || isBusy || description.trim().length === 0} className="self-start px-4 py-2 text-sm">
         {isBusy ? t('studio.making') : t('studio.make')}
       </Button>
-      {canGenerate ? null : <p className="m-0 text-xs text-ink-soft">{t('studio.needsKey')}</p>}
+      {canGenerate ? null : <p className="m-0 text-[13px] text-ink-soft">{t('studio.needsKey')}</p>}
     </form>
   );
 }

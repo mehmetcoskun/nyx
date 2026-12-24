@@ -33,7 +33,7 @@ export function CaptureForm({ projects, isBusy, onCapture, onUpload }: CaptureFo
     <div className="mx-3.5 mt-3 flex flex-col gap-1.5">
       <form onSubmit={submit} className="flex items-stretch gap-2.5 rounded-[10px] border border-line bg-panel p-3">
         <label className="flex flex-1 flex-col gap-1.5">
-          <span className="text-[11px] text-muted">{t('capture.inputLabel')}</span>
+          <span className="text-xs text-muted">{t('capture.inputLabel')}</span>
           <input
             value={input}
             onChange={(event) => setInput(event.target.value)}
@@ -42,7 +42,7 @@ export function CaptureForm({ projects, isBusy, onCapture, onUpload }: CaptureFo
           />
         </label>
         <label className="flex w-52 flex-col gap-1.5">
-          <span className="text-[11px] text-muted">{t('capture.project')}</span>
+          <span className="text-xs text-muted">{t('capture.project')}</span>
           <select value={project} onChange={(event) => setProject(event.target.value)} className={cn(FIELD, 'py-2.5')}>
             <option value="">{t('capture.projectAuto')}</option>
             {projects.map((title) => (
@@ -52,7 +52,7 @@ export function CaptureForm({ projects, isBusy, onCapture, onUpload }: CaptureFo
             ))}
           </select>
         </label>
-        <Button type="submit" disabled={isBusy} className="self-end px-5 py-2.5 text-[13px] font-semibold">
+        <Button type="submit" disabled={isBusy} className="self-end px-5 py-2.5 text-sm font-semibold">
           {t('capture.submit')}
         </Button>
         <label
@@ -63,7 +63,7 @@ export function CaptureForm({ projects, isBusy, onCapture, onUpload }: CaptureFo
           onDragLeave={() => setIsOver(false)}
           onDrop={drop}
           className={cn(
-            'flex w-44 cursor-pointer items-center justify-center self-end rounded-md border border-dashed px-2 py-2.5 text-center text-xs text-muted',
+            'flex w-44 cursor-pointer items-center justify-center self-end rounded-md border border-dashed px-2 py-2.5 text-center text-[13px] text-muted',
             isOver ? 'border-ink bg-subtle' : 'border-control',
           )}
         >
@@ -71,7 +71,7 @@ export function CaptureForm({ projects, isBusy, onCapture, onUpload }: CaptureFo
           <input type="file" multiple className="sr-only" onChange={(event) => [...(event.target.files ?? [])].forEach((file) => onUpload(file, project))} />
         </label>
       </form>
-      <div className="px-0.5 text-[11px] text-muted">
+      <div className="px-0.5 text-xs text-muted">
         {t('capture.terminal')} <span className="font-mono">nyx capture &lt;{t('capture.terminalArgs')}&gt;</span>
       </div>
     </div>

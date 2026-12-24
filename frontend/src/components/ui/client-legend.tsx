@@ -8,7 +8,7 @@ const CLIENTS = [
 export function ClientLegend() {
   const { t } = useTranslation();
   return (
-    <span className="flex gap-3.5 text-[11px] font-normal text-ink-soft">
+    <span className="flex gap-3.5 text-xs font-normal text-ink-soft">
       {CLIENTS.map((client) => (
         <span key={client.name} className="flex items-center gap-1.5">
           <span className={`size-2.5 rounded-[3px] ${client.swatch}`} />

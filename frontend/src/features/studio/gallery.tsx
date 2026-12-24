@@ -27,17 +27,17 @@ export function Gallery({ creations }: { creations: Creation[] }) {
   if (creations.length === 0) return <Message>{t('studio.empty')}</Message>;
   return (
     <div className="flex flex-col">
-      {remove.error ? <p className="px-3.5 pt-2 text-xs text-fail">{remove.error.message}</p> : null}
+      {remove.error ? <p className="px-3.5 pt-2 text-[13px] text-fail">{remove.error.message}</p> : null}
       {creations.map((creation) => (
         <section key={creation.id} className="border-b border-line-soft px-3.5 py-3">
           <div className="mb-2 flex items-baseline gap-2">
             <span className="truncate font-medium">{creation.title}</span>
             {creation.kind === 'video' && creation.prompt ? (
-              <Link to="/studio" search={{ kind: 'video', plan: creation.prompt }} className="shrink-0 text-[11px] text-accent-ink hover:underline">
+              <Link to="/studio" search={{ kind: 'video', plan: creation.prompt }} className="shrink-0 text-xs text-accent-ink hover:underline">
                 {t('studio.openPlan')}
               </Link>
             ) : null}
-            <span className="ml-auto shrink-0 text-[11px] text-muted">{formatMoment(creation.at, i18n.language)}</span>
+            <span className="ml-auto shrink-0 text-xs text-muted">{formatMoment(creation.at, i18n.language)}</span>
             <ConfirmButton label={t('studio.delete')} isBusy={remove.isPending} onConfirm={() => remove.mutate(creation.id)} />
           </div>
           <div className="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-2">

@@ -7,6 +7,9 @@ export function useDream() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: () => apiSend<DreamResult>('POST', '/api/dream', {}),
-    onSuccess: () => void client.invalidateQueries({ queryKey: QUERY_KEYS.overview }),
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: QUERY_KEYS.overview });
+      void client.invalidateQueries({ queryKey: QUERY_KEYS.graph });
+    },
   });
 }

@@ -39,10 +39,10 @@ export function CapturesTable({ captures, selectedId, onSelect }: CapturesTableP
             onClick={() => onSelect(capture.id)}
             className={cn('cursor-pointer hover:bg-subtle', capture.id === selectedId && 'bg-selected')}
           >
-            <td className={cn(TABLE_CELL, 'text-[11px] font-semibold text-ink-soft')}>{t(`capture.types.${capture.type}`)}</td>
+            <td className={cn(TABLE_CELL, 'text-xs font-semibold text-ink-soft')}>{t(`capture.types.${capture.type}`)}</td>
             <td className={cn(TABLE_CELL, 'truncate')}>
               <div className="truncate font-medium">{capture.title}</div>
-              <div className="truncate text-[11px] text-muted">{capture.url ?? capture.file ?? t('capture.typed')}</div>
+              <div className="truncate text-xs text-muted">{capture.url ?? capture.file ?? t('capture.typed')}</div>
             </td>
             <td className={cn(TABLE_CELL, 'truncate text-ink-soft')}>{capture.project ?? '—'}</td>
             <td className={TABLE_CELL}>

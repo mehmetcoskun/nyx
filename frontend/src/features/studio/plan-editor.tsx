@@ -19,7 +19,7 @@ export function PlanEditor({ plan, isBusy, canGenerate, onSave, onRender }: Plan
 
   return (
     <div className="flex flex-col gap-2 border-t border-line-soft px-3.5 py-3">
-      <div className="text-xs font-semibold">{draft.title}</div>
+      <div className="text-[13px] font-semibold">{draft.title}</div>
       <div className="overflow-auto rounded-lg border border-line-soft">
         <table className="w-full table-fixed border-separate border-spacing-0">
           <thead>
@@ -47,7 +47,7 @@ export function PlanEditor({ plan, isBusy, canGenerate, onSave, onRender }: Plan
                     value={scene.caption}
                     onChange={(event) => setScene(index, 'caption', event.target.value)}
                     aria-label={t('studio.caption')}
-                    className={cn(FIELD, 'w-full text-xs')}
+                    className={cn(FIELD, 'w-full text-[13px]')}
                   />
                 </td>
                 <td className={TABLE_CELL}>
@@ -56,7 +56,7 @@ export function PlanEditor({ plan, isBusy, canGenerate, onSave, onRender }: Plan
                     onChange={(event) => setScene(index, 'picture', event.target.value)}
                     aria-label={t('studio.picture')}
                     disabled={Boolean(scene.image)}
-                    className={cn(FIELD, 'w-full text-xs disabled:text-muted')}
+                    className={cn(FIELD, 'w-full text-[13px] disabled:text-muted')}
                   />
                 </td>
                 <td className={TABLE_CELL}>
@@ -67,7 +67,7 @@ export function PlanEditor({ plan, isBusy, canGenerate, onSave, onRender }: Plan
                     value={scene.seconds}
                     onChange={(event) => setScene(index, 'seconds', event.target.value)}
                     aria-label={t('studio.seconds')}
-                    className={cn(FIELD, 'w-full text-xs')}
+                    className={cn(FIELD, 'w-full text-[13px]')}
                   />
                 </td>
               </tr>
@@ -76,7 +76,7 @@ export function PlanEditor({ plan, isBusy, canGenerate, onSave, onRender }: Plan
         </table>
       </div>
       <label className="flex flex-col gap-1">
-        <span className="text-[11px] text-muted">{t('studio.music')}</span>
+        <span className="text-xs text-muted">{t('studio.music')}</span>
         <input value={draft.music} onChange={(event) => setDraft({ ...draft, music: event.target.value })} placeholder="media/music.mp3" className={FIELD} />
       </label>
       <div className="flex items-center gap-2">
@@ -86,7 +86,7 @@ export function PlanEditor({ plan, isBusy, canGenerate, onSave, onRender }: Plan
         <Button variant="secondary" disabled={isBusy} onClick={() => onSave(draft)}>
           {t('studio.savePlan')}
         </Button>
-        <span className="ml-auto truncate font-mono text-[11px] text-muted">{plan.path}/plan.json</span>
+        <span className="ml-auto truncate font-mono text-xs text-muted">{plan.path}/plan.json</span>
       </div>
     </div>
   );

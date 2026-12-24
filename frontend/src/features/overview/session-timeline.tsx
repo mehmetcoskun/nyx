@@ -41,7 +41,7 @@ export function SessionTimeline({ sessions, now }: { sessions: SessionRecord[]; 
   const ticks = Array.from({ length: Math.floor(range.span / TICK_HOURS) + 1 }, (_, index) => range.start + index * TICK_HOURS);
   return (
     <div className="flex h-full flex-col gap-2.5 px-3.5 py-2.5">
-      <div className="relative ml-[106px] h-3 font-mono text-[10px] text-muted">
+      <div className="relative ml-[106px] h-3 font-mono text-[11px] text-muted">
         {ticks.map((hour) => (
           <span key={hour} className="absolute -translate-x-1/2" style={{ left: `${position(hour)}%` }}>
             {String(hour % HOURS_PER_DAY).padStart(2, '0')}
@@ -50,7 +50,7 @@ export function SessionTimeline({ sessions, now }: { sessions: SessionRecord[]; 
       </div>
       {groupByProject(sessions, t('timeline.noProject')).map(([project, items]) => (
         <div key={project} className="grid grid-cols-[96px_1fr] items-center gap-2.5">
-          <span className="truncate text-xs font-medium">{project}</span>
+          <span className="truncate text-[13px] font-medium">{project}</span>
           <div className="relative h-[22px] overflow-hidden rounded bg-canvas">
             {items.map((session) => {
               const left = position(hourOf(session.started));
@@ -60,7 +60,7 @@ export function SessionTimeline({ sessions, now }: { sessions: SessionRecord[]; 
                 <div
                   key={session.id}
                   title={label}
-                  className={`absolute inset-y-0 flex items-center overflow-hidden rounded px-1.5 text-[11px] whitespace-nowrap text-white ${session.client === CODEX ? 'bg-codex' : 'bg-claude'}`}
+                  className={`absolute inset-y-0 flex items-center overflow-hidden rounded px-1.5 text-xs whitespace-nowrap text-on-ink ${session.client === CODEX ? 'bg-codex' : 'bg-claude'}`}
                   style={{ left: `${left}%`, width: `${width}%` }}
                 >
                   {label}

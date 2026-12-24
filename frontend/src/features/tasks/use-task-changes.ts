@@ -12,6 +12,7 @@ export function useTaskChanges() {
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: QUERY_KEYS.tasks });
       void client.invalidateQueries({ queryKey: QUERY_KEYS.overview });
+      void client.invalidateQueries({ queryKey: QUERY_KEYS.graph });
     },
   });
 }

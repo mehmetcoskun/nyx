@@ -29,7 +29,7 @@ export function AnswerPanel() {
           onChange={(event) => change(event.target.value)}
           rows={ANSWER_ROWS}
           placeholder={t('bridge.answerPlaceholder')}
-          className={cn(FIELD, 'resize-y font-mono text-xs leading-normal')}
+          className={cn(FIELD, 'resize-y font-mono text-[13px] leading-normal')}
         />
         <div className="flex items-center gap-2">
           <Button variant="secondary" disabled={text.trim().length === 0 || bridge.isPending} onClick={() => bridge.mutate({ step: 'preview', text })}>
@@ -38,9 +38,9 @@ export function AnswerPanel() {
           <Button disabled={blocks.length === 0 || bridge.isPending} onClick={() => bridge.mutate({ step: 'import', text })}>
             {t('bridge.send', { number: blocks.length })}
           </Button>
-          {bridge.error ? <span className="text-xs text-fail">{bridge.error.message}</span> : null}
+          {bridge.error ? <span className="text-[13px] text-fail">{bridge.error.message}</span> : null}
           {saved === undefined ? null : (
-            <span className="text-xs text-ok">
+            <span className="text-[13px] text-ok">
               {t('bridge.sent', { number: saved })}{' '}
               <Link to="/" className="text-accent">
                 {t('bridge.toQueue')}
@@ -48,7 +48,7 @@ export function AnswerPanel() {
             </span>
           )}
         </div>
-        {bridge.data?.blocks && blocks.length === 0 ? <p className="m-0 text-xs text-muted">{t('bridge.noBlocks')}</p> : null}
+        {bridge.data?.blocks && blocks.length === 0 ? <p className="m-0 text-[13px] text-muted">{t('bridge.noBlocks')}</p> : null}
         {blocks.length > 0 ? (
           <div className="min-h-0 flex-1 overflow-auto rounded-lg border border-line-soft">
             <table className="w-full table-fixed border-separate border-spacing-0">

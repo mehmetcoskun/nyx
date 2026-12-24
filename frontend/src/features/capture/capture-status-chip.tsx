@@ -12,8 +12,6 @@ const STYLES: Record<CaptureStatus, string> = {
 export function CaptureStatusChip({ status }: { status: CaptureStatus }) {
   const { t } = useTranslation();
   return (
-    <span className={cn('inline-block max-w-full truncate rounded px-1.5 py-0.5 text-[11px] font-semibold', STYLES[status])}>
-      {t(`capture.status.${status}`)}
-    </span>
+    <span className={cn('inline-block max-w-full truncate rounded px-1.5 py-0.5 text-xs font-semibold', STYLES[status])}>{t(`capture.status.${status}`)}</span>
   );
 }

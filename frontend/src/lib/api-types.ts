@@ -32,6 +32,8 @@ export type ProjectSummary = {
   dir: string | null;
   lastSeen: string | null;
   resume: string | null;
+  about: string | null;
+  notePath: string;
   openTasks: number;
   notes: number;
 };
@@ -110,3 +112,7 @@ export type Capture = {
 };
 
 export type CaptureList = { captures: Capture[]; projects: string[] };
+
+export type GraphNode = { id: string; kind: string; title: string; project: string | null; updated: string; isPending: boolean; isDone: boolean };
+
+export type MemoryGraph = { nodes: GraphNode[]; links: [string, string][] };

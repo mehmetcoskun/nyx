@@ -16,8 +16,8 @@ export function TaskList({ tasks, isBusy, onToggle }: TaskListProps) {
           <label className="flex cursor-pointer items-center gap-2.5 border-b border-line-soft px-3.5 py-2.5">
             <input type="checkbox" checked={!task.isOpen} disabled={isBusy} onChange={() => onToggle(task.id, !task.isOpen)} className="size-4 accent-ink" />
             <span className={cn('flex-1', !task.isOpen && 'text-muted line-through')}>{task.title}</span>
-            <span className="text-xs text-muted">{task.project ?? t('notes.general')}</span>
-            <span className="w-14 text-right text-xs text-muted">{formatDay(task.created, i18n.language)}</span>
+            <span className="text-[13px] text-muted">{task.project ?? t('notes.general')}</span>
+            <span className="w-14 text-right text-[13px] text-muted">{formatDay(task.created, i18n.language)}</span>
           </label>
         </li>
       ))}

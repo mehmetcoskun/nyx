@@ -9,13 +9,16 @@
     "usage": "Kullanım",
     "capture": "Yakala",
     "bridge": "Köprü",
-    "studio": "Stüdyo"
+    "studio": "Stüdyo",
+    "home": "Projeye dön",
+    "menu": "Menü",
+    "close": "Kapat",
+    "back": "Geri",
+    "approvals": "Onaylar"
   },
   "clients": {
     "claude": "Claude",
-    "codex": "Codex",
-    "connected": "{{client}} bağlı",
-    "notConnected": "{{client}} bağlı değil"
+    "codex": "Codex"
   },
   "stats": {
     "queue": "Onay bekleyen",
@@ -345,5 +348,31 @@
     "question": "Emin misin?",
     "yes": "Evet, sil",
     "no": "Vazgeç"
+  },
+  "project": {
+    "resume": "Devam et",
+    "openInCodex": "Codex’te aç",
+    "copied": "Kopyalandı, terminale yapıştır:",
+    "runThis": "Terminalde çalıştır:",
+    "noFolder": "Bu projenin klasörü belli değil. Klasöründe bir oturum açtığında buradan devam edebilirsin.",
+    "lastSeen": "Son çalışma: {{when}}",
+    "tasks_one": "{{count}} görev",
+    "tasks_other": "{{count}} görev",
+    "addTask": "Görev ekle",
+    "waiting_one": "{{count}} öneri",
+    "waiting_other": "{{count}} öneri",
+    "all": "Bütün projeler",
+    "tasksTitle": "Sırada ne var?",
+    "notesTitle": "Neyi hatırlıyorum?",
+    "noNotes": "Bu projede henüz not yok."
+  },
+  "record": {
+    "edit": "Düzenle"
+  },
+  "approvals": {
+    "done": "Hepsi bitti.",
+    "toProjects": "Projelere dön",
+    "undo": "Geri al",
+    "left": "{{number}} öneri bekliyor"
   }
 }

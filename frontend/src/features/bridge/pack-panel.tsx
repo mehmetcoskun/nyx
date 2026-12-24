@@ -31,7 +31,7 @@ export function PackPanel({ projects }: { projects: string[] }) {
       <div className="flex h-full flex-col">
         <div className="flex items-end gap-2 border-b border-line-soft px-3.5 py-2.5">
           <label className="flex w-56 flex-col gap-1">
-            <span className="text-[11px] text-muted">{t('capture.project')}</span>
+            <span className="text-xs text-muted">{t('capture.project')}</span>
             <select value={project} onChange={(event) => setProject(event.target.value)} className={FIELD}>
               <option value="">{t('bridge.allProjects')}</option>
               {projects.map((title) => (
@@ -47,10 +47,10 @@ export function PackPanel({ projects }: { projects: string[] }) {
           <Button variant="secondary" disabled={!pack.data} onClick={() => pack.data && copy(pack.data.text)}>
             {isCopied ? t('bridge.copied') : t('bridge.copy')}
           </Button>
-          <span className="ml-auto max-w-[45%] text-right text-[11px] leading-snug text-muted">{t('bridge.packHint')}</span>
+          <span className="ml-auto max-w-[45%] text-right text-xs leading-snug text-muted">{t('bridge.packHint')}</span>
         </div>
         {pack.error ? <ErrorMessage error={pack.error} /> : null}
-        {pack.data && pack.data.left > 0 ? <p className="m-0 px-3.5 pt-2 text-xs text-ink-soft">{t('bridge.left', { number: pack.data.left })}</p> : null}
+        {pack.data && pack.data.left > 0 ? <p className="m-0 px-3.5 pt-2 text-[13px] text-ink-soft">{t('bridge.left', { number: pack.data.left })}</p> : null}
         {pack.data ? (
           <pre className="m-0 min-h-0 flex-1 overflow-auto px-3.5 py-3 font-mono text-[11.5px] leading-relaxed whitespace-pre-wrap text-ink-soft">
             {pack.data.text}

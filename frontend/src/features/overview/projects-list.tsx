@@ -11,11 +11,11 @@ export function ProjectsList({ projects }: { projects: ProjectSummary[] }) {
       {projects.map((project) => (
         <li key={project.path} className="flex flex-col gap-1 border-b border-line-soft px-3.5 py-2.5">
           <div className="flex items-baseline gap-2">
-            <span className="text-sm font-semibold">{project.title}</span>
-            {project.lastSeen ? <span className="ml-auto text-[11px] text-muted">{formatMoment(project.lastSeen, i18n.language)}</span> : null}
+            <span className="text-[15px] font-semibold">{project.title}</span>
+            {project.lastSeen ? <span className="ml-auto text-xs text-muted">{formatMoment(project.lastSeen, i18n.language)}</span> : null}
           </div>
-          <p className="m-0 line-clamp-3 text-xs leading-snug text-ink-soft">{project.resume ?? t('projects.noResume')}</p>
-          <div className="flex gap-2.5 text-[11px] text-muted">
+          <p className="m-0 line-clamp-3 text-[13px] leading-snug text-ink-soft">{project.resume ?? t('projects.noResume')}</p>
+          <div className="flex gap-2.5 text-xs text-muted">
             <span>{project.openTasks > 0 ? t('projects.openTasks', { number: project.openTasks }) : t('projects.noTasks')}</span>
             <span>{t('projects.notes', { number: project.notes })}</span>
           </div>

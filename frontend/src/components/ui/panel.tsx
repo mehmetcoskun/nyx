@@ -7,7 +7,7 @@ type PanelProps = { title: ReactNode; aside?: ReactNode; className?: string; chi
 export function Panel({ title, aside, className, children }: PanelProps) {
   return (
     <section className={cn('flex min-h-0 min-w-0 flex-col overflow-hidden rounded-[10px] border border-line bg-panel', className)}>
-      <header className="flex items-center gap-2 border-b border-line-soft px-3.5 py-2.5 text-xs font-semibold">
+      <header className="flex items-center gap-2 border-b border-line-soft px-3.5 py-2.5 text-[13px] font-semibold">
         {title}
         {aside ? <span className="ml-auto truncate font-normal text-muted">{aside}</span> : null}
       </header>

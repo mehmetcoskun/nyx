@@ -4,6 +4,7 @@ import { Message } from '@/components/ui/message';
 import { TABLE_CELL, TABLE_HEAD } from '@/components/ui/styles';
 import type { QueueItem } from '@/lib/api-types';
 import { cn } from '@/lib/class-names';
+import { KEPT_NOTE_KINDS } from './kept-note-kinds';
 import { KindChip } from './kind-chip';
 
 type QueueTableProps = {
@@ -14,8 +15,6 @@ type QueueTableProps = {
   onApprove: (item: QueueItem) => void;
   onDismiss: (item: QueueItem) => void;
 };
-
-const KEPT_NOTE_KINDS = new Set(['import', 'stale']);
 
 export function QueueTable({ items, selectedId, isBusy, onSelect, onApprove, onDismiss }: QueueTableProps) {
   const { t } = useTranslation();
@@ -33,7 +32,7 @@ export function QueueTable({ items, selectedId, isBusy, onSelect, onApprove, onD
           <th scope="col" className={cn(TABLE_HEAD, 'w-[22%]')}>
             {t('queue.source')}
           </th>
-          <th scope="col" className={cn(TABLE_HEAD, 'w-[168px]')}>
+          <th scope="col" className={cn(TABLE_HEAD, 'w-[218px]')}>
             {t('queue.action')}
           </th>
         </tr>
@@ -56,7 +55,7 @@ export function QueueTable({ items, selectedId, isBusy, onSelect, onApprove, onD
                   {item.title}
                 </button>
               </td>
-              <td className={cn(TABLE_CELL, 'truncate text-xs text-muted')}>{[item.source, item.project].filter(Boolean).join(' · ')}</td>
+              <td className={cn(TABLE_CELL, 'truncate text-[13px] text-muted')}>{[item.source, item.project].filter(Boolean).join(' · ')}</td>
               <td className={TABLE_CELL}>
                 <span className="flex gap-1.5 whitespace-nowrap">
                   <Button disabled={isBusy} onClick={() => onApprove(item)}>

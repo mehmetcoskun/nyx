@@ -14,7 +14,7 @@ const PROMPT_ROWS = 4;
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="flex flex-1 flex-col gap-1">
-      <span className="text-[11px] text-muted">{label}</span>
+      <span className="text-xs text-muted">{label}</span>
       {children}
     </label>
   );
@@ -77,11 +77,11 @@ export function MakeForm({ kind, formats, canGenerate, isBusy, onMake }: MakeFor
             ))}
           </select>
         </Field>
-        <Button type="submit" disabled={!canGenerate || isBusy || main.trim().length === 0} className="px-4 py-2 text-[13px]">
+        <Button type="submit" disabled={!canGenerate || isBusy || main.trim().length === 0} className="px-4 py-2 text-sm">
           {isBusy ? t('studio.making') : t('studio.make')}
         </Button>
       </div>
-      {canGenerate ? null : <p className="m-0 text-xs text-ink-soft">{t('studio.needsKey')}</p>}
+      {canGenerate ? null : <p className="m-0 text-[13px] text-ink-soft">{t('studio.needsKey')}</p>}
     </form>
   );
 }

@@ -14,6 +14,7 @@ export function useSaveNote() {
       client.setQueryData([...QUERY_KEYS.note, note.path], note);
       void client.invalidateQueries({ queryKey: QUERY_KEYS.notes });
       void client.invalidateQueries({ queryKey: QUERY_KEYS.overview });
+      void client.invalidateQueries({ queryKey: QUERY_KEYS.graph });
       void client.invalidateQueries({ queryKey: QUERY_KEYS.evidence });
     },
   });

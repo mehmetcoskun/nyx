@@ -15,7 +15,7 @@ export function ConfirmButton({ label, isBusy, onConfirm }: ConfirmButtonProps) 
       </Button>
     );
   return (
-    <span className="flex items-center gap-1.5 text-xs">
+    <span className="flex items-center gap-1.5 text-[13px]">
       <span className="text-muted">{t('confirm.question')}</span>
       <Button
         disabled={isBusy}

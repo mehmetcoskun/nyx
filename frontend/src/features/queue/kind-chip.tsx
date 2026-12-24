@@ -3,7 +3,7 @@ import type { QueueKind } from '@/lib/api-types';
 import { cn } from '@/lib/class-names';
 
 const KIND_STYLES: Record<QueueKind, string> = {
-  rule: 'bg-ink text-white',
+  rule: 'bg-ink text-on-ink',
   dream: 'bg-accent-soft text-accent-ink',
   capture: 'bg-line-soft text-ink-soft',
   import: 'bg-line-soft text-ink-soft',
@@ -13,6 +13,6 @@ const KIND_STYLES: Record<QueueKind, string> = {
 export function KindChip({ kind }: { kind: QueueKind }) {
   const { t } = useTranslation();
   return (
-    <span className={cn('inline-block rounded px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap', KIND_STYLES[kind])}>{t(`queue.kinds.${kind}`)}</span>
+    <span className={cn('inline-block rounded px-1.5 py-0.5 text-xs font-semibold whitespace-nowrap', KIND_STYLES[kind])}>{t(`queue.kinds.${kind}`)}</span>
   );
 }

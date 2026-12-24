@@ -21,7 +21,7 @@ type CaptureEditorProps = {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="flex flex-1 flex-col gap-1">
-      <span className="text-[11px] text-muted">{label}</span>
+      <span className="text-xs text-muted">{label}</span>
       {children}
     </label>
   );
@@ -40,7 +40,7 @@ export function CaptureEditor({ capture, isBusy, onApprove, onSave, onDismiss, o
         <div className="flex items-center gap-2">
           <CaptureStatusChip status={capture.status} />
           {capture.url ? (
-            <a href={capture.url} target="_blank" rel="noreferrer" className="truncate text-xs text-accent">
+            <a href={capture.url} target="_blank" rel="noreferrer" className="truncate text-[13px] text-accent">
               {capture.url}
             </a>
           ) : null}
@@ -64,7 +64,7 @@ export function CaptureEditor({ capture, isBusy, onApprove, onSave, onDismiss, o
             <input value={draft.project} onChange={(event) => change('project', event.target.value)} className={FIELD} />
           </Field>
         </div>
-        <p className="m-0 rounded-lg border border-line-soft bg-subtle px-2.5 py-2 text-xs leading-relaxed text-ink-soft">{note}</p>
+        <p className="m-0 rounded-lg border border-line-soft bg-subtle px-2.5 py-2 text-[13px] leading-relaxed text-ink-soft">{note}</p>
       </div>
       <div className="flex items-center gap-2 border-t border-line-soft px-3.5 py-2.5">
         {isReady ? (
@@ -83,7 +83,7 @@ export function CaptureEditor({ capture, isBusy, onApprove, onSave, onDismiss, o
         <Button variant="secondary" disabled={isBusy} onClick={onDismiss}>
           {t('capture.dismiss')}
         </Button>
-        <span className="ml-auto truncate font-mono text-[11px] text-muted">{capture.file ?? capture.id}</span>
+        <span className="ml-auto truncate font-mono text-xs text-muted">{capture.file ?? capture.id}</span>
       </div>
     </div>
   );
