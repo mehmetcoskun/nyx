@@ -40,6 +40,15 @@ describe('hooks', () => {
     expect(context).not.toContain('Other work');
   });
 
+  it('matches a claimed folder and what is inside it, not a sibling with a longer name', () => {
+    const work = join(sandbox.vault, '..', 'work');
+    writeFileSync(join(sandbox.vault, 'projects/store.md'), `---\ndir: ${join(work, 'shop')}\n---\n# Store\n\nOnline store.\n`);
+    const open = (cwd: string) => contextOf(send(sandbox, { hook_event_name: 'SessionStart', session_id: 's3', cwd }));
+    expect(open(join(work, 'shop'))).toContain('## Current project: Store');
+    expect(open(join(work, 'shop', 'src'))).toContain('## Current project: Store');
+    expect(open(join(work, 'shop-old'))).not.toContain('## Current project');
+  });
+
   it('sends a related note once per session', () => {
     saveNote(sandbox.vault, { type: 'decision', title: 'Payment provider', body: 'We use Stripe.', tags: [], project: null });
     const prompt = { hook_event_name: 'UserPromptSubmit', session_id: 's2', prompt: 'which payment provider?' };

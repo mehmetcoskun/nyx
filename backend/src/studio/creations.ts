@@ -1,5 +1,5 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
-import { dirname, join, normalize } from 'node:path';
+import { dirname, join, posix } from 'node:path';
 import { NyxError } from '#src/cli/nyx-error';
 import { isJsonObject } from '#src/config/json-file';
 import { today } from '#src/text/dates';
@@ -64,7 +64,7 @@ export function listCreations(vault: string): Creation[] {
 
 // Paths come from the browser, so only files under media/ are ever served.
 export function requireMediaFile(vault: string, path: string): string {
-  const clean = normalize(path);
+  const clean = posix.normalize(path);
   if (!clean.startsWith(`${MEDIA_DIR}/`) || clean.includes('..') || !existsSync(join(vault, clean))) throw new NyxError('errors.noteMissing', { path });
   return join(vault, clean);
 }
