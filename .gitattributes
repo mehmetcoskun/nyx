@@ -1,0 +1,2 @@
+# Windows checkouts keep LF too; the format check and the git hooks need it.
+* text=auto eol=lf

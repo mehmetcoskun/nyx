@@ -17,11 +17,14 @@ Sunucu yok, hesap yok. Notlar senin klasöründe, arama dizini yerel SQLite'ta.
 
 ## Kurulum
 
-Gerekenler: [Bun](https://bun.sh). Video için `ffmpeg`, yerel konuşma okuma için `whisper-cli` isteğe bağlı.
+macOS, Linux ve Windows'ta çalışır. Gerekenler: [Bun](https://bun.sh). Video için `ffmpeg`, yerel konuşma okuma için `whisper-cli` isteğe bağlı.
 
 ```sh
-git clone <bu-depo> nyx && cd nyx
-bun install && (cd backend && bun install) && (cd frontend && bun install)
+git clone <bu-depo> nyx
+cd nyx
+bun install
+bun install --cwd backend
+bun install --cwd frontend
 bun backend/src/cli.ts setup            # ~/Nyx kasasını ve nyx komutunu kurar
 nyx connect claude --dry-run            # ne yazılacağını gösterir
 nyx connect claude                      # ~/.claude/settings.json içine hook ekler (eski hali yanına yedeklenir)
@@ -38,6 +41,8 @@ cp backend/.env.example backend/.env    # OPENROUTER_API_KEY=...
 Modeller `NYX_TEXT_MODEL`, `NYX_DREAM_MODEL`, `NYX_MEDIA_MODEL`, `NYX_IMAGE_MODEL`, `NYX_PLAN_MODEL`, `NYX_SCENE_MODEL` ile değiştirilebilir. Yerel whisper modeli için `NYX_WHISPER_MODEL`.
 
 İsteğe bağlı: `skills/` içindeki beceriler `~/.claude/skills/` altına kopyalanırsa Claude Nyx'i daha iyi kullanır.
+
+Windows'ta `setup`, `nyx.exe` adında yaklaşık 90 MB'lık bir başlatıcı derler; Git Bash, PowerShell ve cmd'de aynı komutlar çalışır. `bun run check` şimdilik yalnız macOS ve Linux'ta çalışır.
 
 Bağlantıyı kaldırmak için `nyx connect claude --remove`; yalnız Nyx'in eklediği satırlar silinir.
 
