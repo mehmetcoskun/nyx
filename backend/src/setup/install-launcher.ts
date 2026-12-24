@@ -1,4 +1,4 @@
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { NyxError } from '#src/cli/nyx-error';
@@ -21,10 +21,16 @@ function windowsLauncher(): string {
   return `const child = Bun.spawnSync(${command}, { stdio: ['inherit', 'inherit', 'inherit'], env: ${env} });\nprocess.exit(child.exitCode);\n`;
 }
 
+// Windows can name one folder in two ways (RUNNER~1 and runneradmin), so the real paths are compared.
+function isRunningLauncher(path: string): boolean {
+  const running = process.env[LAUNCHER_ENV];
+  return running !== undefined && existsSync(running) && existsSync(path) && realpathSync.native(running) === realpathSync.native(path);
+}
+
 // A .cmd file cuts arguments at the first line break and Git Bash does not find it by its short name, so Windows gets a real program.
 function buildWindowsLauncher(path: string): void {
   // Windows locks a running program; one that started this setup already points here and needs no rebuild.
-  if (process.env[LAUNCHER_ENV] === path && existsSync(path)) return;
+  if (isRunningLauncher(path)) return;
   const dir = mkdtempSync(join(tmpdir(), 'nyx-launcher-'));
   try {
     const source = join(dir, 'nyx.ts');
