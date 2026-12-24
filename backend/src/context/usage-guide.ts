@@ -1,3 +1,6 @@
+// Windows PowerShell 5 drops plain double quotes inside an argument before the program sees them.
+const WINDOWS_NOTE = process.platform === 'win32' ? '\n- In Windows PowerShell 5, write a double quote inside an argument as \\".' : '';
+
 // Agents read this at every session start; it is the whole manual they get, so it stays short and literal.
 export const USAGE_GUIDE = `## How to use Nyx
 - Search before answering from memory: nyx search "<words>"
@@ -10,4 +13,4 @@ export const USAGE_GUIDE = `## How to use Nyx
 - Short videos with captions: nyx video "<topic>" [--scenes 5] [--format story|wide|square] [--music media/song.mp3]; edit media/videos/<name>/plan.json and run nyx video --plan <folder> to make it again
 - A 3D scene as one HTML file: nyx scene "<description>" [--from media/scenes/<folder>/scene.html to change one]
 - Tasks: nyx task add "<title>" [--project "<project>"], nyx task list, nyx task done <id>
-- Notes are Markdown files in the vault; open them directly when an excerpt is not enough.`;
+- Notes are Markdown files in the vault; open them directly when an excerpt is not enough.${WINDOWS_NOTE}`;

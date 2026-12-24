@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const LAUNCHER_NAME = 'nyx';
-const WINDOWS_LAUNCHER_NAME = 'nyx.cmd';
+const WINDOWS_LAUNCHER_NAME = 'nyx.exe';
 
 // This file lives in backend/src/setup, so the repository root is three folders up.
 export function repoRoot(): string {

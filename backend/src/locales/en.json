@@ -61,6 +61,7 @@
     "noRollback": "There is no earlier version to return to.",
     "missingSource": "Give a file or - for standard input, or use: nyx import prompt",
     "noBlocks": "No [NYX-NOTE] block found.",
+    "launcherFailed": "The nyx command could not be built: {{detail}}",
     "buildFailed": "The page could not be built: {{detail}}",
     "badRequest": "The request could not be read.",
     "missingField": "Missing field: {{field}}.",

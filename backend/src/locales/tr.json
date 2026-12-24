@@ -61,6 +61,7 @@
     "noRollback": "Dönülecek önceki bir sürüm yok.",
     "missingSource": "Bir dosya ya da standart girdi için - ver, ya da şunu kullan: nyx import prompt",
     "noBlocks": "Hiç [NYX-NOTE] bloğu bulunamadı.",
+    "launcherFailed": "nyx komutu hazırlanamadı: {{detail}}",
     "buildFailed": "Sayfa hazırlanamadı: {{detail}}",
     "badRequest": "İstek okunamadı.",
     "missingField": "Eksik alan: {{field}}.",

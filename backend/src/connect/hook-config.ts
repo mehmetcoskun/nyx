@@ -4,14 +4,20 @@ import { HOOK_EVENTS } from './clients';
 const HOOK_MARKER = ' hook --client ';
 const STATUS_MESSAGE = 'Nyx';
 
-export function hookCommandLine(launcher: string, client: string): string {
-  return `"${launcher}"${HOOK_MARKER}${client}`;
+export type HookCommand = { command: string; args?: string[] };
+
+// Without Git Bash, Claude Code on Windows runs hook lines in PowerShell, which rejects a quoted path; separate arguments skip the shell.
+export function hookCommand(launcher: string, client: string, platform: NodeJS.Platform = process.platform): HookCommand {
+  if (platform === 'win32' && client === 'claude') return { command: launcher, args: ['hook', '--client', client] };
+  return { command: `"${launcher}"${HOOK_MARKER}${client}` };
 }
 
 function isNyxHandler(handler: unknown): boolean {
   if (!isJsonObject(handler)) return false;
-  const command = handler['command'];
-  return typeof command === 'string' && command.includes(HOOK_MARKER) && command.includes('nyx');
+  const { command, args } = handler;
+  if (typeof command !== 'string') return false;
+  const line = Array.isArray(args) ? [command, ...args].join(' ') : command;
+  return line.includes(HOOK_MARKER) && line.includes('nyx');
 }
 
 // A group is Nyx's when every handler in it is; groups the user wrote stay untouched.
@@ -25,13 +31,13 @@ function withoutNyx(groups: unknown): unknown[] {
   return Array.isArray(groups) ? groups.filter((group) => !isNyxGroup(group)) : [];
 }
 
-export function mergeHooks(config: JsonObject, command: string | null): JsonObject {
+export function mergeHooks(config: JsonObject, command: HookCommand | null): JsonObject {
   const current = isJsonObject(config['hooks']) ? config['hooks'] : {};
   const hooks: JsonObject = {};
   for (const [event, groups] of Object.entries(current)) hooks[event] = withoutNyx(groups);
   if (command !== null) {
     for (const event of HOOK_EVENTS) {
-      hooks[event] = [...withoutNyx(hooks[event]), { hooks: [{ type: 'command', command, statusMessage: STATUS_MESSAGE }] }];
+      hooks[event] = [...withoutNyx(hooks[event]), { hooks: [{ type: 'command', ...command, statusMessage: STATUS_MESSAGE }] }];
     }
   }
   const kept = Object.fromEntries(Object.entries(hooks).filter(([, groups]) => Array.isArray(groups) && groups.length > 0));
