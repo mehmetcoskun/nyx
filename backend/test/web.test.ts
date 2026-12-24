@@ -1,5 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { listTasks } from '#src/tasks/tasks';
@@ -20,8 +19,8 @@ describe('web server', () => {
   let app: WebApp;
   beforeEach(() => {
     sandbox = createSandbox();
-    const distDir = mkdtempSync(join(tmpdir(), 'nyx-dist-'));
-    mkdirSync(join(distDir, 'assets'));
+    const distDir = join(sandbox.vault, '..', 'dist');
+    mkdirSync(join(distDir, 'assets'), { recursive: true });
     writeFileSync(join(distDir, 'index.html'), '<div id="root"></div>');
     app = { vault: sandbox.vault, key: KEY, port: PORT, distDir };
   });
