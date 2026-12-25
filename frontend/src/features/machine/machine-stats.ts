@@ -4,25 +4,33 @@ import type { MachineReport } from '@/lib/api-types';
 import { formatLoad } from './format-load';
 import { programsOf, sumOf } from './machine-rows';
 
-function batteryHint({ isCharging, minutesLeft }: MachineReport['power'], t: TFunction): string {
-  if (isCharging) return t('machine.charging');
-  return minutesLeft === null ? t('machine.onPower') : t('machine.minutesLeft', { number: minutesLeft });
+function batteryHint({ power, hasProgramPower }: MachineReport, t: TFunction): string {
+  if (power.isCharging) return t('machine.charging');
+  if (power.minutesLeft !== null) return t('machine.minutesLeft', { number: power.minutesLeft });
+  // Without power per program the draw is only known while the battery empties.
+  return t(!hasProgramPower && power.watts !== null ? 'machine.onBattery' : 'machine.onPower');
+}
+
+function nowHint({ power, hasProgramPower }: MachineReport, t: TFunction): string {
+  if (hasProgramPower) return t('machine.nowHint');
+  return t(power.watts === null ? 'machine.nowOnlyBattery' : 'machine.nowFromBattery');
 }
 
 export function buildMachineStats(report: MachineReport, t: TFunction, language: string): Stat[] {
-  const { power, programs, totalMemory } = report;
+  const { power, hasProgramPower, programs, totalMemory } = report;
   const memory = sumOf(programs, 'memory');
   const watts = (value: number) => formatLoad(value, 'watts', language);
+  const drawn: Stat = {
+    label: t('machine.programs'),
+    value: watts(sumOf(programs, 'watts')),
+    hint: t('machine.programsHint', {
+      agents: watts(sumOf(programsOf(report, 'agents'), 'watts')),
+      others: watts(sumOf(programsOf(report, 'general'), 'watts')),
+    }),
+  };
   return [
-    { label: t('machine.now'), value: power.watts === null ? t('machine.unknown') : watts(power.watts), hint: t('machine.nowHint') },
-    {
-      label: t('machine.programs'),
-      value: watts(sumOf(programs, 'watts')),
-      hint: t('machine.programsHint', {
-        agents: watts(sumOf(programsOf(report, 'agents'), 'watts')),
-        others: watts(sumOf(programsOf(report, 'general'), 'watts')),
-      }),
-    },
+    { label: t('machine.now'), value: power.watts === null ? t('machine.unknown') : watts(power.watts), hint: nowHint(report, t) },
+    ...(hasProgramPower ? [drawn] : []),
     { label: t('machine.cpu'), value: formatLoad(sumOf(programs, 'cpu'), 'cpu', language), hint: t('machine.cpuHint') },
     {
       label: t('machine.memory'),
@@ -32,7 +40,7 @@ export function buildMachineStats(report: MachineReport, t: TFunction, language:
     {
       label: t('machine.battery'),
       value: power.battery === null ? t('machine.unknown') : `%${power.battery}`,
-      hint: power.battery === null ? '' : batteryHint(power, t),
+      hint: power.battery === null ? '' : batteryHint(report, t),
     },
   ];
 }

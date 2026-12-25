@@ -1,9 +1,9 @@
 import { runProcess } from '#src/system/run-process';
+import { SECONDS_PER_MINUTE } from './units';
 
 export type ProcessRow = { pid: number; parent: number; memory: number; cpuSeconds: number; path: string };
 
 const ROW = /^\s*(\d+)\s+(\d+)\s+(\d+)\s+(\S+)\s+(.+)$/;
-const SECONDS_PER_MINUTE = 60;
 const BYTES_PER_KILOBYTE = 1024;
 
 // Processor time looks like 709:40.12; some languages print the fraction with a comma.

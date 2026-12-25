@@ -384,6 +384,8 @@
     "measure": "Measure",
     "now": "Drawing now",
     "nowHint": "the whole computer, renewed every minute",
+    "nowFromBattery": "the whole computer, from the battery",
+    "nowOnlyBattery": "Windows only tells this on battery",
     "programs": "Drawn by programs",
     "programsHint": "agents {{agents}}, others {{others}}",
     "cpuHint": "share of all cores",
@@ -392,6 +394,7 @@
     "charging": "charging",
     "minutesLeft": "{{number}} minutes left",
     "onPower": "plugged in",
+    "onBattery": "on battery",
     "unknown": "Unknown",
     "flow": "Where it goes",
     "live": "Live, nothing is saved",
@@ -403,6 +406,6 @@
     "restAbout": "The screen, graphics and everything macOS does not report per program: what the computer draws minus the share of the programs.",
     "inside": "Inside",
     "part": "What",
-    "onlyMac": "This page only works on a Mac for now."
+    "notHere": "This page only works on macOS and Windows for now."
   }
 }

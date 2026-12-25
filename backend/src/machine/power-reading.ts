@@ -1,8 +1,7 @@
 import { runProcess } from '#src/system/run-process';
+import type { PowerReading } from './machine-reader';
+import { MILLIWATTS } from './units';
 
-export type PowerReading = { watts: number | null; battery: number | null; isCharging: boolean; minutesLeft: number | null };
-
-const MILLIWATTS = 1000;
 const UNKNOWN_MINUTES = 65_535;
 
 function readNumber(output: string, name: string): number | null {
