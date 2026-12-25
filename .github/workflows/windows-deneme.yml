@@ -1,0 +1,24 @@
+name: windows-deneme
+on:
+  push:
+    branches: [windows-deneme]
+permissions:
+  contents: read
+jobs:
+  machine:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.0
+      - run: bun install
+        working-directory: backend
+      - name: tests
+        run: bunx vitest run test/machine.test.ts test/machine-windows.test.ts
+        working-directory: backend
+      - name: live
+        if: always()
+        run: bun trial.ts
+        working-directory: backend

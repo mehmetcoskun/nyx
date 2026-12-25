@@ -125,6 +125,7 @@ export type Program = MachineLoad & { id: string; kind: 'agent' | 'app' | 'syste
 
 export type MachineReport = {
   isSupported: boolean;
+  hasProgramPower: boolean;
   power: { watts: number | null; battery: number | null; isCharging: boolean; minutesLeft: number | null };
   totalMemory: number;
   programs: Program[];

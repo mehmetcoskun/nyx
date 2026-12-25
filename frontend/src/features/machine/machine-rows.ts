@@ -1,6 +1,6 @@
 import type { MachineReport, Program, ProgramPart } from '@/lib/api-types';
 
-export const METRICS = ['watts', 'cpu', 'memory'] as const;
+const METRICS = ['watts', 'cpu', 'memory'] as const;
 export type Metric = (typeof METRICS)[number];
 export type Side = 'agents' | 'general';
 export type MachineRow = {
@@ -13,9 +13,15 @@ export type MachineRow = {
   parts: ProgramPart[];
 };
 
+const METRICS_WITHOUT_POWER = METRICS.filter((metric) => metric !== 'watts');
 const MOST_ROWS = 5;
 // A row that holds less than this part of its side says nothing by itself.
 const LEAST_SHARE = 0.01;
+
+// Windows tells no power per program, so that measure is left out instead of showing zeros.
+export function metricsOf(report: MachineReport | undefined): readonly Metric[] {
+  return (report?.hasProgramPower ?? true) ? METRICS : METRICS_WITHOUT_POWER;
+}
 
 export function sumOf(loads: readonly { watts: number | null; cpu: number; memory: number }[], metric: Metric): number {
   return loads.reduce((total, load) => total + (load[metric] ?? 0), 0);

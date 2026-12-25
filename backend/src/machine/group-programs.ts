@@ -1,38 +1,20 @@
 import { basename } from 'node:path';
+import type { ProgramName, ProgramNames } from './program-names';
 
 export type ProcessLoad = { pid: number; parent: number; path: string; watts: number | null; cpu: number; memory: number };
 type ProgramPart = { name: string; count: number; watts: number | null; cpu: number; memory: number };
 export type Program = {
   id: string;
   name: string;
-  kind: 'agent' | 'app' | 'system';
+  kind: ProgramName['kind'];
   project: string | null;
   watts: number | null;
   cpu: number;
   memory: number;
   parts: ProgramPart[];
 };
-type Owner = Pick<Program, 'name' | 'kind'> & { root: number };
-type GroupOptions = { nyxPid: number; projectOf: (pid: number) => string | null };
-
-const AGENTS = [
-  { name: 'Claude', path: /(^|\/)claude$|\/claude\/versions\// },
-  { name: 'Codex', path: /(^|\/)codex$/ },
-];
-const APP = /\/([^/]+)\.app\//;
-const SYSTEM_APP = /^\/System\/Applications\//;
-const SYSTEM = /^\/(System|usr\/(libexec|sbin)|sbin|Library\/Apple)\//;
-
-function ownName({ path }: ProcessLoad): Pick<Program, 'name' | 'kind'> | null {
-  if (SYSTEM.test(path) && !SYSTEM_APP.test(path)) return { name: 'macOS', kind: 'system' };
-  const app = APP.exec(path)?.[1];
-  return app ? { name: app, kind: 'app' } : null;
-}
-
-function agentName(load: ProcessLoad, nyxPid: number): string | null {
-  if (load.pid === nyxPid) return 'Nyx';
-  return AGENTS.find((agent) => agent.path.test(load.path))?.name ?? null;
-}
+type Owner = ProgramName & { root: number };
+type GroupOptions = { nyxPid: number; names: ProgramNames; projectOf: (pid: number) => string | null };
 
 function ancestry(load: ProcessLoad, byPid: Map<number, ProcessLoad>): ProcessLoad[] {
   const line = [load];
@@ -45,17 +27,17 @@ function ancestry(load: ProcessLoad, byPid: Map<number, ProcessLoad>): ProcessLo
 }
 
 // What an agent starts counts as the agent's; anything else belongs to the closest app above it.
-function findOwner(load: ProcessLoad, byPid: Map<number, ProcessLoad>, nyxPid: number): Owner {
+function findOwner(load: ProcessLoad, byPid: Map<number, ProcessLoad>, { nyxPid, names }: GroupOptions): Owner {
   const line = ancestry(load, byPid);
   for (const step of line) {
-    const agent = agentName(step, nyxPid);
+    const agent = step.pid === nyxPid ? 'Nyx' : names.agentOf(step.path);
     if (agent) return { name: agent, kind: 'agent', root: step.pid };
   }
   for (const step of line) {
-    const own = ownName(step);
+    const own = names.ownerOf(step.path, step !== load);
     if (own) return { ...own, root: step.pid };
   }
-  return { name: basename(load.path), kind: 'app', root: load.pid };
+  return { name: names.plainName(load.path), kind: 'app', root: load.pid };
 }
 
 function addWatts(left: number | null, right: number | null): number | null {
@@ -76,11 +58,12 @@ function addPart(parts: ProgramPart[], load: ProcessLoad): void {
 }
 
 // Sessions of the same agent in the same project are one row; twelve rows named Claude would say nothing.
-export function groupPrograms(loads: ProcessLoad[], { nyxPid, projectOf }: GroupOptions): Program[] {
+export function groupPrograms(loads: ProcessLoad[], options: GroupOptions): Program[] {
+  const { nyxPid, projectOf } = options;
   const byPid = new Map(loads.map((load) => [load.pid, load]));
   const programs = new Map<string, Program>();
   for (const load of loads) {
-    const owner = findOwner(load, byPid, nyxPid);
+    const owner = findOwner(load, byPid, options);
     const project = owner.kind === 'agent' && owner.root !== nyxPid ? projectOf(owner.root) : null;
     const id = [owner.kind, owner.name, project ?? ''].join(':');
     const program = programs.get(id) ?? { id, name: owner.name, kind: owner.kind, project, watts: null, cpu: 0, memory: 0, parts: [] };

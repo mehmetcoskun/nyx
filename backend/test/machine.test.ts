@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { groupPrograms, type ProcessLoad } from '#src/machine/group-programs';
+import { parseFolders } from '#src/machine/mac-reader';
 import { compareSamples, type Sample } from '#src/machine/measure-machine';
 import { parsePower } from '#src/machine/power-reading';
 import { parseProcessList } from '#src/machine/process-list';
-import { parseFolders } from '#src/machine/session-folders';
+import { MAC_NAMES } from '#src/machine/program-names';
 
 const NYX_PID = 900;
 
@@ -12,7 +13,7 @@ function load(pid: number, parent: number, path: string, watts: number | null = 
 }
 
 function group(loads: ProcessLoad[]) {
-  const programs = groupPrograms(loads, { nyxPid: NYX_PID, projectOf: (pid) => (pid === 10 || pid === 20 ? 'Shop' : null) });
+  const programs = groupPrograms(loads, { nyxPid: NYX_PID, names: MAC_NAMES, projectOf: (pid) => (pid === 10 || pid === 20 ? 'Shop' : null) });
   return Object.fromEntries(programs.map((program) => [program.id, program]));
 }
 

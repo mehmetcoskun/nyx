@@ -384,6 +384,8 @@
     "measure": "Ölçü",
     "now": "Şu an çekilen",
     "nowHint": "bütün bilgisayar, dakikada bir yenilenir",
+    "nowFromBattery": "bütün bilgisayar, pilden çekilen",
+    "nowOnlyBattery": "Windows bunu yalnız pildeyken söylüyor",
     "programs": "Programların çektiği",
     "programsHint": "ajanlar {{agents}}, diğerleri {{others}}",
     "cpuHint": "bütün çekirdeklerin payı",
@@ -392,6 +394,7 @@
     "charging": "şarj oluyor",
     "minutesLeft": "{{number}} dakika yeter",
     "onPower": "prize takılı",
+    "onBattery": "pilde çalışıyor",
     "unknown": "Bilinmiyor",
     "flow": "Nereye gidiyor",
     "live": "Canlı, hiçbir şey kaydedilmez",
@@ -403,6 +406,6 @@
     "restAbout": "Ekran, grafik ve macOS’un program başına söylemediği her şey: bilgisayarın çektiğinden programların payı çıkınca kalan.",
     "inside": "İçindekiler",
     "part": "Ne",
-    "onlyMac": "Bu sayfa şimdilik yalnız Mac’te çalışıyor."
+    "notHere": "Bu sayfa şimdilik yalnız Mac ve Windows’ta çalışıyor."
   }
 }
